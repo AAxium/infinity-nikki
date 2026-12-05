@@ -190,7 +190,8 @@ def detect_ground_targets(frame, cluster_radius=CLUSTER_RADIUS):
         x1 = min(INTERNAL_W, ax + aw + 7)
         shine[y0:y1, x0:x1] = 0
     else:
-        shine[185:425, 425:545] = 0
+        # 紧凑角色躯干回退遮罩（避免宽大遮罩把角色正前方近身微尘/结晶抹掉）
+        shine[215:390, 452:508] = 0
 
     _, _, stats, _ = cv2.connectedComponentsWithStats(
         cv2.dilate(shine, np.ones((3, 3), np.uint8))

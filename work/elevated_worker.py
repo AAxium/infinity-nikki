@@ -54,11 +54,18 @@ def main():
     write_result(nonce, dict(nonce=nonce, ok=None, state='running',
                              script=str(script), started=started))
 
-    cmd = [str(PYTHON), str(script)] + args
+    py_exe = PYTHON.with_name('python.exe') if PYTHON.name.lower() == 'pythonw.exe' else PYTHON
+    cmd = [str(py_exe), str(script)] + args
     try:
         with open(log_path, 'w', encoding='utf-8', errors='replace') as out:
-            proc = subprocess.run(cmd, cwd=str(ROOT), stdout=out,
-                                  stderr=subprocess.STDOUT, timeout=1800)
+            proc = subprocess.run(
+                cmd,
+                cwd=str(ROOT),
+                stdout=out,
+                stderr=subprocess.STDOUT,
+                timeout=1800,
+                creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0),
+            )
         code = proc.returncode
         ok = code == 0
         error = None if ok else f'exit code {code}'
