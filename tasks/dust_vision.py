@@ -269,7 +269,7 @@ def detect_ground_targets(frame, cluster_radius=CLUSTER_RADIUS):
         )
         pass_daytime = (
             c_day >= 25
-            and (glints_235 >= 8 or (glints_223 >= 3 and ring_purple_ratio < 0.05 and ring_pink_ratio < 0.05))
+            and (glints_223 >= 4 or (glints_223 >= 3 and ring_purple_ratio < 0.05 and ring_pink_ratio < 0.05))
             and ring_purple_ratio < 0.25
             and ring_pink_ratio < 0.25
         )
