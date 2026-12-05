@@ -59,7 +59,8 @@ class FakeRouteNav:
     def teleport(self, station):
         self.teleported.append(station)
 
-    def goto(self, target, tolerance=5, jump=False, safety_guard=None, max_stalled_steps=4):
+    def goto(self, target, tolerance=5, jump=False, safety_guard=None,
+             max_stalled_steps=4, max_nav_step_duration=2.5):
         self._wp_call += 1
         idx = self._wp_call
         self.visited_targets.append((idx, tuple(target)))
@@ -107,6 +108,7 @@ class V34ParamsAndGuardTest(unittest.TestCase):
         params = V34NavParams.from_json()
         self.assertAlmostEqual(89.0, params.px_per_sec)
         self.assertAlmostEqual(0.35, params.max_step_duration)
+        self.assertAlmostEqual(2.5, params.max_nav_step_duration)
         self.assertAlmostEqual(45.0, params.min_isolation_dist)
         iso = PickupIsolationConfig.from_nav_params(params)
         self.assertAlmostEqual(89.0, iso.px_per_sec)

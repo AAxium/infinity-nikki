@@ -13,11 +13,13 @@
     # 实机人工监护单条路线试跑（需经无黑框提权通道或管理员终端）
     python tools/route_trial.py --route P1.json --confirm-single-route --bring-to-front
 """
+from contextlib import contextmanager
 import argparse
 from datetime import datetime
 import json
 import os
 from pathlib import Path
+import re
 import sys
 import time
 
@@ -39,6 +41,113 @@ from tasks.safety_guard import (  # noqa: E402
 )
 
 
+class LiveRouteTaskAdapter:
+    """轻量单路线实机适配器（基于 DeviceUI，规避 DailyTask/TaskExecutor 死锁）。"""
+
+    def __init__(self, device_ui):
+        self.ui = device_ui
+        self.dm = device_ui.dm
+        self.inter = device_ui.inter
+
+    @property
+    def width(self):
+        return self.ui.width
+
+    @property
+    def height(self):
+        return self.ui.height
+
+    @property
+    def executor(self):
+        ui = self.ui
+
+        class _Exec:
+            def next_frame(self):
+                return ui.frame()
+
+        return _Exec()
+
+    def focus(self):
+        pass
+
+    def sleep(self, seconds):
+        time.sleep(float(seconds))
+
+    def log_info(self, message, **kwargs):
+        print(f'[RouteTrial] {message}', flush=True)
+
+    def send_key_down(self, key, **kwargs):
+        self.inter.send_key_down(key)
+
+    def send_key_up(self, key, **kwargs):
+        self.inter.send_key_up(key)
+
+    def send_key(self, key, down_time=0.12, after_sleep=0.0, **kwargs):
+        self.inter.send_key(key, down_time=down_time)
+        if after_sleep > 0:
+            time.sleep(float(after_sleep))
+
+    def key(self, name, wait=0.8):
+        self.inter.send_key(name, down_time=0.15)
+        time.sleep(float(wait))
+
+    def tap(self, rx, ry, wait=0.75):
+        self.ui.click_relative(rx, ry, after_sleep=wait, down_time=0.18)
+
+    def read(self, pattern=None, x=0.0, y=0.0, to_x=1.0, to_y=1.0, frame=None):
+        boxes = self.ui.ocr(frame=frame)
+        w, h = float(self.width), float(self.height)
+        x0, y0, x1, y1 = x * w, y * h, to_x * w, to_y * h
+        rx = re.compile(pattern) if pattern else None
+        out = []
+        for b in boxes:
+            cx, cy = b.x + b.width / 2.0, b.y + b.height / 2.0
+            if not (x0 <= cx <= x1 and y0 <= cy <= y1):
+                continue
+            if rx is None or rx.search(b.name):
+                out.append(b)
+        return out
+
+    def await_text(self, pattern, timeout=5.0, **kwargs):
+        deadline = time.monotonic() + float(timeout)
+        while time.monotonic() < deadline:
+            found = self.read(pattern, **kwargs)
+            if found:
+                return found
+            time.sleep(0.35)
+        raise AssertionError(f'等待文字超时: {pattern}')
+
+    def require(self, pattern, **kwargs):
+        found = self.read(pattern, **kwargs)
+        if not found:
+            raise AssertionError(f'未识别到目标文字: {pattern}')
+        return found
+
+    def text(self, pattern, wait=2.0, **kwargs):
+        found = self.await_text(pattern, timeout=5.0, **kwargs)
+        b = found[0]
+        self.tap((b.x + b.width / 2.0) / self.width, (b.y + b.height / 2.0) / self.height, wait=wait)
+
+    def world_visible(self):
+        from tasks.dust_vision import minimap_heading
+        frame = self.ui.frame()
+        if frame is None:
+            return False
+        return (minimap_heading(frame) is not None
+                or bool(self.read(r'L\.?Shift|TAB', x=.68, y=.86, to_x=.99, to_y=.99, frame=frame)))
+
+    @contextmanager
+    def mouse(self):
+        yield
+
+    def swipe_relative(self, x1, y1, x2, y2, duration=0.6):
+        self.inter.swipe(
+            int(x1 * self.width), int(y1 * self.height),
+            int(x2 * self.width), int(y2 * self.height),
+            duration=duration,
+        )
+
+
 def main():
     ap = argparse.ArgumentParser(description='V3.4 单条完整路线受控试跑（强制安全熔断）')
     ap.add_argument('--route', default='P1.json', help='单条路线文件名（默认 P1.json，禁止逗号多路线）')
@@ -48,6 +157,8 @@ def main():
     ap.add_argument('--dry-run', action='store_true', help='仅校验路线、参数与安全配置，不发送键鼠')
     ap.add_argument('--skip-teleport', action='store_true', help='跳过开局传送（已在起始锚点附近时使用）')
     ap.add_argument('--bring-to-front', action='store_true', help='挂载后将游戏置前（非阻塞 SetForegroundWindow）')
+    ap.add_argument('--wait-foreground', type=float, default=15.0,
+                    help='若游戏不在前台，最多等待多少秒让人工切回游戏窗口（默认 15s）')
     ap.add_argument('--out', default=None, help='输出目录（默认 logs/route_trial/<时间戳>_<路线>）')
     args = ap.parse_args()
 
@@ -91,7 +202,7 @@ def main():
         print('拒绝执行实机路线试跑：请显式传入 --confirm-single-route（或加 --dry-run 仅预览配置）。')
         return 2
 
-    from tasks.daily import DailyTask
+    from tasks.daily_ui import DeviceUI
     from tools.capture_dataset import attach_window, build_runtime
 
     runtime = build_runtime()
@@ -103,36 +214,62 @@ def main():
             time.sleep(0.3)
         except Exception:
             pass
-    print(f'[RouteTrial] 已挂载游戏 hwnd={hwnd} pid={pid}，路线={path.name}，急停热键=F12/End', flush=True)
+    fg_probe = make_hwnd_foreground_probe(hwnd)
+    if not fg_probe() and args.wait_foreground > 0:
+        print(f'[RouteTrial] 游戏窗口尚未置前，等待人工切到游戏窗口（最多 {args.wait_foreground:.0f}s）...', flush=True)
+        deadline = time.monotonic() + float(args.wait_foreground)
+        while time.monotonic() < deadline:
+            if fg_probe():
+                time.sleep(0.4)
+                break
+            time.sleep(0.25)
+    if not fg_probe():
+        print('[RouteTrial] 等待超时：游戏窗口仍不在前台，已安全中止（未发送任何键鼠）。', flush=True)
+        sys.stdout.flush()
+        os._exit(2)
+    print(f'[RouteTrial] 游戏已置前，已挂载 hwnd={hwnd} pid={pid}，路线={path.name}，急停热键=F12/End', flush=True)
 
-    task = DailyTask(runtime.task_executor)
-    nav = Navigator(task, anchors=load_stations())
-    guard = RouteSafetyGuard(
-        config=SafetyBreakerConfig(
-            timeout_s=params.waypoint_timeout_s,
-            max_step_duration=params.max_step_duration,
-            max_steps=params.max_pickup_steps,
-            max_degraded_steps=params.max_degraded_steps,
-            poll_interval_s=params.poll_interval_s,
-        ),
-        foreground_probe=make_hwnd_foreground_probe(hwnd),
-        route_timeout_s=params.route_timeout_s,
-        waypoint_timeout_s=params.waypoint_timeout_s,
-    )
+    rc = 0
+    try:
+        ocr_lib = getattr(runtime.task_executor, 'ocr_lib', None)
+        if callable(ocr_lib):
+            ocr_lib = ocr_lib()
+        if ocr_lib is None:
+            from onnxocr.onnx_paddleocr import ONNXPaddleOcr
+            ocr_lib = ONNXPaddleOcr(use_angle_cls=False, use_gpu=False)
+        task = LiveRouteTaskAdapter(DeviceUI(runtime.device_manager, ocr_lib))
+        nav = Navigator(task, anchors=load_stations())
+        guard = RouteSafetyGuard(
+            config=SafetyBreakerConfig(
+                timeout_s=params.waypoint_timeout_s,
+                max_step_duration=params.max_step_duration,
+                max_steps=params.max_pickup_steps,
+                max_degraded_steps=params.max_degraded_steps,
+                poll_interval_s=params.poll_interval_s,
+            ),
+            foreground_probe=make_hwnd_foreground_probe(hwnd),
+            route_timeout_s=params.route_timeout_s,
+            waypoint_timeout_s=params.waypoint_timeout_s,
+        )
 
-    summary = execute_single_route_trial(
-        task=task,
-        nav=nav,
-        route_name=args.route,
-        nav_params=params,
-        safety_guard=guard,
-        out_dir=out_dir,
-        skip_teleport=args.skip_teleport,
-    )
-    print(json.dumps(summary, ensure_ascii=False, indent=2), flush=True)
-    sys.stdout.flush()
-    sys.stderr.flush()
-    os._exit(0)
+        summary = execute_single_route_trial(
+            task=task,
+            nav=nav,
+            route_name=args.route,
+            nav_params=params,
+            safety_guard=guard,
+            out_dir=out_dir,
+            skip_teleport=args.skip_teleport,
+        )
+        print(json.dumps(summary, ensure_ascii=False, indent=2), flush=True)
+    except Exception:
+        import traceback
+        traceback.print_exc()
+        rc = 1
+    finally:
+        sys.stdout.flush()
+        sys.stderr.flush()
+        os._exit(rc)
 
 
 if __name__ == '__main__':

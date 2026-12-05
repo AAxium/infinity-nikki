@@ -167,6 +167,8 @@ def execute_single_route_trial(
             raise WaypointFailedError(trip_reason or 'waypoint_timeout')
 
         if not skip_teleport:
+            if hasattr(nav, 'open_map'):
+                nav.open_map()
             nav.teleport(station)
 
         for step in plan:
@@ -206,6 +208,7 @@ def execute_single_route_trial(
                     jump=jump,
                     safety_guard=guard,
                     max_stalled_steps=params.max_waypoint_stalled_steps,
+                    max_nav_step_duration=params.max_nav_step_duration,
                 )
                 rec['reached'] = list(reached) if reached is not None else None
                 rec['status'] = 'reached'
@@ -223,6 +226,12 @@ def execute_single_route_trial(
                 continue
 
             if collect and step['action'] != 'warp':
+                if hasattr(nav, 'close_map') and hasattr(task, 'world_visible'):
+                    try:
+                        if not task.world_visible():
+                            nav.close_map()
+                    except Exception:
+                        pass
                 pickups_attempted += 1
                 # 单目标拾取阶段同样受 RouteSafetyGuard 约束
                 def _capture_last(_i, _dec, frame):

@@ -53,7 +53,8 @@ class V34NavParams:
     # 转向与步进节拍
     side_gain: float = 0.68
     px_per_sec: float = 89.0               # V3.3.1 实机 20261206_001342 标定（原 110.0）
-    max_step_duration: float = 0.35        # V3.3.1 实机防过冲定型（原 1.0/1.4）
+    max_step_duration: float = 0.35        # 近距离单目标拾取防过冲定型（原 1.0/1.4）
+    max_nav_step_duration: float = 2.5     # 大世界路点赶路单步上限（V3.4 P1 实机分层定型，原混用 0.35）
     min_step_duration: float = 0.18
     idle_poll_sleep: float = 0.06          # V3.3.1 提速（原 0.18）
     conservative_duration_scale: float = 0.40
@@ -71,7 +72,7 @@ class V34NavParams:
     fov_margin: float = 35.0
     max_pickup_steps: int = 12
     # 路线级安全与熔断
-    waypoint_timeout_s: float = 25.0
+    waypoint_timeout_s: float = 35.0       # V3.4 P1 实机定型（原 25.0，给 40-50 单位路点留余量）
     route_timeout_s: float = 180.0
     max_degraded_steps: int = 3
     max_stalled_steps: int = 3
@@ -82,6 +83,7 @@ class V34NavParams:
 
     def __post_init__(self):
         self.max_step_duration = max(0.15, min(float(self.max_step_duration), HARD_MAX_STEP_DURATION))
+        self.max_nav_step_duration = max(self.max_step_duration, min(float(self.max_nav_step_duration), 3.5))
         self.min_step_duration = max(0.10, min(float(self.min_step_duration), self.max_step_duration))
         self.px_per_sec = max(20.0, float(self.px_per_sec))
         self.max_pickup_steps = max(1, min(int(self.max_pickup_steps), HARD_MAX_STEPS))

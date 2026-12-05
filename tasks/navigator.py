@@ -692,12 +692,13 @@ class Navigator:
 
     # ---------------- 走路 ----------------
 
-    def walk(self, sideways, forward, duration, jump=False, safety_guard=None):
+    def walk(self, sideways, forward, duration, jump=False, safety_guard=None, max_duration=None):
         """按住 WASD 走 duration 秒；sideways/forward 是相对朝向的分量。
 
         传入 `safety_guard` 时：
         - 发键前检查急停/失焦/超时；
-        - 按键时长强制钳位到 `safety_guard.clamp_duration(duration)`；
+        - 未传 `max_duration` 时强制钳位到 `safety_guard.clamp_duration(duration)`（近距拾取）；
+          传入 `max_duration` 时按大世界赶路硬上限（<=3.5s）钳位；
         - 按键持续期间按 `poll_interval_s` 切片轮询熔断，一旦触发立即松键中止；
         - `finally` 保证全部移动键释放。
         """
@@ -707,7 +708,11 @@ class Navigator:
             if not ok:
                 safety_guard.release_all_keys(t)
                 return False
-            duration = safety_guard.clamp_duration(duration)
+            if max_duration is None:
+                duration = safety_guard.clamp_duration(duration)
+            else:
+                cap = max(0.1, min(float(max_duration), 3.5))
+                duration = max(0.0, min(float(duration), cap))
         magnitude = max(abs(forward), abs(sideways), .01)
         keys = []
         if abs(forward) >= magnitude * .42:
@@ -748,7 +753,7 @@ class Navigator:
             t.sleep(.22)
         return completed
 
-    def approach(self, vector, jump=False, safety_guard=None):
+    def approach(self, vector, jump=False, safety_guard=None, max_duration=None):
         """把地图向量换算成相对当前朝向的 WASD 位移并走一步。返回是否拿到朝向。"""
         t = self.task
         heading = minimap_heading(t.executor.next_frame())
@@ -756,10 +761,11 @@ class Navigator:
             return False
         side, front = movement_direction(vector, heading)
         dur = min(4.5, max(.45, math.hypot(*vector) / 4.5))
-        return bool(self.walk(side, front, dur, jump=jump, safety_guard=safety_guard))
+        return bool(self.walk(side, front, dur, jump=jump,
+                              safety_guard=safety_guard, max_duration=max_duration))
 
     def goto(self, target, tolerance=5, max_steps=40, jump=False, on_step=None,
-             safety_guard=None, max_stalled_steps=4):
+             safety_guard=None, max_stalled_steps=4, max_nav_step_duration=2.5):
         """闭环走到地图坐标系里的 target；每一步都重新读位置，支持安全熔断与卡死隔离。"""
         from tasks.safety_guard import GLOBAL_TRIP_REASONS, SafetyTripError, WaypointFailedError
 
@@ -794,7 +800,10 @@ class Navigator:
                 raise WaypointFailedError('waypoint_stalled', f'路点 {target} 连续 {stalled} 步无进展')
 
             self.close_map()
-            moved = self.approach(vector, jump=jump, safety_guard=safety_guard)
+            moved = self.approach(
+                vector, jump=jump, safety_guard=safety_guard,
+                max_duration=max_nav_step_duration,
+            )
             if safety_guard is not None and safety_guard.tripped:
                 safety_guard.release_all_keys(t)
                 reason = safety_guard.trip_reason or 'safety_tripped'

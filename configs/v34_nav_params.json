@@ -5,6 +5,7 @@
     "side_gain": 0.68,
     "px_per_sec": 89.0,
     "max_step_duration": 0.35,
+    "max_nav_step_duration": 2.5,
     "min_step_duration": 0.18,
     "idle_poll_sleep": 0.06,
     "conservative_duration_scale": 0.4,
@@ -24,7 +25,7 @@
     "max_pickup_steps": 12
   },
   "safety_and_route": {
-    "waypoint_timeout_s": 25.0,
+    "waypoint_timeout_s": 35.0,
     "route_timeout_s": 180.0,
     "max_degraded_steps": 3,
     "max_stalled_steps": 3,
