@@ -1737,6 +1737,156 @@
       "negatives": [],
       "annotated_at": null,
       "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset\\frames\\v33_live_20261205_shore_day\\step_003_IDLE.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "shore_day_bright",
+      "session_id": "v33_live_20261205_shore_day",
+      "sha256": "a02c5b629515bb9a7e292e61f9fb8d6bb009f073da86990b616189cb39b2fa0f",
+      "camera_pitch": "level",
+      "lighting": "day",
+      "player": {
+        "feet": [
+          960,
+          756
+        ],
+        "bbox": [
+          856,
+          404,
+          1086,
+          944
+        ],
+        "occluded": false,
+        "note": "V3.3 实机白衣黑裙换装样本"
+      },
+      "targets": [
+        {
+          "id": 1,
+          "kind": "dust",
+          "bbox": [
+            1200,
+            412,
+            1252,
+            448
+          ],
+          "visible": true
+        }
+      ],
+      "negatives": [
+        {
+          "kind": "other",
+          "bbox": [
+            1100,
+            336,
+            1148,
+            378
+          ]
+        }
+      ],
+      "annotated_at": "2026-12-05T22:52:00",
+      "source": "v33_live_trial_20261205_223427"
+    },
+    {
+      "file": "dataset\\frames\\v33_live_20261205_shore_day\\step_005_IDLE.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "shore_day_bright",
+      "session_id": "v33_live_20261205_shore_day",
+      "sha256": "68f4cf6ec39877d4c9bbaf896369f6544196ffafd252b743593ada073d4b4b77",
+      "camera_pitch": "level",
+      "lighting": "day",
+      "player": {
+        "feet": [
+          960,
+          756
+        ],
+        "bbox": [
+          856,
+          404,
+          1086,
+          944
+        ],
+        "occluded": false,
+        "note": "V3.3 实机白衣黑裙换装样本"
+      },
+      "targets": [
+        {
+          "id": 1,
+          "kind": "dust",
+          "bbox": [
+            1200,
+            412,
+            1252,
+            448
+          ],
+          "visible": true
+        }
+      ],
+      "negatives": [
+        {
+          "kind": "other",
+          "bbox": [
+            1100,
+            336,
+            1148,
+            378
+          ]
+        }
+      ],
+      "annotated_at": "2026-12-05T22:52:00",
+      "source": "v33_live_trial_20261205_223427"
+    },
+    {
+      "file": "dataset\\frames\\v33_live_20261205_shore_day\\step_007_IDLE.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "shore_day_bright",
+      "session_id": "v33_live_20261205_shore_day",
+      "sha256": "f8b89403ee3e27274b715bb21eb250f593ae4f3184a10afaf1d3a8783a37402e",
+      "camera_pitch": "level",
+      "lighting": "day",
+      "player": {
+        "feet": [
+          960,
+          756
+        ],
+        "bbox": [
+          856,
+          404,
+          1086,
+          944
+        ],
+        "occluded": false,
+        "note": "V3.3 实机白衣黑裙换装样本"
+      },
+      "targets": [
+        {
+          "id": 1,
+          "kind": "dust",
+          "bbox": [
+            1200,
+            412,
+            1252,
+            448
+          ],
+          "visible": true
+        }
+      ],
+      "negatives": [
+        {
+          "kind": "other",
+          "bbox": [
+            1100,
+            336,
+            1148,
+            378
+          ]
+        }
+      ],
+      "annotated_at": "2026-12-05T22:52:00",
+      "source": "v33_live_trial_20261205_223427"
     }
   ]
 }

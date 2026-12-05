@@ -13,10 +13,11 @@ CLUSTER_RADIUS = 16.0
 
 
 def _hud_exclusion_mask(shape=(INTERNAL_H, INTERNAL_W)):
-    """Return a uint8 mask (255 = valid playfield, 0 = HUD/border)."""
+    """Return a uint8 mask (255 = valid playfield, 0 = HUD/border/sky)."""
     h, w = shape[:2]
     mask = np.full((h, w), 255, dtype=np.uint8)
-    mask[:78, :] = 0
+    # Exclude top HUD bar + high-altitude sky/far-horizon unreachable targets (y < 130)
+    mask[:130, :] = 0
     mask[455:, :] = 0
     mask[:209, :203] = 0
     mask[340:, :125] = 0
@@ -171,10 +172,13 @@ def detect_ground_targets(frame, cluster_radius=CLUSTER_RADIUS):
     image = cv2.resize(frame, (INTERNAL_W, INTERNAL_H), interpolation=cv2.INTER_AREA)
     hsv = cv2.cvtColor(image, cv2.COLOR_BGR2HSV)
 
-    shine = cv2.inRange(hsv, (122, 34, 196), (152, 185, 255))
-    core = cv2.inRange(hsv, (122, 155, 50), (148, 255, 185))
-    # A faceted shard has bright lavender edges beside compact dark purple facets.
-    shine &= cv2.dilate(core, np.ones((7, 7), np.uint8))
+    # V3.3.1: 双分支兼容暗夜微尘与白天强光沙滩微尘，同时保持对花朵/紫岩/地图 0 误检
+    shine = cv2.inRange(hsv, (122, 24, 175), (160, 195, 255))
+    core_strict = cv2.inRange(hsv, (122, 155, 48), (148, 255, 185))
+    core_day = cv2.inRange(hsv, (132, 95, 120), (156, 180, 215))
+    core_any = core_strict | core_day
+    # A faceted shard has bright lavender edges beside compact purple facets.
+    shine &= cv2.dilate(core_any, np.ones((7, 7), np.uint8))
     shine &= _hud_exclusion_mask((INTERNAL_H, INTERNAL_W))
 
     feet, avatar_bbox = estimate_player_feet(image, hsv)
@@ -194,10 +198,10 @@ def detect_ground_targets(frame, cluster_radius=CLUSTER_RADIUS):
 
     raw_detections = []
     for x, y, w, h, area in stats[1:]:
-        if not (9 <= area <= 360 and 3 <= w <= 34 and 3 <= h <= 30):
+        if not (9 <= area <= 480 and 3 <= w <= 38 and 3 <= h <= 34):
             continue
         px, py = int(x + w // 2), int(y + h // 2)
-        if px < 15 or px > 899 or py < 80 or py > 453:
+        if px < 15 or px > 899 or py < 130 or py > 453:
             continue
 
         ry0, ry1 = max(0, py - 8), min(INTERNAL_H, py + 9)
@@ -206,24 +210,19 @@ def detect_ground_targets(frame, cluster_radius=CLUSTER_RADIUS):
         if region.size == 0:
             continue
 
-        # 1. Specular lavender-white glints on crystal edges
-        glints = cv2.countNonZero(cv2.inRange(region, (121, 20, 223), (156, 165, 255)))
-        if glints < 4:
+        c_strict = cv2.countNonZero(core_strict[ry0:ry1, rx0:rx1])
+        c_day = cv2.countNonZero(core_day[ry0:ry1, rx0:rx1])
+        if c_strict < 3 and c_day < 25:
             continue
 
-        # 2. Local dark purple crystal core must be present (rejects pure white/gold/cyan VFX)
-        core_px = cv2.countNonZero(core[ry0:ry1, rx0:rx1])
-        if core_px < 3:
-            continue
-
-        # 3. Sharp local luminance contrast (rejects flat purple rocks & dull flowers)
+        # 2. Sharp local luminance contrast (rejects flat purple rocks & dull flowers)
         reg_v = region[:, :, 2]
         peak_v = int(reg_v.max())
         vspan = peak_v - int(reg_v.min())
-        if vspan < 100:
+        if vspan < 95:
             continue
 
-        # 4. Outer-annulus context analysis (29x29 minus inner 13x13)
+        # 3. Outer-annulus context analysis (29x29 minus inner 13x13)
         sy0, sy1 = max(0, py - 14), min(INTERNAL_H, py + 15)
         sx0, sx1 = max(0, px - 14), min(INTERNAL_W, px + 15)
         surround = hsv[sy0:sy1, sx0:sx1]
@@ -240,13 +239,13 @@ def detect_ground_targets(frame, cluster_radius=CLUSTER_RADIUS):
             ring_median_v = float(np.median(ring_v))
             ring_bright_ratio = float(np.mean(ring_v >= 215))
             ring_purple_ratio = float(
-                np.mean((ring_h >= 122) & (ring_h <= 148) & (ring_s >= 86))
+                np.mean((ring_h >= 122) & (ring_h <= 152) & (ring_s >= 86))
             )
             ring_blue_ratio = float(
                 np.mean((ring_h >= 104) & (ring_h <= 123) & (ring_s >= 130))
             )
             ring_pink_ratio = float(
-                np.mean((ring_h >= 148) & (ring_h <= 175) & (ring_s >= 70) & (ring_v >= 130))
+                np.mean((ring_h >= 148) & (ring_h <= 175) & (ring_s >= 60) & (ring_v >= 125))
             )
         else:
             ring_median_v = 0.0
@@ -255,22 +254,43 @@ def detect_ground_targets(frame, cluster_radius=CLUSTER_RADIUS):
             ring_blue_ratio = 0.0
             ring_pink_ratio = 0.0
 
+        # 4. Two-regime specular glint validation:
+        #    (a) Standard/night branch (strict dark-purple core >= 3)
+        #    (b) Bright daytime branch (strong glint V>=235 + rich daytime purple body)
+        glints_223 = cv2.countNonZero(cv2.inRange(region, (121, 18, 223), (158, 165, 255)))
+        glints_235 = cv2.countNonZero(cv2.inRange(region, (121, 18, 235), (160, 160, 255)))
+        glints_mid = cv2.countNonZero(cv2.inRange(region, (121, 25, 180), (160, 185, 255)))
+        peak_over_bg = peak_v - ring_median_v
+
+        pass_standard = (c_strict >= 3) and (
+            glints_223 >= 4
+            or (ring_median_v < 100.0 and c_strict >= 15 and glints_mid >= 6 and vspan >= 115 and peak_over_bg >= 80.0)
+        )
+        pass_daytime = (
+            c_day >= 25
+            and glints_235 >= 8
+            and ring_purple_ratio < 0.25
+            and ring_pink_ratio < 0.25
+        )
+        if not (pass_standard or pass_daytime):
+            continue
+        glints = max(glints_223, glints_235, glints_mid if pass_standard else 0)
+
         # Reject large diffuse VFX glow / bright lamps / white shells
         if ring_bright_ratio > 0.42:
             continue
         # Reject blue flower patches unless backed by strong crystal glints + contrast
-        if ring_blue_ratio > 0.55 and (glints < 12 or vspan < 150):
+        if ring_blue_ratio > 0.55 and (glints_223 < 12 or vspan < 150):
             continue
         # Reject pink-magenta crystal rocks (e.g. purple-rocks boulders)
-        if ring_pink_ratio > 0.50 and glints < 10:
+        if ring_pink_ratio > 0.42 and (glints_223 < 12 or peak_over_bg < 85.0):
             continue
         # Uniform purple rock/leaf vs real crystal next to a purple flower bed
-        peak_over_bg = peak_v - ring_median_v
         if ring_purple_ratio > 0.78:
-            if not (glints >= 8 and vspan >= 145 and peak_over_bg >= 95.0):
+            if not (glints_223 >= 8 and vspan >= 145 and peak_over_bg >= 95.0):
                 continue
         elif ring_purple_ratio > 0.67:
-            if not (glints >= 8 and vspan >= 140 and peak_over_bg >= 80.0):
+            if not (glints_223 >= 8 and vspan >= 140 and peak_over_bg >= 80.0):
                 continue
 
         score = float(glints) * (1.0 + vspan / 255.0) + float(area) * 0.15

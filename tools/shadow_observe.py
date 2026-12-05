@@ -292,8 +292,8 @@ def _iter_live_game(duration_s: float, interval_s: float, max_frames: int):
 def main():
     ap = argparse.ArgumentParser(description='V3.3 实机只读影子观测（严禁发键鼠）')
     ap.add_argument('--offline-dir', default=None, help='离线图片目录（用于离线基准/回放测试）')
-    ap.add_argument('--duration', type=float, default=150.0, help='实机观测时长（秒，默认 150）')
-    ap.add_argument('--interval', type=float, default=0.20, help='实机抓帧间隔（秒，默认 0.2）')
+    ap.add_argument('--duration', type=float, default=90.0, help='实机观测时长（秒，默认 90）')
+    ap.add_argument('--interval', type=float, default=0.05, help='实机抓帧间隔（秒，默认 0.05）')
     ap.add_argument('--max-frames', type=int, default=0, help='最多处理帧数（0=不限）')
     ap.add_argument('--out', default=None, help='输出目录（默认 logs/shadow/<时间戳>）')
     ap.add_argument('--no-vis', action='store_true', help='不导出可视化叠加图')

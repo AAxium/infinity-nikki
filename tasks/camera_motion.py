@@ -44,6 +44,24 @@ import numpy as np
 from tasks.dust_vision import INTERNAL_H, INTERNAL_W, _hud_exclusion_mask
 
 DEFAULT_CENTER = (INTERNAL_W / 2.0, INTERNAL_H / 2.0)
+_ORB_CACHE = {}
+_BF_MATCHER = None
+_DEFAULT_BG_MASK_CACHE = {}
+
+
+def _get_orb(n_features: int):
+    orb = _ORB_CACHE.get(n_features)
+    if orb is None:
+        orb = cv2.ORB_create(nfeatures=n_features)
+        _ORB_CACHE[n_features] = orb
+    return orb
+
+
+def _get_bf_matcher():
+    global _BF_MATCHER
+    if _BF_MATCHER is None:
+        _BF_MATCHER = cv2.BFMatcher(cv2.NORM_HAMMING, crossCheck=False)
+    return _BF_MATCHER
 
 
 @dataclass
@@ -249,7 +267,7 @@ def estimate_camera_motion(
     curr_frame,
     reference_center=DEFAULT_CENTER,
     mask=None,
-    n_features=600,
+    n_features=500,
     ratio_thresh=0.75,
     ransac_reproj_thresh=3.0,
     min_keypoints=12,
@@ -257,8 +275,13 @@ def estimate_camera_motion(
     min_inliers=6,
     min_inlier_ratio=0.35,
     max_displacement=300.0,
+    work_scale=0.5,
 ):
     """Estimate full 2x3 affine camera motion between two frames and return relative displacement.
+
+    V3.3.1 性能优化：在 `work_scale`（默认 0.5，即 480x270）上提取 ORB 与估计完整 2x3 仿射矩阵，
+    再按精确几何关系 `M_full = [A | t / work_scale]` 还原至 960x540 坐标系，严格保持完整仿射
+    矩阵与 `c - A @ c` 中心补偿公式不变。
 
     Safe degradation:
     When frames are empty, textureless, keypoints/matches are insufficient, or
@@ -274,11 +297,40 @@ def estimate_camera_motion(
             ok=False, degraded=True, reason='empty_frame', reference_center=ref_c
         )
 
-    bg_mask = mask if mask is not None else build_background_mask((INTERNAL_H, INTERNAL_W))
+    scale = float(work_scale) if (0.25 <= float(work_scale) <= 1.0) else 1.0
+    if mask is None:
+        bg_mask = _DEFAULT_BG_MASK_CACHE.get(scale)
+        if bg_mask is None:
+            full_mask = build_background_mask((INTERNAL_H, INTERNAL_W))
+            if scale < 1.0:
+                bg_mask = cv2.resize(
+                    full_mask,
+                    (int(round(INTERNAL_W * scale)), int(round(INTERNAL_H * scale))),
+                    interpolation=cv2.INTER_NEAREST,
+                )
+            else:
+                bg_mask = full_mask
+            _DEFAULT_BG_MASK_CACHE[scale] = bg_mask
+    else:
+        bg_mask = (
+            cv2.resize(
+                mask,
+                (int(round(INTERNAL_W * scale)), int(round(INTERNAL_H * scale))),
+                interpolation=cv2.INTER_NEAREST,
+            )
+            if scale < 1.0 else mask
+        )
 
-    orb = cv2.ORB_create(nfeatures=n_features)
-    kp1, des1 = orb.detectAndCompute(g1, bg_mask)
-    kp2, des2 = orb.detectAndCompute(g2, bg_mask)
+    if scale < 1.0:
+        w_s, h_s = int(round(INTERNAL_W * scale)), int(round(INTERNAL_H * scale))
+        g1_w = cv2.resize(g1, (w_s, h_s), interpolation=cv2.INTER_AREA)
+        g2_w = cv2.resize(g2, (w_s, h_s), interpolation=cv2.INTER_AREA)
+    else:
+        g1_w, g2_w = g1, g2
+
+    orb = _get_orb(n_features)
+    kp1, des1 = orb.detectAndCompute(g1_w, bg_mask)
+    kp2, des2 = orb.detectAndCompute(g2_w, bg_mask)
     n_kp1 = len(kp1) if kp1 is not None else 0
     n_kp2 = len(kp2) if kp2 is not None else 0
 
@@ -292,7 +344,7 @@ def estimate_camera_motion(
             num_keypoints_curr=n_kp2,
         )
 
-    matcher = cv2.BFMatcher(cv2.NORM_HAMMING, crossCheck=False)
+    matcher = _get_bf_matcher()
     knn = matcher.knnMatch(des1, des2, k=2)
     good = []
     for pair in knn:
@@ -316,7 +368,7 @@ def estimate_camera_motion(
     pts2 = np.float32([kp2[m.trainIdx].pt for m in good]).reshape(-1, 1, 2)
 
     # Check spatial spread of matched points to avoid collinear/point degeneracy
-    if float(np.std(pts1[:, 0, 0])) < 2.0 and float(np.std(pts1[:, 0, 1])) < 2.0:
+    if float(np.std(pts1[:, 0, 0])) < 2.0 * scale and float(np.std(pts1[:, 0, 1])) < 2.0 * scale:
         return CameraMotionResult(
             ok=False,
             degraded=True,
@@ -331,7 +383,7 @@ def estimate_camera_motion(
         pts1,
         pts2,
         method=cv2.RANSAC,
-        ransacReprojThreshold=ransac_reproj_thresh,
+        ransacReprojThreshold=max(1.5, ransac_reproj_thresh * scale),
         maxIters=2000,
         confidence=0.99,
     )
@@ -346,6 +398,11 @@ def estimate_camera_motion(
             num_keypoints_curr=n_kp2,
             num_matches=len(good),
         )
+
+    # 精确还原平移项到 960x540 坐标系（线性矩阵 A 与缩放无关，t_full = t_scaled / scale）
+    M = np.asarray(M, dtype=np.float64)
+    if scale < 1.0:
+        M[:, 2] /= scale
 
     num_inliers = int(np.count_nonzero(inliers))
     inlier_ratio = num_inliers / float(len(good))

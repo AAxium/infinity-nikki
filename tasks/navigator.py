@@ -872,7 +872,7 @@ class Navigator:
                             'history': tracker.history,
                         }
                 else:
-                    t.sleep(.18)
+                    t.sleep(.06)
         finally:
             if safety_guard is not None:
                 safety_guard.release_all_keys(t)
