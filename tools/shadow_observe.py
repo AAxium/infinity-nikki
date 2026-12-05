@@ -18,6 +18,7 @@ from collections import Counter
 from datetime import datetime
 import json
 import math
+import os
 from pathlib import Path
 import sys
 import time
@@ -313,7 +314,12 @@ def main():
         frames = _iter_live_game(args.duration, args.interval, args.max_frames)
 
     summary = run_shadow_on_frames(frames, out_dir=out_dir, save_vis=not args.no_vis)
-    print(json.dumps(summary, ensure_ascii=False, indent=2))
+    print(json.dumps(summary, ensure_ascii=False, indent=2), flush=True)
+    if not args.offline_dir:
+        # ok-script 的 DeviceManager/update_window_size 含非守护后台线程，需主动退出进程避免终端卡住
+        sys.stdout.flush()
+        sys.stderr.flush()
+        os._exit(0)
     return 0
 
 

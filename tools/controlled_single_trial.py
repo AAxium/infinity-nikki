@@ -21,6 +21,7 @@
 import argparse
 from datetime import datetime
 import json
+import os
 from pathlib import Path
 import sys
 import time
@@ -264,7 +265,12 @@ def main():
         )
 
     summary = run_controlled_trial(task, guard, out_dir=out_dir, dry_run=dry_run)
-    print(json.dumps(summary, ensure_ascii=False, indent=2))
+    print(json.dumps(summary, ensure_ascii=False, indent=2), flush=True)
+    if not args.offline_dir:
+        # ok-script 的后台监听线程为非守护线程，主动退出避免终端无法返回提示符
+        sys.stdout.flush()
+        sys.stderr.flush()
+        os._exit(0)
     return 0
 
 
