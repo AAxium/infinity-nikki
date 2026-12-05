@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>星海 · 无限暖暖</title>
+<link rel="stylesheet" href="/static/app.css?v=20">
+</head>
+<body>
+<a class="skip-link" href="#content">跳到主要内容</a>
+
+<div class="aurora" aria-hidden="true">
+  <span class="aurora-orb orb-1"></span>
+  <span class="aurora-orb orb-2"></span>
+  <span class="aurora-orb orb-3"></span>
+</div>
+<div class="starfield" aria-hidden="true"></div>
+
+<div class="app">
+  <!-- ============ 侧栏 ============ -->
+  <nav class="rail" aria-label="主导航">
+    <div class="logo">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <defs>
+          <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#F2C572"/>
+            <stop offset="1" stop-color="#C9A6FF"/>
+          </linearGradient>
+        </defs>
+        <path fill="url(#lg)" d="M20 2l4.3 10.6L35 15l-8.2 6.5L29.5 33 20 26.6 10.5 33l2.7-11.5L5 15l10.7-2.4z"/>
+      </svg>
+    </div>
+
+    <button class="tab" data-view="today" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg>
+      <span>今日</span>
+    </button>
+    <button class="tab" data-view="map">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3.5L3.5 5.6v15L9 18.4l6 2.1 5.5-2.1v-15L15 5.6z"/><path d="M9 3.5v15M15 5.6v14.9"/></svg>
+      <span>星图</span>
+    </button>
+    <button class="tab" data-view="records">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 012-2h12a2 2 0 012 2v14.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+      <span>足迹</span>
+    </button>
+    <button class="tab" data-view="settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1a2 2 0 01-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 01-4 0v-.1a1.7 1.7 0 00-1-1.5 1.7 1.7 0 00-1.9.3l-.1.1a2 2 0 01-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H3a2 2 0 010-4h.1a1.7 1.7 0 001.5-1 1.7 1.7 0 00-.3-1.9l-.1-.1a2 2 0 012.8-2.8l.1.1a1.7 1.7 0 001.9.3h.1a1.7 1.7 0 001-1.5V3a2 2 0 014 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.9-.3l.1-.1a2 2 0 012.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.9v.1a1.7 1.7 0 001.5 1H21a2 2 0 010 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>
+      <span>设置</span>
+    </button>
+
+    <div class="rail-foot">
+      <span class="status-dot" id="gameDot" data-tone="idle"></span>
+      <span class="rail-note" id="gameNote">连接中</span>
+    </div>
+  </nav>
+
+  <!-- ============ 主体 ============ -->
+  <div class="stage">
+    <header class="hero">
+      <div class="hero-text">
+        <p class="hero-eyebrow" id="greeting">星海</p>
+        <h1 id="viewTitle">今日</h1>
+      </div>
+      <div class="hero-right">
+        <button class="icon-btn" id="btnRefresh" aria-label="刷新">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M21 12a9 9 0 11-3-6.7"/><path d="M21 3v6h-6"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="content" id="content">
+
+      <!-- ============ 今日 ============ -->
+      <section class="view" id="view-today">
+        <div class="bento">
+          <article class="tile tile-wide hero-tile" id="tileAction">
+            <div class="tile-hd">
+              <span class="tile-eyebrow">助手</span>
+              <span class="badge" id="statusBadge" data-tone="idle">准备中</span>
+            </div>
+            <div class="action-body" id="actionBody"></div>
+          </article>
+
+          <article class="tile tile-progress">
+            <div class="tile-hd">
+              <span class="tile-eyebrow">星海拾光</span>
+              <span class="tile-val num" id="scoreVal">—</span>
+            </div>
+            <div id="scoreBody"></div>
+          </article>
+
+          <article class="tile tile-counts">
+            <div class="tile-hd">
+              <span class="tile-eyebrow">今日采集</span>
+            </div>
+            <div id="countsBody"></div>
+          </article>
+
+          <article class="tile tile-wide">
+            <div class="tile-hd">
+              <span class="tile-eyebrow">今日心愿</span>
+              <span class="tile-note" id="wishNote"></span>
+            </div>
+            <div id="wishBody"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ 星图 ============ -->
+      <section class="view" id="view-map" hidden>
+        <div class="map-layout">
+          <div class="map-frame" id="mapStage">
+            <div class="map-bar">
+              <div class="chips" role="tablist" aria-label="路线选择" id="routeChips"></div>
+              <div class="map-tools">
+                <button class="icon-btn sm" id="btnZoomOut" aria-label="缩小">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14"/></svg>
+                </button>
+                <button class="icon-btn sm" id="btnFit" aria-label="适应窗口">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4"/></svg>
+                </button>
+                <button class="icon-btn sm" id="btnZoomIn" aria-label="放大">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="map-canvas-wrap" id="mapWrap">
+              <canvas id="mapCanvas" width="960" height="495" role="img" aria-labelledby="mapAlt"></canvas>
+              <p class="sr-only" id="mapAlt">星海地图与八条采集路线，路线详情见下方</p>
+              <div class="map-tip" id="mapTip" hidden></div>
+              <div class="map-key">
+                <span><i class="key-dot" style="background:var(--gold)"></i>传送点</span>
+                <span><i class="key-dot" style="background:var(--violet)"></i>采集处</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="map-side">
+            <article class="tile">
+              <div class="tile-hd"><span class="tile-eyebrow">路线详情</span></div>
+              <div id="routeDetail"></div>
+            </article>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ============ 足迹 ============ -->
+      <section class="view" id="view-records" hidden>
+        <div class="bento bento-2">
+          <article class="tile">
+            <div class="tile-hd">
+              <span class="tile-eyebrow">最近的运行</span>
+              <span class="tile-note" id="runsNote"></span>
+            </div>
+            <div id="runsBody"></div>
+          </article>
+          <article class="tile">
+            <div class="tile-hd">
+              <span class="tile-eyebrow">每日产出</span>
+              <span class="tile-note" id="dailyNote"></span>
+            </div>
+            <div id="dailyBody"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ 设置 ============ -->
+      <section class="view" id="view-settings" hidden>
+        <div class="bento bento-2">
+          <article class="tile">
+            <div class="tile-hd"><span class="tile-eyebrow">可以做的事</span></div>
+            <div id="taskBody"></div>
+          </article>
+          <article class="tile">
+            <div class="tile-hd"><span class="tile-eyebrow">运行状况</span></div>
+            <div id="envBody"></div>
+          </article>
+        </div>
+        <details class="advanced">
+          <summary>详细信息</summary>
+          <div class="bento bento-2" style="margin-top:16px">
+            <article class="tile">
+              <div class="tile-hd"><span class="tile-eyebrow">日志</span></div>
+              <div class="log" id="taskLog">暂无记录</div>
+            </article>
+            <article class="tile">
+              <div class="tile-hd"><span class="tile-eyebrow">版本</span></div>
+              <div id="aboutBody"></div>
+            </article>
+          </div>
+        </details>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<div class="scrim" id="scrim" data-open="false"></div>
+<aside class="sheet" id="sheet" data-open="false" role="dialog" aria-modal="true"
+       aria-labelledby="sheetTitle" tabindex="-1">
+  <div class="sheet-hd">
+    <h3 id="sheetTitle">详情</h3>
+    <button class="icon-btn" id="btnCloseSheet" aria-label="关闭">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="sheet-body" id="sheetBody"></div>
+</aside>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="/static/app.js?v=20"></script>
+</body>
+</html>

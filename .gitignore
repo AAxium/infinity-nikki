@@ -1,0 +1,56 @@
+# ===== Python 依赖与缓存 =====
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+.venv-runtime/
+venv/
+ENV/
+env/
+.uv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ===== 构建与打包产物 =====
+build/
+dist/
+*.egg-info/
+*.egg
+*.whl
+*.zip
+*.tar.gz
+
+# ===== 运行日志、回放与大体积数据集原始截图 =====
+logs/
+*.log
+*.pid
+dataset/frames/
+
+# ===== 本地敏感配置、凭据与本机调度产物 =====
+.env
+.env.*
+!.env.example
+*.secret
+*.key
+*.pem
+*credentials*
+*token*.json
+mcp_credentials*
+work/job.json
+work/run_worker.cmd
+work/task.xml
+work/recognition-runtime/
+
+# ===== IDE 与系统文件 =====
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini

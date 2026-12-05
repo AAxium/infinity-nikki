@@ -1,0 +1,1742 @@
+{
+  "version": 1,
+  "images": [
+    {
+      "file": "dataset/frames/seed_2026-12-05/dig.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "unknown",
+      "sha256": "f17c93fb7cf49fa995eecc9d3d0acab04af96bfdd85c6d267bb756fc128660cf",
+      "camera_pitch": "level",
+      "lighting": "day",
+      "player": {
+        "feet": [
+          960,
+          748
+        ],
+        "bbox": null,
+        "occluded": false,
+        "note": "",
+        "proposal": true
+      },
+      "targets": [],
+      "negatives": [],
+      "annotated_at": null,
+      "source": "tests/images seed",
+      "session_id": "seed_2026-12-05",
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/seed_2026-12-05/map.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "map_overview",
+      "sha256": "794fa9c8da1b66b63f59ea2310e9b9d7f3e5de6083ad293f272a4256d9a610a0",
+      "camera_pitch": "level",
+      "lighting": "day",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": ""
+      },
+      "targets": [
+        {
+          "id": 1,
+          "kind": "soul",
+          "bbox": [
+            410,
+            320,
+            450,
+            360
+          ],
+          "visible": true,
+          "proposal": true
+        }
+      ],
+      "negatives": [],
+      "annotated_at": null,
+      "source": "tests/images seed",
+      "session_id": "seed_2026-12-05",
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/seed_2026-12-05/photo.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "unknown",
+      "sha256": "7f115b17f9a71caf25db5a65a3e3e7cca09100d49ec356db380edc0b837eb8b0",
+      "camera_pitch": "level",
+      "lighting": "day",
+      "player": {
+        "feet": [
+          960,
+          786
+        ],
+        "bbox": null,
+        "occluded": false,
+        "note": "",
+        "proposal": true
+      },
+      "targets": [],
+      "negatives": [],
+      "annotated_at": null,
+      "source": "tests/images seed",
+      "session_id": "seed_2026-12-05",
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/seed_2026-12-05/purple-rocks.png",
+      "width": 960,
+      "height": 540,
+      "scene": "rock_area",
+      "sha256": "b8f26276bd18bab34e91f4adffe5278ec0a50f56c234243d9708456c39b69ab6",
+      "camera_pitch": "level",
+      "lighting": "day",
+      "player": {
+        "feet": [
+          480,
+          374
+        ],
+        "bbox": null,
+        "occluded": false,
+        "note": "",
+        "proposal": true
+      },
+      "targets": [],
+      "negatives": [],
+      "annotated_at": null,
+      "source": "tests/images seed",
+      "session_id": "seed_2026-12-05",
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/seed_2026-12-05/shards.png",
+      "width": 960,
+      "height": 540,
+      "scene": "shore_night",
+      "sha256": "e60b31324c1e5ca4b167c854e2d92c3cc2c6cc238f8320f5c71142adf2f72a94",
+      "camera_pitch": "level",
+      "lighting": "day",
+      "player": {
+        "feet": [
+          480,
+          380
+        ],
+        "bbox": null,
+        "occluded": false,
+        "note": "",
+        "proposal": true
+      },
+      "targets": [
+        {
+          "id": 1,
+          "kind": "dust",
+          "bbox": [
+            236,
+            369,
+            252,
+            385
+          ],
+          "visible": true,
+          "proposal": true
+        },
+        {
+          "id": 2,
+          "kind": "dust",
+          "bbox": [
+            227,
+            367,
+            243,
+            383
+          ],
+          "visible": true,
+          "proposal": true
+        },
+        {
+          "id": 3,
+          "kind": "dust",
+          "bbox": [
+            217,
+            369,
+            233,
+            385
+          ],
+          "visible": true,
+          "proposal": true
+        },
+        {
+          "id": 4,
+          "kind": "dust",
+          "bbox": [
+            209,
+            362,
+            225,
+            378
+          ],
+          "visible": true,
+          "proposal": true
+        },
+        {
+          "id": 5,
+          "kind": "dust",
+          "bbox": [
+            438,
+            165,
+            454,
+            181
+          ],
+          "visible": true,
+          "proposal": true
+        },
+        {
+          "id": 6,
+          "kind": "dust",
+          "bbox": [
+            395,
+            170,
+            411,
+            186
+          ],
+          "visible": true,
+          "proposal": true
+        },
+        {
+          "id": 7,
+          "kind": "dust",
+          "bbox": [
+            424,
+            163,
+            440,
+            179
+          ],
+          "visible": true,
+          "proposal": true
+        },
+        {
+          "id": 8,
+          "kind": "dust",
+          "bbox": [
+            174,
+            408,
+            190,
+            424
+          ],
+          "visible": true,
+          "proposal": true
+        },
+        {
+          "id": 9,
+          "kind": "dust",
+          "bbox": [
+            437,
+            154,
+            453,
+            170
+          ],
+          "visible": true,
+          "proposal": true
+        },
+        {
+          "id": 10,
+          "kind": "dust",
+          "bbox": [
+            160,
+            397,
+            176,
+            413
+          ],
+          "visible": true,
+          "proposal": true
+        },
+        {
+          "id": 11,
+          "kind": "dust",
+          "bbox": [
+            421,
+            152,
+            437,
+            168
+          ],
+          "visible": true,
+          "proposal": true
+        }
+      ],
+      "negatives": [],
+      "annotated_at": null,
+      "source": "tests/images seed",
+      "session_id": "seed_2026-12-05",
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/seed_2026-12-05/shore-flowers.png",
+      "width": 960,
+      "height": 540,
+      "scene": "flower_field",
+      "sha256": "86ccb6d94cb24b2272c0ce9b624d02a52d62878cf69aba47809d847d5f5114be",
+      "camera_pitch": "level",
+      "lighting": "day",
+      "player": {
+        "feet": [
+          480,
+          381
+        ],
+        "bbox": null,
+        "occluded": false,
+        "note": "",
+        "proposal": true
+      },
+      "targets": [],
+      "negatives": [],
+      "annotated_at": null,
+      "source": "tests/images seed",
+      "session_id": "seed_2026-12-05",
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/seed_2026-12-05/star-map.png",
+      "width": 960,
+      "height": 540,
+      "scene": "map_overview",
+      "sha256": "128bccd25f474970dcdf58f8577866ea3faecd3457aac73c420ce52cccb9da38",
+      "camera_pitch": "level",
+      "lighting": "day",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": ""
+      },
+      "targets": [
+        {
+          "id": 1,
+          "kind": "soul",
+          "bbox": [
+            537,
+            223,
+            557,
+            243
+          ],
+          "visible": true,
+          "proposal": true
+        },
+        {
+          "id": 2,
+          "kind": "soul",
+          "bbox": [
+            515,
+            233,
+            535,
+            253
+          ],
+          "visible": true,
+          "proposal": true
+        },
+        {
+          "id": 3,
+          "kind": "soul",
+          "bbox": [
+            477,
+            256,
+            497,
+            276
+          ],
+          "visible": true,
+          "proposal": true
+        }
+      ],
+      "negatives": [],
+      "annotated_at": null,
+      "source": "tests/images seed",
+      "session_id": "seed_2026-12-05",
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/seed_2026-12-05/valley-overview.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "map_overview",
+      "sha256": "90be2c01634bc88c81f36f9b6c9b417d47d6bd76bd7c04e08b2caf4d5ceb7862",
+      "camera_pitch": "level",
+      "lighting": "day",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": ""
+      },
+      "targets": [],
+      "negatives": [],
+      "annotated_at": null,
+      "source": "tests/images seed",
+      "session_id": "seed_2026-12-05",
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/seed_2026-12-05/world.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "shore_day",
+      "sha256": "da1601a9b0d05fe5ce0bb8b4165fe9a58b4dc9b3306906ea55be6fdb372aadbe",
+      "camera_pitch": "level",
+      "lighting": "day",
+      "player": {
+        "feet": [
+          960,
+          680
+        ],
+        "bbox": null,
+        "occluded": false,
+        "note": "",
+        "proposal": true
+      },
+      "targets": [],
+      "negatives": [],
+      "annotated_at": null,
+      "source": "tests/images seed",
+      "session_id": "seed_2026-12-05",
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/20261205_152027_map_overview/map_overview_000000.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "map_overview",
+      "session_id": "20261205_152027_map_overview",
+      "sha256": null,
+      "camera_pitch": "down",
+      "lighting": "night",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": "地图界面无角色"
+      },
+      "targets": [],
+      "negatives": [],
+      "annotated_at": null,
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/20261205_152027_map_overview/map_overview_000001.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "map_overview",
+      "session_id": "20261205_152027_map_overview",
+      "sha256": null,
+      "camera_pitch": "down",
+      "lighting": "night",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": "地图界面无角色"
+      },
+      "targets": [],
+      "negatives": [],
+      "annotated_at": null,
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/20261205_152027_map_overview/map_overview_000002.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "map_overview",
+      "session_id": "20261205_152027_map_overview",
+      "sha256": null,
+      "camera_pitch": "down",
+      "lighting": "night",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": "地图界面无角色"
+      },
+      "targets": [],
+      "negatives": [],
+      "annotated_at": null,
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/20261205_152027_map_overview/map_overview_000003.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "map_overview",
+      "session_id": "20261205_152027_map_overview",
+      "sha256": null,
+      "camera_pitch": "down",
+      "lighting": "night",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": "地图界面无角色"
+      },
+      "targets": [
+        {
+          "id": 1,
+          "kind": "soul",
+          "bbox": [
+            1094,
+            858,
+            1134,
+            898
+          ],
+          "visible": true,
+          "proposal": true
+        }
+      ],
+      "negatives": [],
+      "annotated_at": null,
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/20261205_152027_map_overview/map_overview_000004.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "map_overview",
+      "session_id": "20261205_152027_map_overview",
+      "sha256": null,
+      "camera_pitch": "down",
+      "lighting": "night",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": "地图界面无角色"
+      },
+      "targets": [
+        {
+          "id": 1,
+          "kind": "soul",
+          "bbox": [
+            1024,
+            748,
+            1064,
+            788
+          ],
+          "visible": true,
+          "proposal": true
+        }
+      ],
+      "negatives": [],
+      "annotated_at": null,
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/20261205_152027_map_overview/map_overview_000005.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "map_overview",
+      "session_id": "20261205_152027_map_overview",
+      "sha256": null,
+      "camera_pitch": "down",
+      "lighting": "night",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": "地图界面无角色"
+      },
+      "targets": [
+        {
+          "id": 1,
+          "kind": "soul",
+          "bbox": [
+            870,
+            712,
+            910,
+            752
+          ],
+          "visible": true,
+          "proposal": true
+        }
+      ],
+      "negatives": [],
+      "annotated_at": null,
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/20261205_152027_map_overview/map_overview_000006.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "map_overview",
+      "session_id": "20261205_152027_map_overview",
+      "sha256": null,
+      "camera_pitch": "down",
+      "lighting": "night",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": "地图界面无角色"
+      },
+      "targets": [
+        {
+          "id": 1,
+          "kind": "soul",
+          "bbox": [
+            756,
+            628,
+            796,
+            668
+          ],
+          "visible": true,
+          "proposal": true
+        }
+      ],
+      "negatives": [],
+      "annotated_at": null,
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/20261205_152027_map_overview/map_overview_000007.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "map_overview",
+      "session_id": "20261205_152027_map_overview",
+      "sha256": null,
+      "camera_pitch": "down",
+      "lighting": "night",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": "地图界面无角色"
+      },
+      "targets": [
+        {
+          "id": 1,
+          "kind": "soul",
+          "bbox": [
+            762,
+            702,
+            802,
+            742
+          ],
+          "visible": true,
+          "proposal": true
+        }
+      ],
+      "negatives": [],
+      "annotated_at": null,
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/20261205_152027_map_overview/map_overview_000008.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "map_overview",
+      "session_id": "20261205_152027_map_overview",
+      "sha256": null,
+      "camera_pitch": "down",
+      "lighting": "night",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": "地图界面无角色"
+      },
+      "targets": [
+        {
+          "id": 1,
+          "kind": "soul",
+          "bbox": [
+            756,
+            808,
+            796,
+            848
+          ],
+          "visible": true,
+          "proposal": true
+        }
+      ],
+      "negatives": [],
+      "annotated_at": null,
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/20261205_152027_map_overview/map_overview_000009.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "map_overview",
+      "session_id": "20261205_152027_map_overview",
+      "sha256": null,
+      "camera_pitch": "down",
+      "lighting": "night",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": "地图界面无角色"
+      },
+      "targets": [],
+      "negatives": [],
+      "annotated_at": null,
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/20261205_152027_map_overview/map_overview_000010.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "map_overview",
+      "session_id": "20261205_152027_map_overview",
+      "sha256": null,
+      "camera_pitch": "down",
+      "lighting": "night",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": "地图界面无角色"
+      },
+      "targets": [],
+      "negatives": [],
+      "annotated_at": null,
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/20261205_152027_map_overview/map_overview_000011.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "map_overview",
+      "session_id": "20261205_152027_map_overview",
+      "sha256": null,
+      "camera_pitch": "down",
+      "lighting": "night",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": "地图界面无角色"
+      },
+      "targets": [
+        {
+          "id": 1,
+          "kind": "soul",
+          "bbox": [
+            656,
+            872,
+            696,
+            912
+          ],
+          "visible": true,
+          "proposal": true
+        }
+      ],
+      "negatives": [],
+      "annotated_at": null,
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/20261205_152027_map_overview/map_overview_000012.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "map_overview",
+      "session_id": "20261205_152027_map_overview",
+      "sha256": null,
+      "camera_pitch": "down",
+      "lighting": "night",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": "地图界面无角色"
+      },
+      "targets": [
+        {
+          "id": 1,
+          "kind": "soul",
+          "bbox": [
+            594,
+            698,
+            634,
+            738
+          ],
+          "visible": true,
+          "proposal": true
+        }
+      ],
+      "negatives": [],
+      "annotated_at": null,
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/20261205_152027_map_overview/map_overview_000013.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "map_overview",
+      "session_id": "20261205_152027_map_overview",
+      "sha256": null,
+      "camera_pitch": "down",
+      "lighting": "night",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": "地图界面无角色"
+      },
+      "targets": [
+        {
+          "id": 1,
+          "kind": "soul",
+          "bbox": [
+            488,
+            548,
+            528,
+            588
+          ],
+          "visible": true,
+          "proposal": true
+        }
+      ],
+      "negatives": [],
+      "annotated_at": null,
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/20261205_152027_map_overview/map_overview_000014.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "map_overview",
+      "session_id": "20261205_152027_map_overview",
+      "sha256": null,
+      "camera_pitch": "down",
+      "lighting": "night",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": "地图界面无角色"
+      },
+      "targets": [
+        {
+          "id": 1,
+          "kind": "soul",
+          "bbox": [
+            282,
+            436,
+            322,
+            476
+          ],
+          "visible": true,
+          "proposal": true
+        }
+      ],
+      "negatives": [],
+      "annotated_at": null,
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/20261205_152027_map_overview/map_overview_000015.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "map_overview",
+      "session_id": "20261205_152027_map_overview",
+      "sha256": null,
+      "camera_pitch": "down",
+      "lighting": "night",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": "地图界面无角色"
+      },
+      "targets": [
+        {
+          "id": 1,
+          "kind": "soul",
+          "bbox": [
+            42,
+            400,
+            82,
+            440
+          ],
+          "visible": true,
+          "proposal": true
+        }
+      ],
+      "negatives": [],
+      "annotated_at": null,
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/20261205_152027_map_overview/map_overview_000016.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "map_overview",
+      "session_id": "20261205_152027_map_overview",
+      "sha256": null,
+      "camera_pitch": "down",
+      "lighting": "night",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": "地图界面无角色"
+      },
+      "targets": [],
+      "negatives": [],
+      "annotated_at": null,
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/20261205_152027_map_overview/map_overview_000017.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "map_overview",
+      "session_id": "20261205_152027_map_overview",
+      "sha256": null,
+      "camera_pitch": "down",
+      "lighting": "night",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": "地图界面无角色"
+      },
+      "targets": [],
+      "negatives": [],
+      "annotated_at": null,
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/20261205_152027_map_overview/map_overview_000018.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "map_overview",
+      "session_id": "20261205_152027_map_overview",
+      "sha256": null,
+      "camera_pitch": "down",
+      "lighting": "night",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": "地图界面无角色"
+      },
+      "targets": [],
+      "negatives": [],
+      "annotated_at": null,
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/20261205_152027_map_overview/map_overview_000019.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "map_overview",
+      "session_id": "20261205_152027_map_overview",
+      "sha256": null,
+      "camera_pitch": "down",
+      "lighting": "night",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": "地图界面无角色"
+      },
+      "targets": [],
+      "negatives": [],
+      "annotated_at": null,
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/20261205_152027_map_overview/map_overview_000020.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "map_overview",
+      "session_id": "20261205_152027_map_overview",
+      "sha256": null,
+      "camera_pitch": "down",
+      "lighting": "night",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": "地图界面无角色"
+      },
+      "targets": [],
+      "negatives": [],
+      "annotated_at": null,
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/20261205_152027_map_overview/map_overview_000021.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "map_overview",
+      "session_id": "20261205_152027_map_overview",
+      "sha256": null,
+      "camera_pitch": "down",
+      "lighting": "night",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": "地图界面无角色"
+      },
+      "targets": [
+        {
+          "id": 1,
+          "kind": "soul",
+          "bbox": [
+            904,
+            306,
+            944,
+            346
+          ],
+          "visible": true,
+          "proposal": true
+        }
+      ],
+      "negatives": [],
+      "annotated_at": null,
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/20261205_152027_map_overview/map_overview_000022.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "map_overview",
+      "session_id": "20261205_152027_map_overview",
+      "sha256": null,
+      "camera_pitch": "down",
+      "lighting": "night",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": "地图界面无角色"
+      },
+      "targets": [],
+      "negatives": [],
+      "annotated_at": null,
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/20261205_152027_map_overview/map_overview_000023.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "map_overview",
+      "session_id": "20261205_152027_map_overview",
+      "sha256": null,
+      "camera_pitch": "down",
+      "lighting": "night",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": "地图界面无角色"
+      },
+      "targets": [],
+      "negatives": [],
+      "annotated_at": null,
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/20261205_152027_map_overview/map_overview_000024.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "map_overview",
+      "session_id": "20261205_152027_map_overview",
+      "sha256": null,
+      "camera_pitch": "down",
+      "lighting": "night",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": "地图界面无角色"
+      },
+      "targets": [],
+      "negatives": [],
+      "annotated_at": null,
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/20261205_152027_map_overview/map_overview_000025.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "map_overview",
+      "session_id": "20261205_152027_map_overview",
+      "sha256": null,
+      "camera_pitch": "down",
+      "lighting": "night",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": "地图界面无角色"
+      },
+      "targets": [],
+      "negatives": [],
+      "annotated_at": null,
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/20261205_152027_map_overview/map_overview_000026.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "map_overview",
+      "session_id": "20261205_152027_map_overview",
+      "sha256": null,
+      "camera_pitch": "down",
+      "lighting": "night",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": "地图界面无角色"
+      },
+      "targets": [],
+      "negatives": [],
+      "annotated_at": null,
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/20261205_152027_map_overview/map_overview_000027.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "map_overview",
+      "session_id": "20261205_152027_map_overview",
+      "sha256": null,
+      "camera_pitch": "down",
+      "lighting": "night",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": "地图界面无角色"
+      },
+      "targets": [],
+      "negatives": [],
+      "annotated_at": null,
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/20261205_152027_map_overview/map_overview_000028.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "map_overview",
+      "session_id": "20261205_152027_map_overview",
+      "sha256": null,
+      "camera_pitch": "down",
+      "lighting": "night",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": "地图界面无角色"
+      },
+      "targets": [],
+      "negatives": [],
+      "annotated_at": null,
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/20261205_152027_map_overview/map_overview_000029.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "map_overview",
+      "session_id": "20261205_152027_map_overview",
+      "sha256": null,
+      "camera_pitch": "down",
+      "lighting": "night",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": "地图界面无角色"
+      },
+      "targets": [],
+      "negatives": [],
+      "annotated_at": null,
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/20261205_152027_map_overview/map_overview_000030.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "map_overview",
+      "session_id": "20261205_152027_map_overview",
+      "sha256": null,
+      "camera_pitch": "down",
+      "lighting": "night",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": "地图界面无角色"
+      },
+      "targets": [],
+      "negatives": [],
+      "annotated_at": null,
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/20261205_152027_map_overview/map_overview_000031.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "map_overview",
+      "session_id": "20261205_152027_map_overview",
+      "sha256": null,
+      "camera_pitch": "down",
+      "lighting": "night",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": "地图界面无角色"
+      },
+      "targets": [],
+      "negatives": [],
+      "annotated_at": null,
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/20261205_152027_map_overview/map_overview_000032.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "map_overview",
+      "session_id": "20261205_152027_map_overview",
+      "sha256": null,
+      "camera_pitch": "down",
+      "lighting": "night",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": "地图界面无角色"
+      },
+      "targets": [],
+      "negatives": [],
+      "annotated_at": null,
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/20261205_152027_map_overview/map_overview_000033.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "map_overview",
+      "session_id": "20261205_152027_map_overview",
+      "sha256": null,
+      "camera_pitch": "down",
+      "lighting": "night",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": "地图界面无角色"
+      },
+      "targets": [],
+      "negatives": [],
+      "annotated_at": null,
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/20261205_152027_map_overview/map_overview_000034.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "map_overview",
+      "session_id": "20261205_152027_map_overview",
+      "sha256": null,
+      "camera_pitch": "down",
+      "lighting": "night",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": "地图界面无角色"
+      },
+      "targets": [],
+      "negatives": [],
+      "annotated_at": null,
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/20261205_152027_map_overview/map_overview_000035.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "map_overview",
+      "session_id": "20261205_152027_map_overview",
+      "sha256": null,
+      "camera_pitch": "down",
+      "lighting": "night",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": "地图界面无角色"
+      },
+      "targets": [],
+      "negatives": [],
+      "annotated_at": null,
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/20261205_152027_map_overview/map_overview_000036.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "map_overview",
+      "session_id": "20261205_152027_map_overview",
+      "sha256": null,
+      "camera_pitch": "down",
+      "lighting": "night",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": "地图界面无角色"
+      },
+      "targets": [
+        {
+          "id": 1,
+          "kind": "soul",
+          "bbox": [
+            740,
+            650,
+            780,
+            690
+          ],
+          "visible": true,
+          "proposal": true
+        }
+      ],
+      "negatives": [],
+      "annotated_at": null,
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/20261205_152027_map_overview/map_overview_000037.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "map_overview",
+      "session_id": "20261205_152027_map_overview",
+      "sha256": null,
+      "camera_pitch": "down",
+      "lighting": "night",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": "地图界面无角色"
+      },
+      "targets": [
+        {
+          "id": 1,
+          "kind": "soul",
+          "bbox": [
+            848,
+            284,
+            888,
+            324
+          ],
+          "visible": true,
+          "proposal": true
+        }
+      ],
+      "negatives": [],
+      "annotated_at": null,
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/20261205_152027_map_overview/map_overview_000038.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "map_overview",
+      "session_id": "20261205_152027_map_overview",
+      "sha256": null,
+      "camera_pitch": "down",
+      "lighting": "night",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": "地图界面无角色"
+      },
+      "targets": [],
+      "negatives": [],
+      "annotated_at": null,
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/20261205_152027_map_overview/map_overview_000039.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "map_overview",
+      "session_id": "20261205_152027_map_overview",
+      "sha256": null,
+      "camera_pitch": "down",
+      "lighting": "night",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": "地图界面无角色"
+      },
+      "targets": [],
+      "negatives": [],
+      "annotated_at": null,
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/20261205_152027_map_overview/map_overview_000040.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "map_overview",
+      "session_id": "20261205_152027_map_overview",
+      "sha256": null,
+      "camera_pitch": "down",
+      "lighting": "night",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": "地图界面无角色"
+      },
+      "targets": [],
+      "negatives": [],
+      "annotated_at": null,
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/20261205_152027_map_overview/map_overview_000041.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "map_overview",
+      "session_id": "20261205_152027_map_overview",
+      "sha256": null,
+      "camera_pitch": "down",
+      "lighting": "night",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": "地图界面无角色"
+      },
+      "targets": [],
+      "negatives": [],
+      "annotated_at": null,
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/20261205_152027_map_overview/map_overview_000042.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "map_overview",
+      "session_id": "20261205_152027_map_overview",
+      "sha256": null,
+      "camera_pitch": "down",
+      "lighting": "night",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": "地图界面无角色"
+      },
+      "targets": [],
+      "negatives": [],
+      "annotated_at": null,
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/20261205_152027_map_overview/map_overview_000043.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "map_overview",
+      "session_id": "20261205_152027_map_overview",
+      "sha256": null,
+      "camera_pitch": "down",
+      "lighting": "night",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": "地图界面无角色"
+      },
+      "targets": [],
+      "negatives": [],
+      "annotated_at": null,
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/20261205_152027_map_overview/map_overview_000044.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "map_overview",
+      "session_id": "20261205_152027_map_overview",
+      "sha256": null,
+      "camera_pitch": "down",
+      "lighting": "night",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": "地图界面无角色"
+      },
+      "targets": [],
+      "negatives": [],
+      "annotated_at": null,
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/20261205_152027_map_overview/map_overview_000045.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "map_overview",
+      "session_id": "20261205_152027_map_overview",
+      "sha256": null,
+      "camera_pitch": "down",
+      "lighting": "night",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": "地图界面无角色"
+      },
+      "targets": [],
+      "negatives": [],
+      "annotated_at": null,
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/20261205_152027_map_overview/map_overview_000046.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "map_overview",
+      "session_id": "20261205_152027_map_overview",
+      "sha256": null,
+      "camera_pitch": "down",
+      "lighting": "night",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": "地图界面无角色"
+      },
+      "targets": [
+        {
+          "id": 1,
+          "kind": "soul",
+          "bbox": [
+            926,
+            368,
+            966,
+            408
+          ],
+          "visible": true,
+          "proposal": true
+        }
+      ],
+      "negatives": [],
+      "annotated_at": null,
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/20261205_152027_map_overview/map_overview_000047.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "map_overview",
+      "session_id": "20261205_152027_map_overview",
+      "sha256": null,
+      "camera_pitch": "down",
+      "lighting": "night",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": "地图界面无角色"
+      },
+      "targets": [],
+      "negatives": [],
+      "annotated_at": null,
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/20261205_152027_map_overview/map_overview_000048.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "map_overview",
+      "session_id": "20261205_152027_map_overview",
+      "sha256": null,
+      "camera_pitch": "down",
+      "lighting": "night",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": "地图界面无角色"
+      },
+      "targets": [],
+      "negatives": [],
+      "annotated_at": null,
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/20261205_152027_map_overview/map_overview_000049.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "map_overview",
+      "session_id": "20261205_152027_map_overview",
+      "sha256": null,
+      "camera_pitch": "down",
+      "lighting": "night",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": "地图界面无角色"
+      },
+      "targets": [],
+      "negatives": [],
+      "annotated_at": null,
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/20261205_152027_map_overview/map_overview_000050.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "map_overview",
+      "session_id": "20261205_152027_map_overview",
+      "sha256": null,
+      "camera_pitch": "down",
+      "lighting": "night",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": "地图界面无角色"
+      },
+      "targets": [],
+      "negatives": [],
+      "annotated_at": null,
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/20261205_152027_map_overview/map_overview_000051.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "map_overview",
+      "session_id": "20261205_152027_map_overview",
+      "sha256": null,
+      "camera_pitch": "down",
+      "lighting": "night",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": "地图界面无角色"
+      },
+      "targets": [
+        {
+          "id": 1,
+          "kind": "soul",
+          "bbox": [
+            1320,
+            248,
+            1360,
+            288
+          ],
+          "visible": true,
+          "proposal": true
+        }
+      ],
+      "negatives": [],
+      "annotated_at": null,
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/20261205_152027_map_overview/map_overview_000052.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "map_overview",
+      "session_id": "20261205_152027_map_overview",
+      "sha256": null,
+      "camera_pitch": "down",
+      "lighting": "night",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": "地图界面无角色"
+      },
+      "targets": [],
+      "negatives": [],
+      "annotated_at": null,
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/20261205_152027_map_overview/map_overview_000053.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "map_overview",
+      "session_id": "20261205_152027_map_overview",
+      "sha256": null,
+      "camera_pitch": "down",
+      "lighting": "night",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": "地图界面无角色"
+      },
+      "targets": [],
+      "negatives": [],
+      "annotated_at": null,
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/20261205_152027_map_overview/map_overview_000054.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "map_overview",
+      "session_id": "20261205_152027_map_overview",
+      "sha256": null,
+      "camera_pitch": "down",
+      "lighting": "night",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": "地图界面无角色"
+      },
+      "targets": [],
+      "negatives": [],
+      "annotated_at": null,
+      "proposal_source": "tools/preannotate.py"
+    },
+    {
+      "file": "dataset/frames/20261205_152027_map_overview/map_overview_000055.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "map_overview",
+      "session_id": "20261205_152027_map_overview",
+      "sha256": null,
+      "camera_pitch": "down",
+      "lighting": "night",
+      "player": {
+        "feet": null,
+        "bbox": null,
+        "occluded": false,
+        "note": "地图界面无角色"
+      },
+      "targets": [
+        {
+          "id": 1,
+          "kind": "soul",
+          "bbox": [
+            658,
+            788,
+            698,
+            828
+          ],
+          "visible": true,
+          "proposal": true
+        }
+      ],
+      "negatives": [],
+      "annotated_at": null,
+      "proposal_source": "tools/preannotate.py"
+    }
+  ]
+}

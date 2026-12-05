@@ -1,0 +1,109 @@
+{
+  "P1": {
+    "title": "1 无界枢纽",
+    "region": "无界枢纽",
+    "duration_seconds": null,
+    "waypoint_count": 6,
+    "leg_count": 5,
+    "status": "calibrated",
+    "hints": [
+      "面板 0/3 0/30 0/100 起步",
+      "地图选中无界枢纽传送",
+      "沿海岸线走，拾取地面微尘",
+      "途中放一个摆饰完成每日任务",
+      "回面板领 5 档奖励"
+    ]
+  },
+  "P2": {
+    "title": "2 繁星之滨（1）三角到纸鹤区域",
+    "region": "繁星之滨",
+    "duration_seconds": null,
+    "waypoint_count": 6,
+    "leg_count": 6,
+    "status": "calibrated",
+    "hints": [
+      "三角形路线段覆盖 3 颗星之魄和结晶",
+      "拿完结晶向小地图正左边前进",
+      "注意往山坡上方走",
+      "纸鹤处可拍照完成每日任务"
+    ]
+  },
+  "P3": {
+    "title": "2 繁星之滨（2）直线到纸鹤区域",
+    "region": "繁星之滨",
+    "duration_seconds": null,
+    "waypoint_count": 7,
+    "leg_count": 5,
+    "status": "calibrated",
+    "hints": [
+      "直走到纸鹤区域的三颗星之魄和结晶",
+      "流星如果在附近可以召唤流星",
+      "纸鹤处可以拍照完成1个每日任务",
+      "格子里放个家具完成任务",
+      "家具是家园等级赠送的",
+      "地面有绿框即可放置"
+    ]
+  },
+  "P4": {
+    "title": "3 晶簇之谷",
+    "region": "晶簇之谷",
+    "duration_seconds": null,
+    "waypoint_count": 6,
+    "leg_count": 5,
+    "status": "calibrated",
+    "hints": [
+      "谷内 3 颗星之魄沿谷底分布",
+      "需要上台阶与跳岩台"
+    ]
+  },
+  "P5": {
+    "title": "4 星海群岛·主岛（1）右侧",
+    "region": "主岛",
+    "duration_seconds": null,
+    "waypoint_count": 7,
+    "leg_count": 5,
+    "status": "calibrated",
+    "hints": [
+      "主岛右侧区域",
+      "3/3 30/30 100/100 满额后转入结晶兑换"
+    ]
+  },
+  "P6": {
+    "title": "4 星海群岛·主岛（2）左侧",
+    "region": "主岛",
+    "duration_seconds": null,
+    "waypoint_count": 5,
+    "leg_count": 5,
+    "status": "calibrated",
+    "hints": [
+      "主岛左侧区域",
+      "沿主岛大台阶与回廊走"
+    ]
+  },
+  "P7": {
+    "title": "5 星海群岛·海滩（1）下侧",
+    "region": "海滩",
+    "duration_seconds": null,
+    "waypoint_count": 5,
+    "leg_count": 5,
+    "status": "calibrated",
+    "hints": [
+      "海滩下侧",
+      "地图下方星之魄路线",
+      "沿沙滩与岩石交界走"
+    ]
+  },
+  "P8": {
+    "title": "5 星海群岛·海滩（2）上侧",
+    "region": "海滩",
+    "duration_seconds": null,
+    "waypoint_count": 6,
+    "leg_count": 5,
+    "status": "calibrated",
+    "hints": [
+      "海滩上侧",
+      "地图上方三颗星之魄成三角分布",
+      "回程沿海岸线"
+    ]
+  }
+}

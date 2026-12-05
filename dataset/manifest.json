@@ -1,0 +1,3563 @@
+{
+  "version": 1,
+  "captures": [
+    {
+      "scene": "seed",
+      "directory": "dataset/frames/seed_2026-12-05",
+      "started_at": "2026-12-05",
+      "frame_count": 9,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "frames": [
+        {
+          "file": "dataset/frames/seed_2026-12-05/dig.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "unknown",
+          "sha256": "f17c93fb7cf49fa995eecc9d3d0acab04af96bfdd85c6d267bb756fc128660cf"
+        },
+        {
+          "file": "dataset/frames/seed_2026-12-05/map.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "sha256": "794fa9c8da1b66b63f59ea2310e9b9d7f3e5de6083ad293f272a4256d9a610a0"
+        },
+        {
+          "file": "dataset/frames/seed_2026-12-05/photo.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "unknown",
+          "sha256": "7f115b17f9a71caf25db5a65a3e3e7cca09100d49ec356db380edc0b837eb8b0"
+        },
+        {
+          "file": "dataset/frames/seed_2026-12-05/purple-rocks.png",
+          "width": 960,
+          "height": 540,
+          "scene": "rock_area",
+          "sha256": "b8f26276bd18bab34e91f4adffe5278ec0a50f56c234243d9708456c39b69ab6"
+        },
+        {
+          "file": "dataset/frames/seed_2026-12-05/shards.png",
+          "width": 960,
+          "height": 540,
+          "scene": "shore_night",
+          "sha256": "e60b31324c1e5ca4b167c854e2d92c3cc2c6cc238f8320f5c71142adf2f72a94"
+        },
+        {
+          "file": "dataset/frames/seed_2026-12-05/shore-flowers.png",
+          "width": 960,
+          "height": 540,
+          "scene": "flower_field",
+          "sha256": "86ccb6d94cb24b2272c0ce9b624d02a52d62878cf69aba47809d847d5f5114be"
+        },
+        {
+          "file": "dataset/frames/seed_2026-12-05/star-map.png",
+          "width": 960,
+          "height": 540,
+          "scene": "map_overview",
+          "sha256": "128bccd25f474970dcdf58f8577866ea3faecd3457aac73c420ce52cccb9da38"
+        },
+        {
+          "file": "dataset/frames/seed_2026-12-05/valley-overview.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "sha256": "90be2c01634bc88c81f36f9b6c9b417d47d6bd76bd7c04e08b2caf4d5ceb7862"
+        },
+        {
+          "file": "dataset/frames/seed_2026-12-05/world.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "shore_day",
+          "sha256": "da1601a9b0d05fe5ce0bb8b4165fe9a58b4dc9b3306906ea55be6fdb372aadbe"
+        }
+      ],
+      "note": "从 tests/images 复制的历史夹具，仅作种子，需人工补标注"
+    },
+    {
+      "scene": "shore_day",
+      "session_id": "20261205_151232_shore_day",
+      "directory": "dataset/frames/20261205_151232_shore_day",
+      "started_at": "20261205_151232",
+      "frame_count": 3,
+      "resolution": [
+        1440,
+        900
+      ],
+      "frames": [
+        {
+          "file": "dataset/frames/20261205_151232_shore_day/shore_day_000000.png",
+          "width": 1440,
+          "height": 900,
+          "scene": "shore_day",
+          "session_id": "20261205_151232_shore_day",
+          "captured_at": "2026-12-05T15:12:37",
+          "index": 0,
+          "sha256": "1e7b2929de694deb4d3a93da02667adb04670fee5e2e39ff2ea4c6961d68f963"
+        },
+        {
+          "file": "dataset/frames/20261205_151232_shore_day/shore_day_000001.png",
+          "width": 1440,
+          "height": 900,
+          "scene": "shore_day",
+          "session_id": "20261205_151232_shore_day",
+          "captured_at": "2026-12-05T15:12:38",
+          "index": 1,
+          "sha256": "48b7b174d9cd6416462b5b116757dd52d11e21a4a1210b19f01e6a11a4a64f55"
+        },
+        {
+          "file": "dataset/frames/20261205_151232_shore_day/shore_day_000002.png",
+          "width": 1440,
+          "height": 900,
+          "scene": "shore_day",
+          "session_id": "20261205_151232_shore_day",
+          "captured_at": "2026-12-05T15:12:39",
+          "index": 2,
+          "sha256": "3d2bff31d84f3854d15b784704540e8e53d401c629c8346ced8594e3f376153f"
+        }
+      ]
+    },
+    {
+      "scene": "wjshore_night",
+      "session_id": "20261205_151503_wjshore_night",
+      "directory": "dataset/frames/20261205_151503_wjshore_night",
+      "started_at": "20261205_151503",
+      "frame_count": 60,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "frames": [
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000000.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:08",
+          "index": 0,
+          "sha256": "2e52a9d5988af24184b25ef3f59c6732e69569c49b994cbc1203b886afcda9a2"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000001.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:09",
+          "index": 1,
+          "sha256": "cf6f77d7ebcb44d5d4ee8917c6c7f02dfc355b67f3e38fa887781defb8e01b28"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000002.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:10",
+          "index": 2,
+          "sha256": "8a3b2bfa5e612d006d1af5c4c841116caa6ffc7a1ff2b59043320955e1f9c3ea"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000003.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:11",
+          "index": 3,
+          "sha256": "73cedf5c43ca8379694011266381ecb0c9142287e2479f84c1117c23d4b9a5c0"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000004.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:11",
+          "index": 4,
+          "sha256": "e2ec7e6ac9b482cf52ff2daa230721f78bb47b0df7748cb9a363af4707e9dd6f"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000005.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:12",
+          "index": 5,
+          "sha256": "f3575c3c9825182bcf38da4e6ffd2a975915f59107fe8015666f18ce68cf3e65"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000006.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:13",
+          "index": 6,
+          "sha256": "d479b3205f633c71dffc89bba2d1cef8befac57bf2718fb084339a91ae89bccc"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000007.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:13",
+          "index": 7,
+          "sha256": "326ea43cd0e95fbabeba54ec773763c0b4b0960b8d1763b9d1e5453f52e4d57b"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000008.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:14",
+          "index": 8,
+          "sha256": "134b2096213adbb48d147415e8adaaf68f93622dd50f26e46f39e6a3875bb0f3"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000009.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:15",
+          "index": 9,
+          "sha256": "ca33e565109de9fe59aaba097a313516540da6daec2a66e28604acedce97cd24"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000010.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:15",
+          "index": 10,
+          "sha256": "901d1d957bdea779280fcff24dda13cad8b562d9dc4c7323f43d8531cf09d40d"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000011.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:16",
+          "index": 11,
+          "sha256": "55aee9749e68f28dd39d7263bfe11187f4885603d4316a694892df6f36716087"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000012.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:17",
+          "index": 12,
+          "sha256": "3d4e17e3b2a8bb9fc617df5ade45cb7b236b2b6b0915bb636ba0d6404a721830"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000013.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:17",
+          "index": 13,
+          "sha256": "b16b239451778ae257f9353f643f52523011d16e5cfca92874027ea8840dc086"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000014.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:18",
+          "index": 14,
+          "sha256": "e4db8d127ec07850485dc0c843ea82c70d3601ad619c4c7303024ab73748a15c"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000015.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:19",
+          "index": 15,
+          "sha256": "77eb5ea230d2a07150cf9b9648e1ed0d729f8eb7a13f7121ccf65aae4d8c712c"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000016.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:19",
+          "index": 16,
+          "sha256": "d59941b0b1f5d64f280a76befcb442928d9e36e8cc31ce50855f325fdcedecc7"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000017.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:20",
+          "index": 17,
+          "sha256": "a576d7a72fc0ff4da2420c50412530f5f057fdb9d91f8482f2e86dd51ad43306"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000018.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:21",
+          "index": 18,
+          "sha256": "58840c62336c7af6b1558e2bab9cffc03548aaef1d0ce08a8eb8e634e51ec935"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000019.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:22",
+          "index": 19,
+          "sha256": "3d44def72cfcf180c135c081f8996499391bfe77eed969f20e41d8a15e88a23c"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000020.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:22",
+          "index": 20,
+          "sha256": "c9f35bc1fe670f69126e8dcffa8db0075e0478c587aa37df5f9c8debc8df708a"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000021.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:23",
+          "index": 21,
+          "sha256": "d47ee404154bae339364e089a97f321e5fb24f6235ceb76bd5828b503b89b3dd"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000022.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:24",
+          "index": 22,
+          "sha256": "7d80640f4ede48883c8a0d6987ebaa2f2836a87bd9c5cf7abf6b8987af68ee54"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000023.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:24",
+          "index": 23,
+          "sha256": "97fb52c5f692e76b777aa8975f6a674c1ffb855e1013b6e5e68841af1dd0ce4d"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000024.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:25",
+          "index": 24,
+          "sha256": "dcea18e6c64361fdfcb4261fb81636ee9e21005eb363403d0c03503a2a778934"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000025.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:26",
+          "index": 25,
+          "sha256": "535fc50d4c19859224266f14b2c038e2d0d5182041a65388778c710ec22a413f"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000026.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:26",
+          "index": 26,
+          "sha256": "60957c64595d6097c66dfb9ed1129564a36f8763d711d9ee60d5a9832d4e18b4"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000027.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:27",
+          "index": 27,
+          "sha256": "79956408b472ce5501c8b3922d259cb4b723f7c0ca38b3e2e6d3cbfff151e93b"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000028.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:28",
+          "index": 28,
+          "sha256": "45b4c51e769be33db508b8f6b2f5d1a734f65b888c7e47318917a67c3e50082c"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000029.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:28",
+          "index": 29,
+          "sha256": "a9957c84fbdb28e8f48a11001c72f5cc8a2a288a5058abeb7d64907bbdd7a2c6"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000030.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:29",
+          "index": 30,
+          "sha256": "b719ee43525fb0bf3c79a41c1bdc02387fe90343f8188a6e0d01dd5b8e3e9506"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000031.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:30",
+          "index": 31,
+          "sha256": "4ac2ccbfcd8ef6cb3588be1514d13b4669a288514b1308772bf5ea42c26f679c"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000032.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:30",
+          "index": 32,
+          "sha256": "8284d7795c2d84a9a4689fb02be00e76fee56f50ae96761e902605f33fb421f5"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000033.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:31",
+          "index": 33,
+          "sha256": "8a5d648d742ffcc380000514fbad5d2a83bb32c64beb7fd03ff91760f17bab39"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000034.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:32",
+          "index": 34,
+          "sha256": "bd467807ea338bc0b687703f4a1494932e2da507a688c0b1cdf4102e1d359d9e"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000035.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:32",
+          "index": 35,
+          "sha256": "0bdc2fa30a8c5d68a53f48e40032639fecea983480ea49013bf50f3b4e83542a"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000036.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:33",
+          "index": 36,
+          "sha256": "2498a19c9e138790932734fd106810905a1d5223618dd9d80d539ca61d5d2150"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000037.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:34",
+          "index": 37,
+          "sha256": "44d7ae44f1131b8b30b70bcecf574455da829b1c77243666fe4d53b9c4d58289"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000038.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:34",
+          "index": 38,
+          "sha256": "afc629122a33d92ea2791919fa3873d5da191b7a61a0d938cff9147286eedf58"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000039.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:35",
+          "index": 39,
+          "sha256": "29f084a1d8d2e1c27d63a0ca6fea30a875809eee5d146f16c98051ecec2574e0"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000040.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:36",
+          "index": 40,
+          "sha256": "ab424d92618b177167649172de51ac556c3b72908c9adf70c1aec1a2fa58e2c5"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000041.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:36",
+          "index": 41,
+          "sha256": "a544c713cb26efac7afd8b56477b8c8cf970a55bfdee17311eae6ae921ee14cc"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000042.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:37",
+          "index": 42,
+          "sha256": "7d2692c6c5f53ab4855bed993e9535d4c8b31d5102286f371b230ba4844fd786"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000043.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:38",
+          "index": 43,
+          "sha256": "f0b6a7f13aedc17f364b37c31c882480f3278d03a4a58bb719e94462f5cfcf15"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000044.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:38",
+          "index": 44,
+          "sha256": "d04149329f259d0a9232c47581df6ecbc78a6c01b2df3d2ac800a381af7dd298"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000045.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:39",
+          "index": 45,
+          "sha256": "afb0069d9bec12ba9af119067d872b7e6f6320f3fbd2ab634bb966c1f146e0ba"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000046.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:40",
+          "index": 46,
+          "sha256": "d10f69991723d077ab264bc8daf0d78c63b6606ae11e462c9d5e8ec4aa36c492"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000047.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:40",
+          "index": 47,
+          "sha256": "b30a21c67e55b90b8a86d44f76a5f3f31e16a674ad90a6f7d9d2870a8015f8f3"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000048.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:41",
+          "index": 48,
+          "sha256": "241c6eddd6f38bfa10ab0908929d005cb108c51de8019d7548915c0bcfa4d1a4"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000049.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:42",
+          "index": 49,
+          "sha256": "13a22224665e75dd07bf268fb7003dd1a61bad6e288ec303498411a794bf4a74"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000050.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:42",
+          "index": 50,
+          "sha256": "9df27ccbd3123a6103395e7c8d19edc902660c766bdc37147412d5b8e12ac799"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000051.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:43",
+          "index": 51,
+          "sha256": "c674333b1bbdd82ab202d62b45b639c2ad08ddc295cf2f2f8d1ee0c942e9fba3"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000052.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:44",
+          "index": 52,
+          "sha256": "c74c4506a3794188db5ec0a1aad50210d9642f3c67cf3af76fca6a4f4c15f335"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000053.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:45",
+          "index": 53,
+          "sha256": "82a1446ca1a82c4fdd800af564006579d522f35b0d8b829b763ff6dcb53a0b77"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000054.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:45",
+          "index": 54,
+          "sha256": "0f70e87dc08baf5fa3f973c60524fdf14122ac7564df5ee2eef665fcd37330a2"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000055.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:46",
+          "index": 55,
+          "sha256": "32fdea09549a5ffa3c2cca4eb7cf7de227314e3696881ad7ed719a16321438c3"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000056.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:47",
+          "index": 56,
+          "sha256": "cef7331414bc859992d01f1498ada25b26dfcfaa9147d530de9a0c9664906928"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000057.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:47",
+          "index": 57,
+          "sha256": "52de0af7a9e0115e4d5bc65d7a83e9251e684d01a7f64797440bfa316ace3127"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000058.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:48",
+          "index": 58,
+          "sha256": "e5a1a446d233d96784404c7bcfd70270cca6a3a72e866c5fdc9287acc355c001"
+        },
+        {
+          "file": "dataset/frames/20261205_151503_wjshore_night/wjshore_night_000059.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "wjshore_night",
+          "session_id": "20261205_151503_wjshore_night",
+          "captured_at": "2026-12-05T15:15:49",
+          "index": 59,
+          "sha256": "00298b3ae4fa6293d62430e115b1c098cfe1b038690ee15cb312a41f27970659"
+        }
+      ]
+    },
+    {
+      "scene": "map_overview",
+      "session_id": "20261205_151827_map_overview",
+      "directory": "dataset/frames/20261205_151827_map_overview",
+      "started_at": "20261205_151827",
+      "frame_count": 80,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "frames": [
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000000.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:18:30",
+          "index": 0,
+          "sha256": "0893095acf7d17fc2e5ddb0db09c2371b66655a1aacf9cdc0d2fa1db4502374d"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000001.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:18:31",
+          "index": 1,
+          "sha256": "c01f2fea00df7cf95facf76766db901f82457924017e156b6e3a8358d9aa4fdf"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000002.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:18:31",
+          "index": 2,
+          "sha256": "d4900033a8bd98f7b4e8a659c791484edd53deb40a56591cc2e463392f23eaca"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000003.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:18:32",
+          "index": 3,
+          "sha256": "c993a118bf34e31551367506d2bf3273350a7b4e0bb1425a634ee4fe226ed35f"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000004.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:18:32",
+          "index": 4,
+          "sha256": "0dbd9a641cbc24b1e851e1f1988f9bb20631ad03d7af069343cd52a60361c0ae"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000005.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:18:33",
+          "index": 5,
+          "sha256": "640ffa88d9c8c4d998e96e9fbb9978db6ec8e1d6d436f24e598c090e457af7c7"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000006.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:18:34",
+          "index": 6,
+          "sha256": "10111cfb81f55df3bbdade1d68bf1191f9a7cec79ef028609bff67664fe00e0e"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000007.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:18:34",
+          "index": 7,
+          "sha256": "df9c29c9bee64ef6d4aa3cb8120f3b9459de609da1d0b3a993631a922b159e79"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000008.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:18:35",
+          "index": 8,
+          "sha256": "c0515033c4b86944ec36b1931c6a15ebdf261e994764ffdbeda27a1aadc7b3cd"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000009.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:18:36",
+          "index": 9,
+          "sha256": "f4eda03e671a2947d3c6b99fdaca567134ce95724b2ff2aed0dc8106dfcd9527"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000010.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:18:36",
+          "index": 10,
+          "sha256": "6e674c968ccc1d7f064ac0e300116b4d921ce7ef07dcf202236caf8bf7d94ce7"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000011.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:18:37",
+          "index": 11,
+          "sha256": "aa6f60434707d0cc3e8133b8ec71369a077edf0704af073b2b7a89b734ab3cff"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000012.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:18:37",
+          "index": 12,
+          "sha256": "17b7c6c7f8ce2598556030a9f7079547d31121b0836a6329c96fadc21dce2ace"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000013.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:18:38",
+          "index": 13,
+          "sha256": "c8d0f167da05041c9f584cba38158493e1e098a4539efbdf7cbfce8fccac1fd8"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000014.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:18:39",
+          "index": 14,
+          "sha256": "4ced5c63e8b0c0082932e73c02647e24349ac05ac098b126d4b9855f1c0401c4"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000015.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:18:39",
+          "index": 15,
+          "sha256": "3ad7cceb4d38a01ea7ec98bf61325fe40a9af7f412166c6b036de571be6e1f74"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000016.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:18:40",
+          "index": 16,
+          "sha256": "b27579462ac1f37674fefe36442321c20d2fc659a521ca8b2ab2a9b807a69518"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000017.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:18:40",
+          "index": 17,
+          "sha256": "2a2f8330b4311a728e195808e64f24c5b9575d67211ddac9250b6e93f4bbad43"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000018.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:18:41",
+          "index": 18,
+          "sha256": "0689e3f84fe4ddba820f669d2762b28a9fbc73c416aff6fc514ae5ab38630ed0"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000019.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:18:42",
+          "index": 19,
+          "sha256": "97b278fc64add5aeedeeddecf33eecddd940e17ac37f9fad1afa2998f51288e8"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000020.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:18:43",
+          "index": 20,
+          "sha256": "5caf2ea5cb1747a5814d7884dc2fa2c85aca699dc051b0c40c8b9b357dfa6197"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000021.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:18:43",
+          "index": 21,
+          "sha256": "20a3c5d0d15d745dc497ddca20eecfefe1adf1defb3a752e174fb590297ffd1f"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000022.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:18:44",
+          "index": 22,
+          "sha256": "5c740fb1c556fd93ee76f741100bc1cfe709c994a12764edf2e998abcf03d119"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000023.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:18:45",
+          "index": 23,
+          "sha256": "a7307663d1c56aa9c5955f103399b790560e9202abe8cd67f548ee9a99804866"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000024.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:18:45",
+          "index": 24,
+          "sha256": "e420a35836632ef4d21bb02da56407c54d45e300cfe706eb4a109a4d38006ce1"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000025.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:18:46",
+          "index": 25,
+          "sha256": "ee7b43772c41377a2366ffd8af0ec8c37c76c45c8d7bbc10ee0a25997734870b"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000026.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:18:47",
+          "index": 26,
+          "sha256": "5e97fc076dcc1128e156ecc31235967a20f07b03bce983d7ec43310b87435854"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000027.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:18:47",
+          "index": 27,
+          "sha256": "d3b341706427ede359cce71afe65775da5776ad2f97f44352a62d40f33b08493"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000028.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:18:48",
+          "index": 28,
+          "sha256": "6a75cfddbe2ebf96e7399d6fc39abf910d8d44bc243b458c5703be21be29d8ae"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000029.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:18:48",
+          "index": 29,
+          "sha256": "7b3807336fa13293887f20fbe9e1f66086dc71044d4cb4220c7b439201db1e58"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000030.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:18:49",
+          "index": 30,
+          "sha256": "35659c0d68b6f91c3feaf7e5b87d9c6eee5a34ee687e2f0bd2ef2b57aba1b7a8"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000031.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:18:50",
+          "index": 31,
+          "sha256": "041c1930c40d34adb83df653f9d96b7680a409d6ae04fe8e7d95e0d825b47da4"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000032.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:18:50",
+          "index": 32,
+          "sha256": "c0bd1020fbf43822b07ae9cf61a42f6e5cf02d40fd6cef822332628516ccc4fd"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000033.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:18:51",
+          "index": 33,
+          "sha256": "8787618ff9118bd6d034b37469ce8ba39f1818ab188179bad13a94472ad1370f"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000034.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:18:51",
+          "index": 34,
+          "sha256": "c16523866d9d8907202d02164f7dffcbee2ab08d7baadb7ae3bb0a81df0f8075"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000035.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:18:52",
+          "index": 35,
+          "sha256": "7cd6ca98f82ba1f4f03f74bc9b9acddfdb6bf04663d69b29f441ca82f1d11edf"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000036.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:18:53",
+          "index": 36,
+          "sha256": "72474de6d1e56cd6d7052a1cb67f8b95bc62b58ba4fc7126ef6b2fec4df4f740"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000037.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:18:53",
+          "index": 37,
+          "sha256": "6e89b3e761f7f6fe17c6dc1749bf40ce5dc3bfcead850770da085bf5816987e2"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000038.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:18:54",
+          "index": 38,
+          "sha256": "8a60de3ce81b56118133eb1c1411d0451d992d1801d3e68311dbfa4b7ef71a12"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000039.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:18:55",
+          "index": 39,
+          "sha256": "f17cc62e52e59afb7590f9fdb4da37914ab4a30205ee6b28cbec3615d73e7c11"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000040.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:18:55",
+          "index": 40,
+          "sha256": "d7fa1c636f48c99f2f12435d04acbcbaf1af2879a731f44ab76c4fee5e6df676"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000041.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:18:56",
+          "index": 41,
+          "sha256": "2dfa336f7c5a3f352da3541bd587a1106e8fad875ee0fa7222a94ed91cb4a069"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000042.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:18:56",
+          "index": 42,
+          "sha256": "be4255a154a746765d0444fc44b4fdf358060941582537c686fcd85e7f3cb60d"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000043.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:18:57",
+          "index": 43,
+          "sha256": "6bf46a2ac2569943c5586230ac5595da39207014f1d4ffecf3a45e4359405165"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000044.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:18:58",
+          "index": 44,
+          "sha256": "bd616ed62a032de4d5fd1e826d733b13cb3200712b76791970cb1a9f9df2938c"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000045.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:18:58",
+          "index": 45,
+          "sha256": "824407b447a7ebd4a5eedfc60ed67ed1d9bc281ead6a0bbdf1b20851dcf98d85"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000046.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:18:59",
+          "index": 46,
+          "sha256": "4926ce03a3a458d3fa1b36bb22a5edb826848706f566f3c37f743f69c02b39ab"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000047.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:18:59",
+          "index": 47,
+          "sha256": "201a90c67abaed625e262570d8c51bc8431aa8543bd6075039c018532d1e7006"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000048.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:19:00",
+          "index": 48,
+          "sha256": "3796baeba212e1b49c22304f3796e54ecfae74e4feca08894bb239ebff669da3"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000049.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:19:01",
+          "index": 49,
+          "sha256": "cafc7081deab742900c636a14614cfac1c6500cb68ecd6e671584d2e485e4ec0"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000050.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:19:01",
+          "index": 50,
+          "sha256": "585f108e0dfbab40a7f253ad34f9d225edb6a063a6af12e77ec37707c88fda5f"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000051.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:19:02",
+          "index": 51,
+          "sha256": "f10b3f015633f4d7e6e3a13ebd885ae260998d45029674b905bbd5c0d5634fda"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000052.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:19:02",
+          "index": 52,
+          "sha256": "9f7b5355fc7c944216813432216608532b1cf8e7e72629223aa7860e8bfa7a91"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000053.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:19:03",
+          "index": 53,
+          "sha256": "2274465a1b006fad8a87256b94b189608f3a239734d239b83ad2e9586aea5d35"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000054.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:19:04",
+          "index": 54,
+          "sha256": "66b20892f3ee5e8ded9eccbae10d96cf89ef8c5628a894a3017ba1d4fefd9381"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000055.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:19:04",
+          "index": 55,
+          "sha256": "a6aa3695488cd1fd8af8ee3ebd58c1b54070c48cfb6f16076709c2854f61e989"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000056.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:19:05",
+          "index": 56,
+          "sha256": "0c3ea80eed8ad31d7ccb54e395ded439d96b3e4404a3a438714b031ff5b29e0c"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000057.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:19:05",
+          "index": 57,
+          "sha256": "6e8a36ca8caca38ecf7d9c246542eb5ddbfb39e7b70729a9eb7502674ce84715"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000058.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:19:06",
+          "index": 58,
+          "sha256": "b6db66f3cc46c0f21f2e7ea3a7504980b69779ecf0fec0e6d83d1dd2e06cb40e"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000059.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:19:07",
+          "index": 59,
+          "sha256": "b87f7af255c9fbdc7f910bef7d192b07ffb01e93433aca49ac19857f649db6d9"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000060.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:19:07",
+          "index": 60,
+          "sha256": "20a81383dd4b095e7da8ede87f950a700026b908baadcbfeea675576c66900a5"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000061.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:19:08",
+          "index": 61,
+          "sha256": "b49f5d2d5055e5fb5c2172705a8b8403a72790ada409bd50dbbfc99b41ea434c"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000062.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:19:08",
+          "index": 62,
+          "sha256": "6078943345686483f25dfa400e64fd9510ac88f6fc9562dec9b912012b2abef9"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000063.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:19:09",
+          "index": 63,
+          "sha256": "c0d894a36e83e10e3740836df17f83e6525f19b9a19c9136b3d02ac3d9d70d76"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000064.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:19:10",
+          "index": 64,
+          "sha256": "faf62ddb6d73ec1a3bb430e83d0da53798208d01fea71c3f7c629036e549ca2d"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000065.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:19:10",
+          "index": 65,
+          "sha256": "a6be541abda736840a9bc90bac401e052930647512f18abfcfbc1d533574b658"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000066.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:19:11",
+          "index": 66,
+          "sha256": "b2482889b5aab8b9e47971e59f15da71cc5547f77f34ae22fb16a857c9e6c111"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000067.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:19:11",
+          "index": 67,
+          "sha256": "83624bb53868f13b03936ffff7fe1940fe45b4343579c6a349f02e8ad1b1cf97"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000068.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:19:12",
+          "index": 68,
+          "sha256": "acbf2b0c2fdc9cfe1a3ad669c5b59d0ba6fac5632a0563c01e9de0004244be6c"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000069.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:19:13",
+          "index": 69,
+          "sha256": "8df0c294698a6e5be4ffa511e693503d2afee9ad1c90a5d9ef75f5373ea9f615"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000070.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:19:13",
+          "index": 70,
+          "sha256": "f93119f60171c300a248306445ed0090fc8c529d03d760f2a626ff751fdec412"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000071.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:19:14",
+          "index": 71,
+          "sha256": "e5306c530e969944b381b6e9a653076f7060e5f72dc479450b85ddd4bb139012"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000072.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:19:14",
+          "index": 72,
+          "sha256": "8de4fdf0a7e687b2978f7574548730683367ea3d88bb6324b63658725237f68c"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000073.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:19:15",
+          "index": 73,
+          "sha256": "64cdde5891d6348194356710d26f0ca1e924ad14b492d6606e5d409241baa90f"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000074.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:19:16",
+          "index": 74,
+          "sha256": "e8b3fe769f2a55716ff5149cdb04867300f6c932de2352422e07d88ee81ff349"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000075.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:19:16",
+          "index": 75,
+          "sha256": "40bd7e6d533b1c994635a05fc46467e55bd66395b2776e5df3aa5cb860c2d1c3"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000076.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:19:17",
+          "index": 76,
+          "sha256": "7aa1249f097903be55e86fbbf701516a6fb5c6c93e0eeb9bdd00c0499ff5fb63"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000077.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:19:17",
+          "index": 77,
+          "sha256": "eed981ddf8f67be083e5a6bc3acd66bd8e66241f235f08539dc3b706ea56432a"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000078.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:19:18",
+          "index": 78,
+          "sha256": "6bd29576db3b6c8a821b26e2ec032941b20b5bf2ee7e41a7fdd997d3e582e056"
+        },
+        {
+          "file": "dataset/frames/20261205_151827_map_overview/map_overview_000079.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_151827_map_overview",
+          "captured_at": "2026-12-05T15:19:19",
+          "index": 79,
+          "sha256": "23643169eb5f888465c361f4312ef59386ecba9415df2510a654064480c41a71"
+        }
+      ]
+    },
+    {
+      "scene": "map_overview",
+      "session_id": "20261205_152027_map_overview",
+      "directory": "dataset/frames/20261205_152027_map_overview",
+      "started_at": "20261205_152027",
+      "frame_count": 200,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "frames": [
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000000.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:20:32",
+          "index": 0,
+          "sha256": "6f72f2dafee18b8776686db171c424bad056346c54ee02c5512eed1729acc931"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000001.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:20:33",
+          "index": 1,
+          "sha256": "b4f095f9e1bc306e64a0e83f747127123294716552896abf4213834e7fea6f19"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000002.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:20:34",
+          "index": 2,
+          "sha256": "8655cb9727b9e905b811327984105b0acc23884ac65447b4a75536b291170ad9"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000003.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:20:34",
+          "index": 3,
+          "sha256": "5bcdd0d58849ccc10714a1620383afa9c28673e4968bf9aa3be636ca6ad4d971"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000004.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:20:35",
+          "index": 4,
+          "sha256": "c2547a49eea3bff00842d89cb29bd270173e2471bde89f5b184aab34d2c2319d"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000005.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:20:35",
+          "index": 5,
+          "sha256": "fab6480ad3037a1657498262916c217608a548c748f8f73bc4a3e7757312a19b"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000006.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:20:36",
+          "index": 6,
+          "sha256": "fc36041b3db507cf9fd2dd654828383ae1de6a2e5b544b64814ceca97226ac5d"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000007.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:20:37",
+          "index": 7,
+          "sha256": "11cbae834cd019e289bcefd3f1b832d821c85e1724e0008e1e41dae1400554bf"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000008.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:20:37",
+          "index": 8,
+          "sha256": "77b33d670c6d4a3d4706678f723cf2f927712c5075a38405e09e05a16cec2499"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000009.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:20:38",
+          "index": 9,
+          "sha256": "ec1ac637d4e571f3e28abe8d976282dde523a541dfa2c5f4ba2cdac34b517d68"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000010.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:20:38",
+          "index": 10,
+          "sha256": "4ea970df40d7da422a6107aa9434dafcfb361a140d78892ce6516de7d6af267a"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000011.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:20:39",
+          "index": 11,
+          "sha256": "e385ed1e5f3c56e7b00d8cd607f2877a5c6fa7834019b4dd51d9b8d23e3fea9e"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000012.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:20:40",
+          "index": 12,
+          "sha256": "7714f1f577d506255e5bff2c08f0ba97d7578adc0c40ac47a7c97c1c935a7d0b"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000013.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:20:40",
+          "index": 13,
+          "sha256": "05c65ffebe45b1c56f663e6606477501dadb92b3291aad1fb79ad93183359b17"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000014.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:20:41",
+          "index": 14,
+          "sha256": "93a57d7bf88720642e82168e568b9b7771a703bb7d43e4bf814bd59dafe5e32f"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000015.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:20:41",
+          "index": 15,
+          "sha256": "c1bebf94cdf8411df3dc767c84125f70043abfe64166c3491d34389b0ebc56b1"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000016.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:20:42",
+          "index": 16,
+          "sha256": "25d56ffcbf07a38f21d6ceeb84cbb4a26ded86413724bc37228a6f601fc51415"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000017.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:20:42",
+          "index": 17,
+          "sha256": "8c8cac4246003e6da0653513696b7373f2102022fca946bca4e7880d80bc1e77"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000018.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:20:43",
+          "index": 18,
+          "sha256": "1b6ddc704fe5e7681af1c63012f78f5178c807fe1ccb16ae0c4fda8631f57415"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000019.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:20:44",
+          "index": 19,
+          "sha256": "39e25c3276f75b401bf4b310aed34f497658d33ccb1564c19160b08be6aa217f"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000020.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:20:44",
+          "index": 20,
+          "sha256": "991f41642d44dfeb0415250bd088d35359ed6e5024655e58c78cb9c27d55f088"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000021.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:20:45",
+          "index": 21,
+          "sha256": "940ed4e0533f0a3403b7d82ac2a08c3ed4aa0483c4ce8516c9564ec5ee817a2a"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000022.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:20:45",
+          "index": 22,
+          "sha256": "8109a3e515a273261de0a36aee6e42269f3f87490114a5ab0b1d1486ec15d971"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000023.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:20:46",
+          "index": 23,
+          "sha256": "c91008d99aaa6585b3b5014cae8cc013e8d137737f31550163ab7fff02d18212"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000024.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:20:47",
+          "index": 24,
+          "sha256": "453cb7fc563c3b669b2221e2d45f56ab026eef74ea64ceb323068bfcd353e1c8"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000025.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:20:47",
+          "index": 25,
+          "sha256": "bcde10c16d84f98cdc5fd2b948d66cf553b54f131461fafd4e44a3254aa13b44"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000026.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:20:48",
+          "index": 26,
+          "sha256": "13cf51c286a3164e640da870fbd978a7a3ffd6911280d3f9f700b80c943b8579"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000027.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:20:48",
+          "index": 27,
+          "sha256": "64e1c52e89fd21912094596fe3396c3f2010aa033f39b2f30979efa715a35a68"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000028.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:20:49",
+          "index": 28,
+          "sha256": "b6d383dea2305b1cd5bd815b5391cb98400c7d016b69775e95e3c43f1f49a26f"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000029.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:20:50",
+          "index": 29,
+          "sha256": "ad19ca601375ae1624aec56163f7dd5fd9706681c10e3ca62126dab8fe23f1d3"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000030.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:20:50",
+          "index": 30,
+          "sha256": "6ec50d240efee89bc43b3172ba5b9a25b3e2b3d6aadc9853df6cf4c7cfa4645c"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000031.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:20:51",
+          "index": 31,
+          "sha256": "6e84c15f5382ecc3f7c260c82ae819fe837ad6f07c4ac9f02674511ef4c4a0c2"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000032.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:20:51",
+          "index": 32,
+          "sha256": "e3c0894710727a7144dfffcf6bdb44fad0e289eceeadd50683cb624796f70805"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000033.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:20:52",
+          "index": 33,
+          "sha256": "427c329f8a749dea95390327744fb14ade4d2fb907cdf540ccc393ac3f75cea2"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000034.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:20:53",
+          "index": 34,
+          "sha256": "2c6765f96f4e72f8c72195166b7f18152c4f474ef8c503b158918dedca702f7f"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000035.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:20:53",
+          "index": 35,
+          "sha256": "162fd4b478e33782f10ec418c8610c34cd77f3bf237cae3d5becf550cf3c4111"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000036.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:20:54",
+          "index": 36,
+          "sha256": "dd11cd0bdcac1b73a6f55c8ea139e5133260d4a1bbc8cd73dce4573c87503e9e"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000037.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:20:54",
+          "index": 37,
+          "sha256": "bf8a158985600657c6435406a8f39788eaa44e48a3aadd79011eef916869988c"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000038.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:20:55",
+          "index": 38,
+          "sha256": "88effeecb2df3d747ebe54e347649602e5414f76dac16743974245627be84d21"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000039.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:20:56",
+          "index": 39,
+          "sha256": "7544212900f96a744faaa071abc874f2d154cf54a2b9076547c140086bc9c9cb"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000040.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:20:56",
+          "index": 40,
+          "sha256": "120f352e411e9fd62bedf4ba83afbaf2d051ffb172b862a3fa08a308145568d3"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000041.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:20:57",
+          "index": 41,
+          "sha256": "c80c1e3a5fb398d726e0dbbf51760a6a78dc0184750c1d9e4116e3499cc58bec"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000042.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:20:57",
+          "index": 42,
+          "sha256": "309cb45bbc9c81f59664375590eb3eefaf4c5f3545416a75a17b73b58d44fbbb"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000043.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:20:58",
+          "index": 43,
+          "sha256": "dbb435f88bd73dbe9a3db80be5332c2ce022ad1cecb0c4499b1a25fb56756e54"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000044.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:20:59",
+          "index": 44,
+          "sha256": "2cb3f6b6b8cb77f82b5d943ef0087e56b4d765b0ea698c8b28235c6927a16812"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000045.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:20:59",
+          "index": 45,
+          "sha256": "b77116db16cdec96d5ac7e67f7e79416bb43907e78102a4b0375ea796b550068"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000046.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:00",
+          "index": 46,
+          "sha256": "47a2d3303d06aca596be8c9daa2a14431d298e39391f97007b1d4410a88c9ac2"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000047.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:00",
+          "index": 47,
+          "sha256": "a821f02c8be7d41215ce143784d298e75a88090617d88a240dd56ca8f1a55fbb"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000048.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:01",
+          "index": 48,
+          "sha256": "c3f55395245c99598b8a597a48ec532e21b35ddb9b635fe6f1ec9a2700de0b8b"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000049.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:02",
+          "index": 49,
+          "sha256": "70567f22719c111c32b3e29fa25ae8b8502cc776a16dc6940505c7d67cbf8d98"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000050.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:02",
+          "index": 50,
+          "sha256": "e2c82abe86d68158930b19ea434cd073d711b09c2f01c410d902394b37911ef2"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000051.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:03",
+          "index": 51,
+          "sha256": "ce7a8b89c3b704f08f132c8c2631df6305f3d37fe29938151222be855da56d13"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000052.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:03",
+          "index": 52,
+          "sha256": "969fddb57383250ecb3deab3a15253d550b3ae58cb0a1aea68dc7ae0fcc2668f"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000053.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:04",
+          "index": 53,
+          "sha256": "e0139e9d023cf29d394144e942de7760d4a5655a3448fd6bd54d036276b89f84"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000054.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:04",
+          "index": 54,
+          "sha256": "11e0697d598c2f66e08f963a13ccf52fbc6098faf54c84a0808efc2fab1e219a"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000055.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:05",
+          "index": 55,
+          "sha256": "8099676d94b511bff6abcb2531324c96ba717c70d261ed3e6a7fa798323d84ad"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000056.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:06",
+          "index": 56,
+          "sha256": "cab05f8717d0d23afd1815f5fc287a7f51347358040158a54ab605392e61324b"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000057.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:06",
+          "index": 57,
+          "sha256": "3e95fc81483cba27e45ddc588a338c7e7416cfe4950b47799dbe3b1c103f24ea"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000058.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:07",
+          "index": 58,
+          "sha256": "125e2bfdeab6dc308a8b50a708f585e5ce871238c203a6a09854809fe11d8cd3"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000059.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:08",
+          "index": 59,
+          "sha256": "33705e4db91fd71058f90bbe1f899ccfe34a9dde55e5d92526774166974f481e"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000060.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:08",
+          "index": 60,
+          "sha256": "89ef63adf2e4303ddf283300b2638d885379adfb34ef23f8ef675916a3005d40"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000061.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:09",
+          "index": 61,
+          "sha256": "3a7b8c1104289d4d8c0236b0317125eaebb8d264ab62cdbb4ee16dc46efd9c62"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000062.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:10",
+          "index": 62,
+          "sha256": "d4c50e34fd1e720a98a0b3217aa768671c8e5132ec8cdc80593ad6065d0647a6"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000063.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:10",
+          "index": 63,
+          "sha256": "95a6d4d9bacacec39ce72e53b59a27e616f72f419fe18811e0f0b5f9bd5defd2"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000064.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:11",
+          "index": 64,
+          "sha256": "52644c36bb45e054f16a30483290462b45ca67ed37c1b979f4a790ef744c9f79"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000065.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:11",
+          "index": 65,
+          "sha256": "c2d02113219327585ff70d661052a5622db97dd83b8d661261586092466d1d35"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000066.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:12",
+          "index": 66,
+          "sha256": "2231ee9b30d48c95c30b150759718245a6b390b1ea6b5ccf20c94748acd03c9a"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000067.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:13",
+          "index": 67,
+          "sha256": "e63a39007e1dfbb25d93b8f043fc5ebb2a3d9c2343463d218045d43ea069ca0d"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000068.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:13",
+          "index": 68,
+          "sha256": "66e569bc4ed93aa3095e27bc9f22b84812c58901af2a64e591c1a158e0eeb462"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000069.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:14",
+          "index": 69,
+          "sha256": "12da14ab4dec254c9eb12b822f0484a4163b91b9ef2bda3eb5141d5f88a5f318"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000070.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:14",
+          "index": 70,
+          "sha256": "cbea0c132b2e2a91f8b69a876a30c1fdd8830d5b78eb2594b85071d5af5c20ff"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000071.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:15",
+          "index": 71,
+          "sha256": "7ec693250c0bf88e0b50b3e51f1a52bbaa05e6c84961f417924b3bf0861b8475"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000072.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:16",
+          "index": 72,
+          "sha256": "40f26171b3550d235927f03d6a493d60f24383ac4027a91180e2c035851f2f6f"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000073.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:16",
+          "index": 73,
+          "sha256": "57ed70ab33bcd74a12c156909f4b8d0eca3abff41ab73081268182d46d9c0aaf"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000074.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:17",
+          "index": 74,
+          "sha256": "af4ac8c28937ce4fde0bf533d68904eabf1dc3f9879e6f03a1ad3679439de3ff"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000075.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:17",
+          "index": 75,
+          "sha256": "dc11e6c82831475d2c73230516208147ce848741db0a5c554fbe6e9d6041e453"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000076.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:18",
+          "index": 76,
+          "sha256": "7f35d2d5f8f2f0e2906172e7f2872455a226c579250188eed696273afc7399b3"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000077.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:18",
+          "index": 77,
+          "sha256": "b6860406d2f729f2c4903263c2a362fd714476d1d233a41cf2a64e2eda338d9c"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000078.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:19",
+          "index": 78,
+          "sha256": "0df1c67e89b58b8588519878eeb30d373cd5932e584cb1113edb2da8db15784e"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000079.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:20",
+          "index": 79,
+          "sha256": "8348ba58f19db3ce185ee8cf99f656acec621046b06308c936dda3e8276d7274"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000080.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:20",
+          "index": 80,
+          "sha256": "5e9637ddc728e9244cad8563d4161bf7ae28dea18dc59e486ff863e453f21867"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000081.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:21",
+          "index": 81,
+          "sha256": "0d06d58569943f0cf32c200df4a17e8d6d4384183fee60dfdb38d2b3e4f8eb01"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000082.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:21",
+          "index": 82,
+          "sha256": "2add8d6ef85fbfdd4f8062c9137e65d177866f9563eccfa6342b8883a78083fa"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000083.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:22",
+          "index": 83,
+          "sha256": "8d38be24ec16f070292524682c89f066e18e93e6894b81497161322900a9a257"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000084.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:23",
+          "index": 84,
+          "sha256": "ce2b56df5101a1ec529bb7368fc18743bc63115634da7bfc9d6f5ba0f2a3bdd2"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000085.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:23",
+          "index": 85,
+          "sha256": "bd0cf0a75283e3c5d7d2c65432cc96d3f489b07c51280b5c3c6e2fbe5c05a7b0"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000086.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:24",
+          "index": 86,
+          "sha256": "5bd17a848ab6b8588671f8002eee6e8bfc67ba13aa15d740708dc595f19578cf"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000087.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:24",
+          "index": 87,
+          "sha256": "5a09aa0a609441e6976b6fc0e58a8bbc73156c97254cfb379aea0c48d7b539e2"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000088.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:25",
+          "index": 88,
+          "sha256": "43822c72a9eb95070b0b7edf45f95e497adc80eef3322c718d16b7c8fb987eea"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000089.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:26",
+          "index": 89,
+          "sha256": "01a96ff253bcd70a3b9417a2c72f0dbd99151c3d32363d1614ad785003d0ecb0"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000090.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:26",
+          "index": 90,
+          "sha256": "ed9498188eba0f3a567dc879619978a33674442b1c8eb196f2e57ecc71d1c444"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000091.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:27",
+          "index": 91,
+          "sha256": "faea5d7511edb6d1887a01de8c956acfe29144e18ea6d4ed1794c2945dc6388a"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000092.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:27",
+          "index": 92,
+          "sha256": "5bf32a599239cff6e05ff41e9f7face94472e64a3885a0c14581dbca3bb8d00a"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000093.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:28",
+          "index": 93,
+          "sha256": "dd9b9c1612b2173df419dbf8ecc8f5d10ff504b74edf6e0832a14dfdcbcaf675"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000094.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:29",
+          "index": 94,
+          "sha256": "2430f69bfc6b466dcf7ed63799805fe5ff6beed45710347c246c97763a781431"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000095.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:29",
+          "index": 95,
+          "sha256": "56a63163236d0e96bcb77603f3bf10fcbb73cc055ceda7ec416c623ea96fe903"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000096.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:30",
+          "index": 96,
+          "sha256": "7646a4c7b0bde21baef050766cc5b19e0dcda4160758b0b04dad4460ce760c19"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000097.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:30",
+          "index": 97,
+          "sha256": "20954ea5bcb4150550a4f0374263f02d673de9d67a5e99bbf911dbc715bbf8b7"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000098.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:31",
+          "index": 98,
+          "sha256": "ba1645c9ba28be0f4861ab58026079036b1782b09a79bf9853598e574466b5ea"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000099.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:32",
+          "index": 99,
+          "sha256": "075e49398ad97b2d8eefabae6dd0d298cd88e2f7538da77958a5a55d5d4aa69c"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000100.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:32",
+          "index": 100,
+          "sha256": "dc42b72aa3537449ba4763f6bfbec757d71a376f22d6d1caeb997613e2f48bde"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000101.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:33",
+          "index": 101,
+          "sha256": "266a9d818d61866f6e3856b86868c3b5d6207f0a4e9887bd765ab2750e1eaa57"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000102.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:33",
+          "index": 102,
+          "sha256": "78742d50fe53250cfc048eaa289ca02d36a256f5177f30913f6df86f7de9b859"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000103.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:34",
+          "index": 103,
+          "sha256": "2ab2b6e16be553cfa41b72de58e6da770659f26052165cea1d2e67f2dbc6ff1a"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000104.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:35",
+          "index": 104,
+          "sha256": "12d519490f34d545f467823a2cf74457f0cd99275d253fed72fb6b8dff2310af"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000105.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:35",
+          "index": 105,
+          "sha256": "551719825e1c6f0ea1d8dad2e2fa7822c04633d9831c24d3e2c6c97152afde88"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000106.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:36",
+          "index": 106,
+          "sha256": "d783386d538398f62d85e521e84cfa51446e8290c543b188b6872dcbac3bb6aa"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000107.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:36",
+          "index": 107,
+          "sha256": "c5b5b84a38ca541931484a81d5999cef3d9e5ab39a554cc388fc7cb34ab7f17c"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000108.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:37",
+          "index": 108,
+          "sha256": "27777a145019c7e53d18ece6ba4b23fdc1d7184696f1e6f542907bda3a0c236a"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000109.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:37",
+          "index": 109,
+          "sha256": "e99526a25245654a23c0097222393f8b8313fa60d82c0cffe1cfed6e584bb934"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000110.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:38",
+          "index": 110,
+          "sha256": "2b8b5a15ea3637cbd9474ee1ae0720140fc2bf4bf003562e6c11b7e9b1a2b46b"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000111.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:39",
+          "index": 111,
+          "sha256": "a4eb67939f0ce2b9ef6d930350ca07b48a79a80d84655b63601153f33e407e23"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000112.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:39",
+          "index": 112,
+          "sha256": "780196283d101eefad52be780a6928bd5acb8c5f3f9d414017f033993cc1103a"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000113.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:40",
+          "index": 113,
+          "sha256": "86894a1a0b66564a52c530ac85b7f44db8f2f95bad3b4249e992c108948be5ad"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000114.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:40",
+          "index": 114,
+          "sha256": "c67ff18a5372ff9c2c140f713e2a0ad9de8d1c294690bd2a0e1e9da1a7acba20"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000115.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:41",
+          "index": 115,
+          "sha256": "9fddb500e64386d921aa378568d4943fd2b72e221c73d532d5b38f36a8c7d041"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000116.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:42",
+          "index": 116,
+          "sha256": "e61863c048712290a773bbf097bf5cbabf25e9c13bda53094a223e95eb2d206b"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000117.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:42",
+          "index": 117,
+          "sha256": "a9f33864942a33633e7e2e47506662e8529a35121df0cfd12c1125822dbd0e06"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000118.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:43",
+          "index": 118,
+          "sha256": "3a52023c60f491d94a608814dc54ec441d7cfe56409f3790230d24f8c1bf9a2d"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000119.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:43",
+          "index": 119,
+          "sha256": "e04ea01a83411e2c0cdbdd6cd9eaabcdeb3353e6f755bb61703f6c525a7e73af"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000120.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:44",
+          "index": 120,
+          "sha256": "ee3a361820b34efd3728d2d00c93ae5f495a276bc1b9cd12bc66fdac36a44ab8"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000121.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:44",
+          "index": 121,
+          "sha256": "e67dd030eb277ec6dba1d4c43ac8cfa94e89bce986b56f42b7d2c953a958b3f0"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000122.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:45",
+          "index": 122,
+          "sha256": "a30e49f6e7efc8f929c6afddccdebb83616a0452d41315f500c20ceda2cfc264"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000123.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:46",
+          "index": 123,
+          "sha256": "eb0fceb7e2ec4c2d88f893ac459ebb0d74ac46ce0f4ec630c1580cb92879cb6d"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000124.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:46",
+          "index": 124,
+          "sha256": "50fd99055e4e35cc1d7737c20a5e7fccc9f0dd959ca487c52b21854c82141669"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000125.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:47",
+          "index": 125,
+          "sha256": "8c15239b27c6fccf865f8160ae4a314b48dcf0348dd5f57782f1f9df59d04c81"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000126.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:47",
+          "index": 126,
+          "sha256": "4851c4cc67aed0a9e8c93e0eb084dff67ff714c73130990a36bb7b2e84aa0e73"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000127.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:48",
+          "index": 127,
+          "sha256": "b3f7ad313ed0aee7d0eee72858c49ca91be3c05af856e0bed258af955cbeb561"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000128.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:49",
+          "index": 128,
+          "sha256": "0a1226820676370217c5b3c212f5af6b41be7e4b1e818c590887924cdcdb172e"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000129.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:49",
+          "index": 129,
+          "sha256": "a2747180db78e01e72d7182668270350618539029188bd3aa4ad6ff0e036fdcb"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000130.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:50",
+          "index": 130,
+          "sha256": "40ed3f5eb3e6a48748d5c0aadd0a4d99a8adc2a9d35d9ab0c8934def192299ef"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000131.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:50",
+          "index": 131,
+          "sha256": "c60b12ac057890fcc2e345e76703b615a92c511d6883bbbf8b289b120429afb1"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000132.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:51",
+          "index": 132,
+          "sha256": "1da714e529b689fb84cdd6e88b0460f27047012d58f7c9a1b8c40d61893830ce"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000133.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:52",
+          "index": 133,
+          "sha256": "05adaa3b1a64729cdcfe9bb7c8d1e0ef3962d13874f61fc1d6d96065b4528e38"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000134.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:52",
+          "index": 134,
+          "sha256": "2d8a7e537d28a14df74a196cdff2654e37e9eb32ca9ce3d16ffa907338ae1be9"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000135.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:53",
+          "index": 135,
+          "sha256": "a48d2b13e102fe91aa1fa086cdb57bd750951aabe37fdb44ea7e7d6bd544f1a8"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000136.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:54",
+          "index": 136,
+          "sha256": "fdf3c9fc0908ba51a5948138e5ed0fd1c98bd478def4e6ff46e5c5fd896f370b"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000137.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:54",
+          "index": 137,
+          "sha256": "dbaa0a997eddf12d33a24739945b97254d364bc7d1fd503ea39d5e23b8df3312"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000138.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:55",
+          "index": 138,
+          "sha256": "fad019e2de9e81d54f6b9267605354b6810f271419f90ff58007c1edad3b34c7"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000139.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:55",
+          "index": 139,
+          "sha256": "dfce385fa6790a9d1c5e039fab9c3e2f06429426a53cf2f2f4e46a95d6ca3fd0"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000140.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:56",
+          "index": 140,
+          "sha256": "bc9da0f65866999d01d5c79460606dafcf5afb4c30b40609e437018fac944002"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000141.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:56",
+          "index": 141,
+          "sha256": "f9ea8ee0e202e1b06b01754c62fcac38fcea90aa6f536a05ba71c9d2b0a32b48"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000142.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:57",
+          "index": 142,
+          "sha256": "a51dedccd7a8bae2f007b66e5cc5a700e3c05bf4d9d15759cf5d5cd87579232f"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000143.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:58",
+          "index": 143,
+          "sha256": "6e3b4897830a1c6074103d4e5df615a970f634aee7390feffdc8fb84b066bd5a"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000144.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:58",
+          "index": 144,
+          "sha256": "846d5783aeee21a20c1704344520c37623431ff0939fa02ade9ebeb5d3e77f26"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000145.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:59",
+          "index": 145,
+          "sha256": "bfbbf05a1d48ad88b3a72dfb230c2c6a2e4d7c725b263ff844baae7af893d232"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000146.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:21:59",
+          "index": 146,
+          "sha256": "4f15603d5838bf7b9b8cd49b69deca325013d11a4b6efef6324745aa83343b25"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000147.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:22:00",
+          "index": 147,
+          "sha256": "bdc523be6fa8b92b85c035b0726be00c44ae86789b77e209dcac0f5af9bd3264"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000148.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:22:01",
+          "index": 148,
+          "sha256": "ae226e43ca3455dfae73ca15eef20b9496fa579f4838d0b5d407a1139081b637"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000149.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:22:01",
+          "index": 149,
+          "sha256": "1cd0316717bd31a6ce9bc676639da5ae00785db4f4575a7e3d0f90fcbb3c642f"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000150.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:22:02",
+          "index": 150,
+          "sha256": "470af948548c3992d1d7ac0e4b67d760589a4318c8dc3ff1dac436d2894813ed"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000151.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:22:02",
+          "index": 151,
+          "sha256": "4e5befdb0624c96cb9ddeba51c3a7370722d0e918c798bae6f374182411aa07c"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000152.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:22:03",
+          "index": 152,
+          "sha256": "ab0ce0de777f84cb3dd54213a7eb34142b88d1f05a9c94e6ed3e2e10b993b1da"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000153.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:22:04",
+          "index": 153,
+          "sha256": "222fb9476b4bce1ed45c678c1335cec040e210bad9cca91ed28d73067d795460"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000154.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:22:04",
+          "index": 154,
+          "sha256": "d0d54ee817a1cda7a4835b089d3900ab53442f694c5acde464e34e371c9bc5c8"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000155.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:22:05",
+          "index": 155,
+          "sha256": "ba71f73f0a693d4c51b6493626bb5867084e9e241a19d2734ead5b220f5d4c51"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000156.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:22:05",
+          "index": 156,
+          "sha256": "f20399eb4cd1201a46510a8b10ecc1e134f05885ea3225031e9fc15e6c66bfb3"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000157.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:22:06",
+          "index": 157,
+          "sha256": "657a4b0206d131d5f4b03c49d34e6ca6404bab3198ada31e066a7f2d9058601a"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000158.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:22:07",
+          "index": 158,
+          "sha256": "479aeea6cacb2962b00805ba06e5b5ce382d836ab1648f133826eb60fdd9df0d"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000159.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:22:07",
+          "index": 159,
+          "sha256": "f4adbe176f6300c1636cd363925ec40331bce6ee40412c051a3e2d9d54e4177e"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000160.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:22:08",
+          "index": 160,
+          "sha256": "191ea86f8f44503fc498a5d4965ea47d2f952321b421e8583e2075451cd8a6d7"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000161.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:22:08",
+          "index": 161,
+          "sha256": "357f8c63a3ec6d491269c4b3c9ce7105995b7fb38fa15a01f8658b97ebfdf546"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000162.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:22:09",
+          "index": 162,
+          "sha256": "764bbc7f09b6dd38f053b5d3ba1cb7778d8265b07ab1b751ce60691e6ee871ad"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000163.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:22:09",
+          "index": 163,
+          "sha256": "e74d1b5137d7ff2bf5de3aa89e5700f02e1c666849f5d8aee7be8e354538618b"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000164.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:22:10",
+          "index": 164,
+          "sha256": "74e70a3e7661deb68e9ef5ab790689403d3e8fa4cafed40d8da65a9757581c77"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000165.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:22:11",
+          "index": 165,
+          "sha256": "cf42007e25e5a60cb7a65e8c645d0f08cf6d110c9ba260a597e54614d201e4c2"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000166.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:22:11",
+          "index": 166,
+          "sha256": "3a1c0280b1e173419e00ff23a3df021416e1fb8ba0c37308d927abb4dd41b3ad"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000167.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:22:12",
+          "index": 167,
+          "sha256": "2d37c6749c2b88d8ce8ac45dfe1794dd3baafcb7c08ed85da5fb940f166d7141"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000168.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:22:13",
+          "index": 168,
+          "sha256": "332484f9cf2bc4e86e7ac9ad64a9ba3665d271916a16d3b14013fa42902cd935"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000169.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:22:13",
+          "index": 169,
+          "sha256": "379cd3a027b1eeab670fd1f1f2120a12f402605555868c757cd4f57592e8e61b"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000170.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:22:14",
+          "index": 170,
+          "sha256": "63c509c67a65b5e4c483926a7ceb363db720a85552b4738b47069249849ff5e9"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000171.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:22:14",
+          "index": 171,
+          "sha256": "99d0a5df29c69683f12a7ac5cc90460972efeb766f7b6792762ea1f0846b6229"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000172.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:22:15",
+          "index": 172,
+          "sha256": "0f97d832625deafcc7f57c19a03dd414a0773528a2477d07b44a64e683b727e1"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000173.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:22:16",
+          "index": 173,
+          "sha256": "effe2042839c8f6f80e2025fa84353ef00bb758efc3f0be53e50c5c42d6dc7af"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000174.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:22:16",
+          "index": 174,
+          "sha256": "b5b964535e0cd912550e5a62ff001cd71ebf0406c4b8b8b546fee7066ef9c743"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000175.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:22:17",
+          "index": 175,
+          "sha256": "faad849d4bb304af40940cfe39181dfd6c42c0e11e60bc0b7932d3efe15c68bf"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000176.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:22:17",
+          "index": 176,
+          "sha256": "a461726559dcebf5a37bbd01df4f1f7fda6ea066dc3c114c2cf6bc3138c3bb31"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000177.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:22:18",
+          "index": 177,
+          "sha256": "9920306f6c90b3117feefff37e15373a666a6710eb7af145777d330f6dc413d6"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000178.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:22:18",
+          "index": 178,
+          "sha256": "aecc977cd2f84aba95d3c79d2f3dbb3771668b2ae661b7f0fdc722c1a9c63b58"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000179.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:22:19",
+          "index": 179,
+          "sha256": "41c0590357fb077e6313317d7d7133be7151118373a7d1c9267993e21151f276"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000180.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:22:20",
+          "index": 180,
+          "sha256": "0bbd8f6143b846c641266ac5a83bf6c8212220710ac4935511e4329fb4138210"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000181.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:22:20",
+          "index": 181,
+          "sha256": "7b0cc81195976db12040e5704ffbce15ad04d6a1b3c2c625e564db957b51a281"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000182.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:22:21",
+          "index": 182,
+          "sha256": "9603b35021cae8bfe85589d3e24e3d0097f47db517306aea72cb63260d99c3b1"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000183.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:22:21",
+          "index": 183,
+          "sha256": "ff15422f1c05f79ad42d7816c22b41e0492d56cbb50bea410bc6b6afe3fd7103"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000184.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:22:22",
+          "index": 184,
+          "sha256": "cc522892c408b608c7b7c68598f98f8fbb4bd2c0981ca04151b883dce0c1e1e1"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000185.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:22:23",
+          "index": 185,
+          "sha256": "b88be2c7d99e4fdbce90fcc5573e85d11f05aa980de348337bd97d1b7ff19e32"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000186.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:22:23",
+          "index": 186,
+          "sha256": "ed303f9903a51361908f91c9901965d2a96ff34dd142c6a7789ebc763000db88"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000187.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:22:24",
+          "index": 187,
+          "sha256": "5e467e0058cee9873a5df9fac966bd4d5dcb02e3ec7e994e75c253b60461d571"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000188.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:22:24",
+          "index": 188,
+          "sha256": "02f79e782470505594e20d54eb960ddf110e4028e7f6389199bf1a847d398961"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000189.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:22:25",
+          "index": 189,
+          "sha256": "c21c3e98e62e6bfbd0bcbf0b9ce664910d10400691f6b14b2f3b4909c173099a"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000190.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:22:25",
+          "index": 190,
+          "sha256": "a31460e281f554a03ac34ba08aaaf01f11d6ebfc3727a08fd9d00f116a789ee6"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000191.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:22:26",
+          "index": 191,
+          "sha256": "f6f2734b7652778a518572f097620ec1998b5cf7a483644391a6a5766c1980dd"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000192.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:22:27",
+          "index": 192,
+          "sha256": "7a50caf5e4e0f36241953b5a1b49f4b3d2c3cfdab939274ed2840c2b1280ba43"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000193.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:22:27",
+          "index": 193,
+          "sha256": "ec252d46620285a61e2bbc65aeab44239891b441c8e7ec4dda4565c7ef0c91c5"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000194.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:22:28",
+          "index": 194,
+          "sha256": "24a6484c4a12abe3199c2c64f3f7d1d1742dba3676001c428c53308d1c821a23"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000195.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:22:28",
+          "index": 195,
+          "sha256": "263c85e407d1add95cfcd040116333c81ae270f492641c0804147e93f9bcada9"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000196.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:22:29",
+          "index": 196,
+          "sha256": "ff8aae84c9faf04483a375d3f977eea1613d6e668dff1a38703c8bb483845b1d"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000197.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:22:30",
+          "index": 197,
+          "sha256": "efb8753470793413e42dc4788ec5045188fbc5cfafb5c10b82df358514aa7ebf"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000198.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:22:30",
+          "index": 198,
+          "sha256": "09cde3cd25ae7d693e32850cf44d5229150a6648803b6c5d4d1bb0634af28baf"
+        },
+        {
+          "file": "dataset/frames/20261205_152027_map_overview/map_overview_000199.png",
+          "width": 1920,
+          "height": 1080,
+          "scene": "map_overview",
+          "session_id": "20261205_152027_map_overview",
+          "captured_at": "2026-12-05T15:22:31",
+          "index": 199,
+          "sha256": "a5ddc30d57cbbfe8bcd4a6282511414d1f9cf4e90c9346cd59f952c4cc584990"
+        }
+      ]
+    }
+  ]
+}

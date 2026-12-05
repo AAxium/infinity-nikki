@@ -1,0 +1,84 @@
+{
+  "name": "P7 5 星海群岛·海滩（1）下侧",
+  "region": "海滩",
+  "station": "海滩",
+  "tolerance": 5,
+  "jump": false,
+  "collect": true,
+  "status": "calibrated",
+  "source": "_map-frame.png A* + BV1wo9GB3EED hints",
+  "hints": [
+    "海滩下侧",
+    "地图下方星之魄路线",
+    "沿沙滩与岩石交界走"
+  ],
+  "waypoints": [
+    [
+      225.0,
+      104.0
+    ],
+    [
+      225.0,
+      104.0
+    ],
+    [
+      183.0,
+      89.0
+    ],
+    [
+      151.0,
+      58.0
+    ],
+    [
+      121.0,
+      44.0
+    ]
+  ],
+  "legs": [
+    {
+      "at": [
+        225.0,
+        104.0
+      ],
+      "label": "海滩塔",
+      "action": "warp",
+      "hint": "在星海地图上点选星梦群岛·海滩并传送"
+    },
+    {
+      "at": [
+        183.0,
+        89.0
+      ],
+      "label": "沙滩起点",
+      "action": "collect",
+      "hint": "沿沙滩走"
+    },
+    {
+      "at": [
+        183.0,
+        89.0
+      ],
+      "label": "岩石交界",
+      "action": "collect",
+      "hint": "第一颗在沙滩与岩石交界处"
+    },
+    {
+      "at": [
+        151.0,
+        58.0
+      ],
+      "label": "沙滩中段",
+      "action": "collect",
+      "hint": "第二颗"
+    },
+    {
+      "at": [
+        121.0,
+        44.0
+      ],
+      "label": "下侧尽头",
+      "action": "collect",
+      "hint": "第三颗在尽头"
+    }
+  ]
+}

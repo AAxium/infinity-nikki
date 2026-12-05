@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "strategy": "by_scene_session",
+  "train": [
+    "dataset/frames/seed_2026-12-05/map.png",
+    "dataset/frames/seed_2026-12-05/shards.png",
+    "dataset/frames/seed_2026-12-05/star-map.png",
+    "dataset/frames/seed_2026-12-05/valley-overview.png"
+  ],
+  "val": [
+    "dataset/frames/seed_2026-12-05/purple-rocks.png",
+    "dataset/frames/seed_2026-12-05/shore-flowers.png"
+  ],
+  "test": [
+    "dataset/frames/seed_2026-12-05/dig.png",
+    "dataset/frames/seed_2026-12-05/photo.png",
+    "dataset/frames/seed_2026-12-05/world.png"
+  ]
+}

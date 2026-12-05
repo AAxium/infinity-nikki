@@ -1,0 +1,83 @@
+{
+  "name": "P6 4 星海群岛·主岛（2）左侧",
+  "region": "主岛",
+  "station": "主岛",
+  "tolerance": 5,
+  "jump": false,
+  "collect": true,
+  "status": "calibrated",
+  "source": "_map-frame.png A* + BV1wo9GB3EED hints",
+  "hints": [
+    "主岛左侧区域",
+    "沿主岛大台阶与回廊走"
+  ],
+  "waypoints": [
+    [
+      145.0,
+      5.0
+    ],
+    [
+      145.0,
+      5.0
+    ],
+    [
+      145.0,
+      50.0
+    ],
+    [
+      148.0,
+      94.0
+    ],
+    [
+      157.0,
+      114.0
+    ]
+  ],
+  "legs": [
+    {
+      "at": [
+        145.0,
+        5.0
+      ],
+      "label": "主岛塔",
+      "action": "warp",
+      "hint": "在星海地图上点选星梦群岛·主岛并传送"
+    },
+    {
+      "at": [
+        145.0,
+        50.0
+      ],
+      "label": "左侧台阶",
+      "action": "collect",
+      "hint": "沿主岛左侧大台阶走"
+    },
+    {
+      "at": [
+        145.0,
+        50.0
+      ],
+      "label": "左侧回廊",
+      "action": "collect",
+      "hint": "第一颗星之魄在回廊"
+    },
+    {
+      "at": [
+        148.0,
+        94.0
+      ],
+      "label": "左侧平台",
+      "action": "collect",
+      "hint": "第二颗在左侧平台"
+    },
+    {
+      "at": [
+        157.0,
+        114.0
+      ],
+      "label": "左侧尽头",
+      "action": "collect",
+      "hint": "第三颗在尽头"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "daily_wishes": true,
+  "starlight": true,
+  "claim_rewards": true,
+  "pear_pal_dig": true,
+  "vital_energy": {
+    "realm": "素材激化幻境",
+    "reward": "泡泡",
+    "amount": "all_available",
+    "refill": false,
+    "reserve_one_sweep_if_optimal": true
+  }
+}
