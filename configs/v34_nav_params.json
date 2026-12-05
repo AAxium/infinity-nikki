@@ -1,0 +1,36 @@
+{
+  "version": "V3.4",
+  "source": "V3.1-V3.3.1 离线与实机标定收口（2026-12-06）",
+  "steering": {
+    "side_gain": 0.68,
+    "px_per_sec": 89.0,
+    "max_step_duration": 0.35,
+    "min_step_duration": 0.18,
+    "idle_poll_sleep": 0.06,
+    "conservative_duration_scale": 0.4,
+    "conservative_max_duration": 0.35,
+    "conservative_side_limit": 60.0
+  },
+  "pickup_isolation": {
+    "min_isolation_dist": 45.0,
+    "min_stable_frames": 3,
+    "assoc_radius": 32.0,
+    "approach_radius": 95.0,
+    "pickup_approach_dist": 75.0,
+    "confirm_disappear_frames": 2,
+    "max_pickup_rotation_deg": 12.0,
+    "max_pickup_displacement": 85.0,
+    "fov_margin": 35.0,
+    "max_pickup_steps": 12
+  },
+  "safety_and_route": {
+    "waypoint_timeout_s": 25.0,
+    "route_timeout_s": 180.0,
+    "max_degraded_steps": 3,
+    "max_stalled_steps": 3,
+    "max_waypoint_stalled_steps": 4,
+    "max_detour_attempts": 1,
+    "skip_on_waypoint_failure": true,
+    "poll_interval_s": 0.05
+  }
+}

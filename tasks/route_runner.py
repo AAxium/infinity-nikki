@@ -28,7 +28,15 @@ from pathlib import Path
 
 from tasks.daily import DailyTask, ROOT
 from tasks.dust_vision import ground_candidates
-from tasks.navigator import Navigator
+from tasks.navigator import Navigator, PickupIsolationConfig
+from tasks.safety_guard import (
+    GLOBAL_TRIP_REASONS,
+    RouteSafetyGuard,
+    SafetyBreakerConfig,
+    SafetyTripError,
+    V34NavParams,
+    WaypointFailedError,
+)
 
 import map_frame
 
@@ -87,6 +95,213 @@ def plan_legs(route):
     return plan
 
 
+def execute_single_route_trial(
+    task,
+    nav: Navigator,
+    route_name: str,
+    nav_params: V34NavParams = None,
+    safety_guard: RouteSafetyGuard = None,
+    out_dir: Path = None,
+    skip_teleport: bool = False,
+    detector=None,
+    motion_estimator=None,
+):
+    """V3.4 单条完整路线受控试跑状态机（带全局硬熔断、单路点失败隔离与故障快照）。
+
+    严格约束：
+    - 仅接受单条路线文件名（禁止批量多路线连跑）；
+    - 严格保持 `camera_motion` 的「相对位移」口径，绝不覆盖地图绝对坐标；
+    - 任何全局熔断（急停/失焦/路线总超时）立即释放全部按键、写入 `fault_snapshot.json`
+      与最近帧，终止整条路线且禁止自动重启；
+    - 单个路点超时/卡死/隔离失败时记录跳过原因并安全推进至下一路点。
+    """
+    if not isinstance(route_name, str) or ',' in route_name:
+        raise ValueError('V3.4 仅允许单条路线受控试跑，禁止批量多路线连跑')
+
+    params = nav_params or V34NavParams.from_json()
+    guard = safety_guard or RouteSafetyGuard(
+        config=SafetyBreakerConfig(
+            timeout_s=params.waypoint_timeout_s,
+            max_step_duration=params.max_step_duration,
+            max_steps=params.max_pickup_steps,
+            max_degraded_steps=params.max_degraded_steps,
+            poll_interval_s=params.poll_interval_s,
+        ),
+        route_timeout_s=params.route_timeout_s,
+        waypoint_timeout_s=params.waypoint_timeout_s,
+    )
+    iso_cfg = PickupIsolationConfig.from_nav_params(params)
+
+    path, route = load_route(route_name)
+    tolerance = int(route.get('tolerance', 5))
+    jump = bool(route.get('jump', False))
+    collect = bool(route.get('collect', True))
+    stations = load_stations()
+    plan = plan_legs(route)
+    station = map_frame.station_for(route, stations)
+
+    out_path = Path(out_dir) if out_dir is not None else None
+    if out_path is not None:
+        out_path.mkdir(parents=True, exist_ok=True)
+
+    steps_report = []
+    degraded_events = 0
+    pickups_attempted = 0
+    pickups_succeeded = 0
+    waypoints_reached = 0
+    waypoints_skipped = 0
+    last_frame = None
+    last_context = {'route': str(path.name), 'station': station, 'step_index': 0}
+
+    def _safe_snapshot(reason: str):
+        guard.release_all_keys(task)
+        if out_path is not None:
+            ctx = dict(last_context, trip_reason=reason, steps_completed=len(steps_report))
+            guard.save_fault_snapshot(out_path, ctx, frame=last_frame)
+
+    try:
+        ok, trip_reason = guard.check()
+        if not ok:
+            if trip_reason in GLOBAL_TRIP_REASONS:
+                raise SafetyTripError(trip_reason)
+            raise WaypointFailedError(trip_reason or 'waypoint_timeout')
+
+        if not skip_teleport:
+            nav.teleport(station)
+
+        for step in plan:
+            guard.reset_waypoint_timer()
+            idx = step['index']
+            target = step['target']
+            last_context = {
+                'route': str(path.name),
+                'station': station,
+                'step_index': idx,
+                'target': list(target),
+                'label': step['label'],
+                'action': step['action'],
+            }
+
+            ok, trip_reason = guard.check()
+            if not ok:
+                if trip_reason in GLOBAL_TRIP_REASONS:
+                    raise SafetyTripError(trip_reason)
+                raise WaypointFailedError(trip_reason or 'waypoint_timeout')
+
+            rec = dict(
+                index=idx,
+                target=list(target),
+                label=step['label'],
+                action=step['action'],
+                status='pending',
+                reached=None,
+                skip_reason=None,
+                pickup=None,
+            )
+
+            try:
+                reached = nav.goto(
+                    target,
+                    tolerance=tolerance,
+                    jump=jump,
+                    safety_guard=guard,
+                    max_stalled_steps=params.max_waypoint_stalled_steps,
+                )
+                rec['reached'] = list(reached) if reached is not None else None
+                rec['status'] = 'reached'
+                waypoints_reached += 1
+            except SafetyTripError:
+                raise
+            except (WaypointFailedError, RuntimeError, AssertionError) as exc:
+                reason = getattr(exc, 'reason', None) or str(exc)
+                rec['status'] = 'skipped'
+                rec['skip_reason'] = reason
+                waypoints_skipped += 1
+                steps_report.append(rec)
+                if not params.skip_on_waypoint_failure:
+                    break
+                continue
+
+            if collect and step['action'] != 'warp':
+                pickups_attempted += 1
+                # 单目标拾取阶段同样受 RouteSafetyGuard 约束
+                def _capture_last(_i, _dec, frame):
+                    nonlocal last_frame
+                    if frame is not None:
+                        last_frame = frame
+
+                pick_res = nav.pick_isolated_target(
+                    max_steps=params.max_pickup_steps,
+                    config=iso_cfg,
+                    detector=detector,
+                    motion_estimator=motion_estimator,
+                    on_decision=_capture_last,
+                    safety_guard=guard,
+                )
+                if any(not d.motion_ok for d in pick_res.get('history', [])):
+                    degraded_events += sum(1 for d in pick_res.get('history', []) if not d.motion_ok)
+                rec['pickup'] = {
+                    'status': pick_res['status'],
+                    'picked': pick_res['picked'],
+                    'reason': pick_res['reason'],
+                    'steps': pick_res['steps'],
+                    'coordinate_mode': pick_res['coordinate_mode'],
+                    'cumulative_relative_displacement': list(pick_res['cumulative_relative_displacement']),
+                }
+                if pick_res['picked']:
+                    pickups_succeeded += 1
+                elif guard.is_global_trip():
+                    steps_report.append(rec)
+                    raise SafetyTripError(guard.trip_reason or 'safety_tripped')
+
+            steps_report.append(rec)
+
+        status = 'completed' if waypoints_skipped == 0 else 'completed_with_skips'
+        trip_reason = None
+    except SafetyTripError as exc:
+        status = 'tripped'
+        trip_reason = exc.reason
+        _safe_snapshot(exc.reason)
+    finally:
+        guard.release_all_keys(task)
+
+    total_wp = len(plan)
+    summary = {
+        'route': str(path.name),
+        'route_name': route.get('name'),
+        'station': station,
+        'status': status,
+        'auto_restart_allowed': False,
+        'coordinate_mode_local': 'relative_displacement',
+        'elapsed_s': round(guard.route_elapsed_s(), 3),
+        'waypoints_total': total_wp,
+        'waypoints_reached': waypoints_reached,
+        'waypoints_skipped': waypoints_skipped,
+        'arrival_rate': round(waypoints_reached / total_wp, 4) if total_wp else 0.0,
+        'pickups_attempted': pickups_attempted,
+        'pickups_succeeded': pickups_succeeded,
+        'pickup_success_rate': round(pickups_succeeded / pickups_attempted, 4) if pickups_attempted else None,
+        'degraded_events': degraded_events,
+        'safety': {
+            'tripped': guard.tripped,
+            'is_global_trip': guard.is_global_trip(),
+            'trip_reason': trip_reason or guard.trip_reason,
+            'release_all_keys_calls': guard.release_count,
+            'fault_snapshot': guard.last_snapshot_path,
+        },
+        'params': params.to_dict(),
+        'steps': steps_report,
+    }
+    if out_path is not None:
+        (out_path / 'route_trial_summary.json').write_text(
+            json.dumps(summary, ensure_ascii=False, indent=2), encoding='utf-8'
+        )
+        with open(out_path / 'route_trial_steps.jsonl', 'w', encoding='utf-8') as f:
+            for item in steps_report:
+                f.write(json.dumps(item, ensure_ascii=False) + '\n')
+    return summary
+
+
 class RouteRunner(DailyTask):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -118,7 +333,16 @@ class RouteRunner(DailyTask):
     def verify_start_state(self):
         return self.world_visible()
 
-    def pick_dust(self):
+    def pick_dust(self, safety_guard=None):
+        """V3.4：优先使用隔离状态机与定型参数执行单目标拾取，保持返回 bool 兼容。"""
+        if self._nav is not None:
+            params = V34NavParams.from_json()
+            res = self._nav.pick_isolated_target(
+                max_steps=params.max_pickup_steps,
+                config=PickupIsolationConfig.from_nav_params(params),
+                safety_guard=safety_guard,
+            )
+            return bool(res.get('picked'))
         frame = self.executor.next_frame()
         feet, candidates = ground_candidates(frame)
         if not candidates:

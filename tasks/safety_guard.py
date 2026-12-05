@@ -8,8 +8,11 @@
 """
 import ctypes
 from dataclasses import dataclass, field
+from datetime import datetime
+import json
+from pathlib import Path
 import time
-from typing import Callable, Optional, Sequence, Tuple
+from typing import Any, Callable, Dict, Optional, Sequence, Tuple
 
 # Windows Virtual-Key codes: F12 (0x7B), End (0x23)
 VK_F12 = 0x7B
@@ -20,8 +23,87 @@ HARD_MAX_STEP_DURATION = 1.0
 HARD_MAX_STEPS = 12
 HARD_MAX_TARGET_TIMEOUT_S = 25.0
 HARD_MAX_DEGRADED_STEPS = 5
+HARD_MAX_WAYPOINT_TIMEOUT_S = 45.0
+HARD_MAX_ROUTE_TIMEOUT_S = 300.0
 
 MOVEMENT_KEYS = ('w', 'a', 's', 'd', 'space')
+DEFAULT_V34_PARAMS_PATH = Path(__file__).resolve().parents[1] / 'configs' / 'v34_nav_params.json'
+
+
+class SafetyTripError(RuntimeError):
+    """全局硬熔断异常（急停/失焦/路线总超时）：必须立即终止整条路线且禁止自动重启。"""
+
+    def __init__(self, reason: str, message: str = ''):
+        self.reason = reason
+        super().__init__(message or f'触发全局安全熔断: {reason}')
+
+
+class WaypointFailedError(RuntimeError):
+    """单路点失败异常（单路点超时/卡死/无法到达）：可由路线级状态机隔离跳过。"""
+
+    def __init__(self, reason: str, message: str = ''):
+        self.reason = reason
+        super().__init__(message or f'单路点执行失败: {reason}')
+
+
+@dataclass
+class V34NavParams:
+    """V3.4 实机参数定型集中配置（来源于 V3.1-V3.3.1 实机与离线标定）。"""
+
+    # 转向与步进节拍
+    side_gain: float = 0.68
+    px_per_sec: float = 89.0               # V3.3.1 实机 20261206_001342 标定（原 110.0）
+    max_step_duration: float = 0.35        # V3.3.1 实机防过冲定型（原 1.0/1.4）
+    min_step_duration: float = 0.18
+    idle_poll_sleep: float = 0.06          # V3.3.1 提速（原 0.18）
+    conservative_duration_scale: float = 0.40
+    conservative_max_duration: float = 0.35
+    conservative_side_limit: float = 60.0
+    # 单目标拾取隔离
+    min_isolation_dist: float = 45.0
+    min_stable_frames: int = 3
+    assoc_radius: float = 32.0             # 适配 0.35s 步幅 ~31px（原 28.0）
+    approach_radius: float = 95.0
+    pickup_approach_dist: float = 75.0
+    confirm_disappear_frames: int = 2
+    max_pickup_rotation_deg: float = 12.0
+    max_pickup_displacement: float = 85.0
+    fov_margin: float = 35.0
+    max_pickup_steps: int = 12
+    # 路线级安全与熔断
+    waypoint_timeout_s: float = 25.0
+    route_timeout_s: float = 180.0
+    max_degraded_steps: int = 3
+    max_stalled_steps: int = 3
+    max_waypoint_stalled_steps: int = 4
+    max_detour_attempts: int = 1
+    skip_on_waypoint_failure: bool = True
+    poll_interval_s: float = 0.05
+
+    def __post_init__(self):
+        self.max_step_duration = max(0.15, min(float(self.max_step_duration), HARD_MAX_STEP_DURATION))
+        self.min_step_duration = max(0.10, min(float(self.min_step_duration), self.max_step_duration))
+        self.px_per_sec = max(20.0, float(self.px_per_sec))
+        self.max_pickup_steps = max(1, min(int(self.max_pickup_steps), HARD_MAX_STEPS))
+        self.max_degraded_steps = max(1, min(int(self.max_degraded_steps), HARD_MAX_DEGRADED_STEPS))
+        self.waypoint_timeout_s = max(3.0, min(float(self.waypoint_timeout_s), HARD_MAX_WAYPOINT_TIMEOUT_S))
+        self.route_timeout_s = max(10.0, min(float(self.route_timeout_s), HARD_MAX_ROUTE_TIMEOUT_S))
+
+    @classmethod
+    def from_json(cls, path: Optional[Path] = None) -> 'V34NavParams':
+        cfg_path = Path(path) if path is not None else DEFAULT_V34_PARAMS_PATH
+        if not cfg_path.is_file():
+            return cls()
+        raw = json.loads(cfg_path.read_text(encoding='utf-8'))
+        flat: Dict[str, Any] = {}
+        for section in ('steering', 'pickup_isolation', 'safety_and_route'):
+            if isinstance(raw.get(section), dict):
+                flat.update(raw[section])
+        valid = {k: v for k, v in flat.items() if k in cls.__dataclass_fields__}
+        return cls(**valid)
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {k: getattr(self, k) for k in self.__dataclass_fields__}
 
 
 def default_hotkey_probe(vk_codes: Sequence[int] = (VK_F12, VK_END)) -> bool:
@@ -125,3 +207,93 @@ class SafetyGuard:
             except Exception:
                 pass
         self.release_count += 1
+
+
+GLOBAL_TRIP_REASONS = ('emergency_stop', 'window_focus_lost', 'route_timeout')
+
+
+@dataclass
+class RouteSafetyGuard(SafetyGuard):
+    """V3.4 单条路线级安全熔断器：在单点熔断基础上增加路线总超时、单路点超时与故障快照。"""
+
+    route_timeout_s: float = 180.0
+    waypoint_timeout_s: float = 25.0
+    route_start_time: float = field(init=False)
+    waypoint_start_time: float = field(init=False)
+    last_snapshot_path: Optional[str] = None
+
+    def __post_init__(self):
+        super().__post_init__()
+        self.route_timeout_s = max(10.0, min(float(self.route_timeout_s), HARD_MAX_ROUTE_TIMEOUT_S))
+        self.waypoint_timeout_s = max(3.0, min(float(self.waypoint_timeout_s), HARD_MAX_WAYPOINT_TIMEOUT_S))
+        now = self.clock()
+        self.route_start_time = now
+        self.waypoint_start_time = now
+
+    def reset_waypoint_timer(self):
+        """切换至下一路点时重置单路点计时器（若全局已熔断则绝不清除熔断标志）。"""
+        if self.is_global_trip():
+            return
+        self.waypoint_start_time = self.clock()
+        if self.trip_reason in ('waypoint_timeout', 'target_timeout'):
+            self.tripped = False
+            self.trip_reason = None
+
+    def route_elapsed_s(self) -> float:
+        return max(0.0, self.clock() - self.route_start_time)
+
+    def waypoint_elapsed_s(self) -> float:
+        return max(0.0, self.clock() - self.waypoint_start_time)
+
+    def is_global_trip(self) -> bool:
+        return bool(self.tripped and self.trip_reason in GLOBAL_TRIP_REASONS)
+
+    def check(self) -> Tuple[bool, Optional[str]]:
+        """检查全部路线级与单路点级熔断条件（全局硬熔断优先）。"""
+        if self.tripped:
+            return False, self.trip_reason
+        if self.hotkey_probe is not None and self.hotkey_probe():
+            self.tripped = True
+            self.trip_reason = 'emergency_stop'
+            return False, self.trip_reason
+        if self.foreground_probe is not None and not self.foreground_probe():
+            self.tripped = True
+            self.trip_reason = 'window_focus_lost'
+            return False, self.trip_reason
+        if self.route_elapsed_s() >= self.route_timeout_s:
+            self.tripped = True
+            self.trip_reason = 'route_timeout'
+            return False, self.trip_reason
+        if self.waypoint_elapsed_s() >= self.waypoint_timeout_s:
+            self.tripped = True
+            self.trip_reason = 'waypoint_timeout'
+            return False, self.trip_reason
+        return True, None
+
+    def save_fault_snapshot(self, out_dir: Path, context: Dict[str, Any], frame=None) -> Path:
+        """熔断发生时写入结构化故障快照（当前路点、目标状态、最近帧与补偿日志）。"""
+        out_dir = Path(out_dir)
+        out_dir.mkdir(parents=True, exist_ok=True)
+        frame_name = None
+        if frame is not None and hasattr(frame, 'shape'):
+            try:
+                import cv2
+                frame_name = 'fault_frame.png'
+                cv2.imwrite(str(out_dir / frame_name), frame)
+            except Exception:
+                frame_name = None
+        payload = {
+            'timestamp': datetime.now().isoformat(timespec='seconds'),
+            'trip_reason': self.trip_reason,
+            'is_global_trip': self.is_global_trip(),
+            'route_elapsed_s': round(self.route_elapsed_s(), 3),
+            'waypoint_elapsed_s': round(self.waypoint_elapsed_s(), 3),
+            'release_all_keys_calls': self.release_count,
+            'fault_frame': frame_name,
+            'auto_restart_allowed': False,
+            'context': context,
+        }
+        snap_path = out_dir / 'fault_snapshot.json'
+        snap_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding='utf-8')
+        self.last_snapshot_path = str(snap_path)
+        return snap_path

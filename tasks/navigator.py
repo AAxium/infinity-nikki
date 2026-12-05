@@ -90,6 +90,33 @@ class PickupIsolationConfig:
     conservative_side_limit: float = 60.0
     normal_max_duration: float = 1.40
     normal_min_duration: float = 0.22
+    side_gain: float = 0.68
+    px_per_sec: float = 110.0
+
+    @classmethod
+    def from_nav_params(cls, params) -> 'PickupIsolationConfig':
+        """从 V3.4 定型参数集构建隔离配置（避免参数散落硬编码）。"""
+        return cls(
+            min_isolation_dist=params.min_isolation_dist,
+            min_stable_frames=params.min_stable_frames,
+            assoc_radius=params.assoc_radius,
+            approach_radius=params.approach_radius,
+            pickup_approach_dist=params.pickup_approach_dist,
+            confirm_disappear_frames=params.confirm_disappear_frames,
+            max_pickup_rotation_deg=params.max_pickup_rotation_deg,
+            max_pickup_displacement=params.max_pickup_displacement,
+            fov_margin=params.fov_margin,
+            max_degraded_steps=params.max_degraded_steps,
+            max_stalled_steps=params.max_stalled_steps,
+            max_detour_attempts=params.max_detour_attempts,
+            conservative_duration_scale=params.conservative_duration_scale,
+            conservative_max_duration=params.conservative_max_duration,
+            conservative_side_limit=params.conservative_side_limit,
+            normal_max_duration=params.max_step_duration,
+            normal_min_duration=params.min_step_duration,
+            side_gain=params.side_gain,
+            px_per_sec=params.px_per_sec,
+        )
 
 
 @dataclass
@@ -149,15 +176,16 @@ def nearest_neighbor_distance(target_xy, candidates, skip_index=None):
 
 def compute_walk_command(target_xy, feet_xy, cfg: PickupIsolationConfig, conservative=False):
     """由目标与脚底的相对向量计算 (side, front, duration) 行走指令。"""
-    raw_side = (float(target_xy[0]) - float(feet_xy[0])) * 0.68
+    raw_side = (float(target_xy[0]) - float(feet_xy[0])) * cfg.side_gain
     raw_front = float(feet_xy[1]) - float(target_xy[1])
+    speed = max(20.0, float(cfg.px_per_sec))
     if conservative:
         side = max(-cfg.conservative_side_limit, min(cfg.conservative_side_limit, raw_side * 0.6))
         front = max(-80.0, min(80.0, raw_front * 0.6))
-        base_dur = math.hypot(side, front) / 110.0
+        base_dur = math.hypot(side, front) / speed
         duration = min(cfg.conservative_max_duration, max(0.18, base_dur * cfg.conservative_duration_scale))
         return side, front, duration
-    base_dur = math.hypot(raw_side, raw_front) / 110.0
+    base_dur = math.hypot(raw_side, raw_front) / speed
     duration = min(cfg.normal_max_duration, max(cfg.normal_min_duration, base_dur))
     return raw_side, raw_front, duration
 
@@ -720,20 +748,33 @@ class Navigator:
             t.sleep(.22)
         return completed
 
-    def approach(self, vector, jump=False):
+    def approach(self, vector, jump=False, safety_guard=None):
         """把地图向量换算成相对当前朝向的 WASD 位移并走一步。返回是否拿到朝向。"""
         t = self.task
         heading = minimap_heading(t.executor.next_frame())
         if heading is None:
             return False
         side, front = movement_direction(vector, heading)
-        self.walk(side, front, min(4.5, max(.45, math.hypot(*vector) / 4.5)), jump=jump)
-        return True
+        dur = min(4.5, max(.45, math.hypot(*vector) / 4.5))
+        return bool(self.walk(side, front, dur, jump=jump, safety_guard=safety_guard))
 
-    def goto(self, target, tolerance=5, max_steps=40, jump=False, on_step=None):
-        """闭环走到地图坐标系里的 target；每一步都重新读位置。"""
+    def goto(self, target, tolerance=5, max_steps=40, jump=False, on_step=None,
+             safety_guard=None, max_stalled_steps=4):
+        """闭环走到地图坐标系里的 target；每一步都重新读位置，支持安全熔断与卡死隔离。"""
+        from tasks.safety_guard import GLOBAL_TRIP_REASONS, SafetyTripError, WaypointFailedError
+
         t = self.task
+        prev_distance = None
+        stalled = 0
         for step in range(max_steps):
+            if safety_guard is not None:
+                ok, reason = safety_guard.check()
+                if not ok:
+                    safety_guard.release_all_keys(t)
+                    if reason in GLOBAL_TRIP_REASONS:
+                        raise SafetyTripError(reason)
+                    raise WaypointFailedError(reason or 'waypoint_timeout')
+
             self.open_map()
             position = self.position()
             vector = (target[0] - position[0], target[1] - position[1])
@@ -743,9 +784,27 @@ class Navigator:
                 on_step(step, position, distance)
             if distance <= tolerance:
                 return position
+
+            if prev_distance is not None and (prev_distance - distance) < 1.0:
+                stalled += 1
+            else:
+                stalled = 0
+            prev_distance = distance
+            if safety_guard is not None and stalled >= max_stalled_steps:
+                raise WaypointFailedError('waypoint_stalled', f'路点 {target} 连续 {stalled} 步无进展')
+
             self.close_map()
-            if not self.approach(vector, jump=jump):
+            moved = self.approach(vector, jump=jump, safety_guard=safety_guard)
+            if safety_guard is not None and safety_guard.tripped:
+                safety_guard.release_all_keys(t)
+                reason = safety_guard.trip_reason or 'safety_tripped'
+                if reason in GLOBAL_TRIP_REASONS:
+                    raise SafetyTripError(reason)
+                raise WaypointFailedError(reason)
+            if not moved:
                 t.sleep(.4)
+        if safety_guard is not None:
+            raise WaypointFailedError('waypoint_max_steps', f'导航未能在 {max_steps} 步内到达 {target}')
         raise RuntimeError(f'导航未能在 {max_steps} 步内到达 {target}')
 
     def goto_world_point(self, target, station=None, **kwargs):
