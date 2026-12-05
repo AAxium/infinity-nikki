@@ -215,11 +215,11 @@ def detect_ground_targets(frame, cluster_radius=CLUSTER_RADIUS):
         if c_strict < 3 and c_day < 25:
             continue
 
-        # 2. Sharp local luminance contrast (rejects flat purple rocks & dull flowers)
+        # 2. Sharp local luminance contrast (allow lower vspan >= 65 on bright neutral daytime sand)
         reg_v = region[:, :, 2]
         peak_v = int(reg_v.max())
         vspan = peak_v - int(reg_v.min())
-        if vspan < 95:
+        if vspan < 65:
             continue
 
         # 3. Outer-annulus context analysis (29x29 minus inner 13x13)
@@ -262,13 +262,13 @@ def detect_ground_targets(frame, cluster_radius=CLUSTER_RADIUS):
         glints_mid = cv2.countNonZero(cv2.inRange(region, (121, 25, 180), (160, 185, 255)))
         peak_over_bg = peak_v - ring_median_v
 
-        pass_standard = (c_strict >= 3) and (
+        pass_standard = (c_strict >= 3) and (vspan >= 95) and (
             glints_223 >= 4
             or (ring_median_v < 100.0 and c_strict >= 15 and glints_mid >= 6 and vspan >= 115 and peak_over_bg >= 80.0)
         )
         pass_daytime = (
             c_day >= 25
-            and glints_235 >= 8
+            and (glints_235 >= 8 or (glints_223 >= 3 and ring_purple_ratio < 0.05 and ring_pink_ratio < 0.05))
             and ring_purple_ratio < 0.25
             and ring_pink_ratio < 0.25
         )

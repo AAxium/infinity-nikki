@@ -265,12 +265,19 @@ def _iter_offline_dir(folder: Path, limit: int = 0):
             yield path.name, img
 
 
-def _iter_live_game(duration_s: float, interval_s: float, max_frames: int):
+def _iter_live_game(duration_s: float, interval_s: float, max_frames: int, bring_to_front: bool = False):
     """实机只读抓帧生成器（复用 capture_dataset 只读通道，绝不发键鼠）。"""
     from tools.capture_dataset import attach_window, build_runtime, grab_once
 
     runtime = build_runtime()
     hwnd, pid = attach_window(runtime)
+    if bring_to_front:
+        try:
+            import ctypes
+            ctypes.windll.user32.SetForegroundWindow(int(hwnd))
+            time.sleep(0.3)
+        except Exception:
+            pass
     print(f'[Shadow Read-Only] 已挂载只读画面 hwnd={hwnd} pid={pid}（严禁发送任何键鼠输入）', flush=True)
     manager = runtime.device_manager
     start = time.monotonic()
@@ -297,6 +304,7 @@ def main():
     ap.add_argument('--max-frames', type=int, default=0, help='最多处理帧数（0=不限）')
     ap.add_argument('--out', default=None, help='输出目录（默认 logs/shadow/<时间戳>）')
     ap.add_argument('--no-vis', action='store_true', help='不导出可视化叠加图')
+    ap.add_argument('--bring-to-front', action='store_true', help='挂载后将游戏置前（仅 SetForegroundWindow，不移动窗口）')
     args = ap.parse_args()
 
     out_dir = Path(args.out) if args.out else (
@@ -311,7 +319,7 @@ def main():
             return 2
         frames = _iter_offline_dir(folder, limit=args.max_frames)
     else:
-        frames = _iter_live_game(args.duration, args.interval, args.max_frames)
+        frames = _iter_live_game(args.duration, args.interval, args.max_frames, bring_to_front=args.bring_to_front)
 
     summary = run_shadow_on_frames(frames, out_dir=out_dir, save_vis=not args.no_vis)
     print(json.dumps(summary, ensure_ascii=False, indent=2), flush=True)

@@ -218,9 +218,10 @@ def main():
     ap.add_argument('--offline-dir', default=None, help='离线图片目录（隐含 --dry-run）')
     ap.add_argument('--timeout', type=float, default=15.0, help='单目标超时熔断秒数（硬上限 25s）')
     ap.add_argument('--max-steps', type=int, default=10, help='最大步数（硬上限 12）')
-    ap.add_argument('--max-step-duration', type=float, default=1.0, help='单步最长按键秒数（硬上限 1.0s）')
+    ap.add_argument('--max-step-duration', type=float, default=0.35, help='单步最长按键秒数（默认 0.35s 防过冲，硬上限 1.0s）')
     ap.add_argument('--max-degraded', type=int, default=3, help='连续退化熔断帧数（硬上限 5）')
     ap.add_argument('--out', default=None, help='输出目录（默认 logs/trial/<时间戳>）')
+    ap.add_argument('--bring-to-front', action='store_true', help='挂载后将游戏置前（仅 SetForegroundWindow，不移动窗口）')
     args = ap.parse_args()
 
     dry_run = bool(args.dry_run or args.offline_dir)
@@ -253,6 +254,13 @@ def main():
 
         runtime = build_runtime()
         hwnd, pid = attach_window(runtime)
+        if args.bring_to_front:
+            try:
+                import ctypes
+                ctypes.windll.user32.SetForegroundWindow(int(hwnd))
+                time.sleep(0.3)
+            except Exception:
+                pass
         print(f'[SingleTrial] 已挂载游戏窗口 hwnd={hwnd} pid={pid}，全局急停热键=F12/End', flush=True)
         manager = runtime.device_manager
         if dry_run:
