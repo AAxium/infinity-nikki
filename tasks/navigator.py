@@ -664,9 +664,22 @@ class Navigator:
 
     # ---------------- 走路 ----------------
 
-    def walk(self, sideways, forward, duration, jump=False):
-        """按住 WASD 走 duration 秒；sideways/forward 是相对朝向的分量。"""
+    def walk(self, sideways, forward, duration, jump=False, safety_guard=None):
+        """按住 WASD 走 duration 秒；sideways/forward 是相对朝向的分量。
+
+        传入 `safety_guard` 时：
+        - 发键前检查急停/失焦/超时；
+        - 按键时长强制钳位到 `safety_guard.clamp_duration(duration)`；
+        - 按键持续期间按 `poll_interval_s` 切片轮询熔断，一旦触发立即松键中止；
+        - `finally` 保证全部移动键释放。
+        """
         t = self.task
+        if safety_guard is not None:
+            ok, _ = safety_guard.check()
+            if not ok:
+                safety_guard.release_all_keys(t)
+                return False
+            duration = safety_guard.clamp_duration(duration)
         magnitude = max(abs(forward), abs(sideways), .01)
         keys = []
         if abs(forward) >= magnitude * .42:
@@ -675,17 +688,37 @@ class Navigator:
             keys.append('d' if sideways > 0 else 'a')
         t.focus()
         held = []
+        completed = True
         try:
             for key in keys:
                 t.send_key_down(key)
                 held.append(key)
             if jump:
                 t.send_key('space', down_time=.12)
-            t.sleep(duration)
+            if safety_guard is None:
+                t.sleep(duration)
+            else:
+                remaining = float(duration)
+                step_dt = safety_guard.config.poll_interval_s
+                while remaining > 1e-6:
+                    ok, _ = safety_guard.check()
+                    if not ok:
+                        completed = False
+                        break
+                    chunk = min(step_dt, remaining)
+                    t.sleep(chunk)
+                    remaining -= chunk
         finally:
             for key in reversed(held):
-                t.send_key_up(key)
-        t.sleep(.22)
+                try:
+                    t.send_key_up(key)
+                except Exception:
+                    pass
+            if safety_guard is not None and (not completed or safety_guard.tripped):
+                safety_guard.release_all_keys(t, extra_keys=held)
+        if completed:
+            t.sleep(.22)
+        return completed
 
     def approach(self, vector, jump=False):
         """把地图向量换算成相对当前朝向的 WASD 位移并走一步。返回是否拿到朝向。"""
@@ -729,75 +762,120 @@ class Navigator:
         detector=None,
         motion_estimator=None,
         on_decision=None,
+        safety_guard=None,
     ):
-        """V3.2 单目标隔离拾取闭环（基于视觉检测 + 仿射相机运动补偿相对位移）。
+        """V3.2/V3.3 单目标隔离拾取闭环（支持硬编码安全熔断 `safety_guard`）。
 
-        支持注入离线 `detector` 与 `motion_estimator` 进行全离线仿真验证；
+        支持注入离线 `detector`、`motion_estimator` 与 `safety_guard` 进行离线仿真与实机单点联调；
         返回 dict(status, picked, reason, steps, coordinate_mode, cumulative_relative_displacement, history)。
         """
         t = self.task
-        tracker = SingleTargetPickupTracker(config=config)
+        cfg = config or PickupIsolationConfig()
+        if safety_guard is not None:
+            max_steps = min(int(max_steps), safety_guard.config.max_steps)
+            cfg.max_degraded_steps = min(cfg.max_degraded_steps, safety_guard.config.max_degraded_steps)
+            cfg.normal_max_duration = min(cfg.normal_max_duration, safety_guard.config.max_step_duration)
+        tracker = SingleTargetPickupTracker(config=cfg)
         detect_fn = detector or detect_ground_targets
         motion_fn = motion_estimator or estimate_camera_motion
         prev_frame = None
         last_decision = None
 
-        for step_idx in range(max_steps):
-            frame = t.executor.next_frame()
-            if frame is None:
-                last_decision = tracker._finish(
-                    PickupState.ABORTED, 'abort', 'empty_frame', None
+        try:
+            for step_idx in range(max_steps):
+                if safety_guard is not None:
+                    ok, trip_reason = safety_guard.check()
+                    if not ok:
+                        safety_guard.release_all_keys(t)
+                        last_decision = tracker._finish(
+                            PickupState.ABORTED, 'abort', trip_reason or 'safety_tripped', None
+                        )
+                        return {
+                            'status': 'aborted',
+                            'picked': False,
+                            'reason': last_decision.reason,
+                            'steps': step_idx,
+                            'coordinate_mode': 'relative_displacement',
+                            'cumulative_relative_displacement': tracker.cumulative_rel_disp,
+                            'history': tracker.history,
+                        }
+
+                frame = t.executor.next_frame()
+                if frame is None:
+                    last_decision = tracker._finish(
+                        PickupState.ABORTED, 'abort', 'empty_frame', None
+                    )
+                    break
+
+                feet, dets = detect_fn(frame)
+                candidates = [
+                    d['center'] if isinstance(d, dict) else (float(d[0]), float(d[1]))
+                    for d in dets
+                ]
+                avatar_bbox = None
+                if hasattr(frame, 'shape'):
+                    _, avatar_bbox = estimate_player_feet(frame)
+
+                motion = None
+                if prev_frame is not None:
+                    motion = motion_fn(prev_frame, frame, reference_center=feet)
+                prev_frame = frame
+
+                decision = tracker.step(feet, candidates, motion=motion, avatar_bbox=avatar_bbox)
+                last_decision = decision
+                t.log_info(
+                    f'单目标拾取 第{step_idx + 1}步 state={decision.state.value} '
+                    f'action={decision.action} reason={decision.reason} '
+                    f'rel_disp=({decision.relative_displacement[0]:+.1f},{decision.relative_displacement[1]:+.1f})'
                 )
-                break
+                if on_decision is not None:
+                    on_decision(step_idx, decision, frame)
 
-            feet, dets = detect_fn(frame)
-            candidates = [
-                d['center'] if isinstance(d, dict) else (float(d[0]), float(d[1]))
-                for d in dets
-            ]
-            avatar_bbox = None
-            if hasattr(frame, 'shape'):
-                _, avatar_bbox = estimate_player_feet(frame)
-
-            motion = None
-            if prev_frame is not None:
-                motion = motion_fn(prev_frame, frame, reference_center=feet)
-            prev_frame = frame
-
-            decision = tracker.step(feet, candidates, motion=motion, avatar_bbox=avatar_bbox)
-            last_decision = decision
-            t.log_info(
-                f'单目标拾取 第{step_idx + 1}步 state={decision.state.value} '
-                f'action={decision.action} reason={decision.reason} '
-                f'rel_disp=({decision.relative_displacement[0]:+.1f},{decision.relative_displacement[1]:+.1f})'
-            )
-            if on_decision is not None:
-                on_decision(step_idx, decision, frame)
-
-            if decision.state == PickupState.PICKED:
-                return {
-                    'status': 'picked',
-                    'picked': True,
-                    'reason': decision.reason,
-                    'steps': step_idx + 1,
-                    'coordinate_mode': 'relative_displacement',
-                    'cumulative_relative_displacement': tracker.cumulative_rel_disp,
-                    'history': tracker.history,
-                }
-            if decision.state == PickupState.ABORTED:
-                return {
-                    'status': 'aborted',
-                    'picked': False,
-                    'reason': decision.reason,
-                    'steps': step_idx + 1,
-                    'coordinate_mode': 'relative_displacement',
-                    'cumulative_relative_displacement': tracker.cumulative_rel_disp,
-                    'history': tracker.history,
-                }
-            if decision.action in ('walk', 'detour'):
-                self.walk(decision.side, decision.front, decision.duration, jump=decision.jump)
-            else:
-                t.sleep(.18)
+                if decision.state == PickupState.PICKED:
+                    return {
+                        'status': 'picked',
+                        'picked': True,
+                        'reason': decision.reason,
+                        'steps': step_idx + 1,
+                        'coordinate_mode': 'relative_displacement',
+                        'cumulative_relative_displacement': tracker.cumulative_rel_disp,
+                        'history': tracker.history,
+                    }
+                if decision.state == PickupState.ABORTED:
+                    return {
+                        'status': 'aborted',
+                        'picked': False,
+                        'reason': decision.reason,
+                        'steps': step_idx + 1,
+                        'coordinate_mode': 'relative_displacement',
+                        'cumulative_relative_displacement': tracker.cumulative_rel_disp,
+                        'history': tracker.history,
+                    }
+                if decision.action in ('walk', 'detour'):
+                    walked = self.walk(
+                        decision.side, decision.front, decision.duration,
+                        jump=decision.jump, safety_guard=safety_guard,
+                    )
+                    if safety_guard is not None and (not walked or safety_guard.tripped):
+                        safety_guard.release_all_keys(t)
+                        reason = safety_guard.trip_reason or 'safety_tripped'
+                        last_decision = tracker._finish(
+                            PickupState.ABORTED, 'abort', reason, motion
+                        )
+                        return {
+                            'status': 'aborted',
+                            'picked': False,
+                            'reason': reason,
+                            'steps': step_idx + 1,
+                            'coordinate_mode': 'relative_displacement',
+                            'cumulative_relative_displacement': tracker.cumulative_rel_disp,
+                            'history': tracker.history,
+                        }
+                else:
+                    t.sleep(.18)
+        finally:
+            if safety_guard is not None:
+                safety_guard.release_all_keys(t)
 
         return {
             'status': 'aborted',
