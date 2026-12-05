@@ -8,8 +8,16 @@ import cv2
 
 from tasks.stardust import Task as CollectionMap, dismiss_pickups, read_collection
 from tasks.daily import ROOT
+from tasks.camera_motion import estimate_camera_motion
 from tasks.dust_path import draw_route, image_route
-from tasks.dust_vision import ground_candidates, map_stars, minimap_heading, movement_direction
+from tasks.dust_vision import (
+    detect_ground_targets,
+    estimate_player_feet,
+    ground_candidates,
+    map_stars,
+    minimap_heading,
+    movement_direction,
+)
 
 
 # Offsets in the 960 x 540 map overview, relative to the 星海 map label.
@@ -230,21 +238,36 @@ class Task(CollectionMap):
                 return station, branch, targets, path, frame, anchor
         raise RuntimeError('摇铃后的地图没有显示足够的星之魄指引，无法定位今天剩余的微尘')
 
-    def pick_nearby(self, batch):
-        last_target = None
-        for step in range(7):
+    def pick_nearby(self, batch, max_steps=12, config=None):
+        """V3.2 单目标隔离拾取：接入感知层、仿射相机运动补偿与隔离状态机。"""
+        from tasks.navigator import PickupState, SingleTargetPickupTracker
+
+        tracker = SingleTargetPickupTracker(config=config)
+        prev_frame = None
+        for step in range(max_steps):
             frame = self.executor.next_frame()
-            feet, candidates = ground_candidates(frame)
-            if not candidates:
+            if frame is None:
                 break
-            x, y = candidates[0]
-            if step == 0:
+            feet, dets = detect_ground_targets(frame)
+            candidates = [d['center'] for d in dets]
+            if step == 0 and candidates and getattr(self, 'artifact_directory', None):
                 cv2.imwrite(str(Path(self.artifact_directory) / f'trail-{batch}.png'), frame)
-            if last_target and math.dist((x, y), last_target) < 9:
+            _, avatar_bbox = estimate_player_feet(frame)
+            motion = (
+                estimate_camera_motion(prev_frame, frame, reference_center=feet)
+                if prev_frame is not None else None
+            )
+            prev_frame = frame
+            decision = tracker.step(feet, candidates, motion=motion, avatar_bbox=avatar_bbox)
+            if decision.state == PickupState.PICKED:
+                return True
+            if decision.state == PickupState.ABORTED:
                 break
-            last_target = (x, y)
-            side, front = (x-feet[0])*.68, feet[1]-y
-            self.walk(side, front, min(1.65, max(.25, math.hypot(side, front)/110)))
+            if decision.action in ('walk', 'detour'):
+                self.walk(decision.side, decision.front, decision.duration, jump=decision.jump)
+            else:
+                self.sleep(.18)
+        return False
 
     def approach(self, vector, detour, jump):
         self.walk(0, 1, .32)

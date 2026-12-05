@@ -84,7 +84,7 @@ def run_legacy(path):
     return feet_i, boxes, img, None
 
 
-def draw(img, entry, det_feet, det_boxes, note, motion=None):
+def draw(img, entry, det_feet, det_boxes, note, motion=None, nav_decision=None):
     """把标注与检测叠到原图上，返回可视化图。"""
     import cv2
 
@@ -152,6 +152,20 @@ def draw(img, entry, det_feet, det_boxes, note, motion=None):
             cv2.arrowedLine(vis, (cx, cy), (ex, ey), (255, 255, 0), 2, tipLength=0.25)
         else:
             lines.append(f'cam DEGRADED: {motion.reason}')
+    if nav_decision is not None:
+        nn_txt = ('inf' if nav_decision.nearest_neighbor_dist is None
+                  or math.isinf(nav_decision.nearest_neighbor_dist)
+                  else f'{nav_decision.nearest_neighbor_dist:.1f}px')
+        lines.append(
+            f'nav {nav_decision.state.value} [{nav_decision.action}] '
+            f'nn={nn_txt} ({nav_decision.reason})'
+        )
+        if nav_decision.locked_target is not None:
+            lx = int(nav_decision.locked_target[0] * sx)
+            ly = int(nav_decision.locked_target[1] * sy)
+            cv2.circle(vis, (lx, ly), int(14 * sx), (255, 255, 0), 2)
+            cv2.putText(vis, f'LOCK:{nav_decision.state.value}', (lx + 10, ly - 8),
+                        cv2.FONT_HERSHEY_SIMPLEX, .45, (255, 255, 0), 1)
     for i, line in enumerate(lines):
         cv2.putText(vis, line, (10, 24 + i * 22),
                     cv2.FONT_HERSHEY_SIMPLEX, .6, (255, 255, 255), 2)
@@ -170,6 +184,8 @@ def main():
     ap.add_argument('--limit', type=int, default=0, help='最多处理多少帧（0=全部）')
     ap.add_argument('--camera-motion', action='store_true',
                     help='在同批次相邻帧上叠加相机运动补偿相对位移箭头')
+    ap.add_argument('--nav-state', action='store_true',
+                    help='叠加 V3.2 单目标拾取隔离状态机与锁定目标可视化')
     args = ap.parse_args()
 
     labels = load_json(LABELS, {'version': 1, 'images': []})
@@ -203,6 +219,7 @@ def main():
     stats = dict(frames=0, feet_ok=0, feet_fail=0, gt_targets=0, hit=0, det_total=0,
                  failures=[])
     prev_by_group = {}
+    tracker_by_group = {}
     for e in images:
         path = ROOT / e['file']
         if not path.is_file():
@@ -220,15 +237,24 @@ def main():
             continue
 
         motion = None
-        if args.camera_motion:
+        gkey = (e.get('scene', 'unknown'), e.get('session_id') or '_nosession')
+        if args.camera_motion or args.nav_state:
             from tasks.camera_motion import estimate_camera_motion
-            gkey = (e.get('scene', 'unknown'), e.get('session_id') or '_nosession')
             prev_img = prev_by_group.get(gkey)
             if prev_img is not None:
                 motion = estimate_camera_motion(prev_img, img, reference_center=det_feet or (480.0, 270.0))
             prev_by_group[gkey] = img
 
-        vis = draw(img, e, det_feet, det_boxes, note, motion=motion)
+        nav_decision = None
+        if args.nav_state and det_feet is not None and det_boxes is not None:
+            from tasks.navigator import SingleTargetPickupTracker
+            from tasks.dust_vision import estimate_player_feet
+            tracker = tracker_by_group.setdefault(gkey, SingleTargetPickupTracker())
+            centers = [((b[0] + b[2]) / 2.0, (b[1] + b[3]) / 2.0) for b in det_boxes]
+            _, avatar_bbox = estimate_player_feet(img)
+            nav_decision = tracker.step(det_feet, centers, motion=motion, avatar_bbox=avatar_bbox)
+
+        vis = draw(img, e, det_feet, det_boxes, note, motion=motion, nav_decision=nav_decision)
 
         gt_feet = (e.get('player') or {}).get('feet')
         gt_boxes = [to_internal(t['bbox'], w, h) for t in e.get('targets', []) if t.get('bbox')]
