@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>星海 · 无限暖暖</title>
-<link rel="stylesheet" href="/static/app.css?v=20">
+<link rel="stylesheet" href="/static/app.css?v=21">
 </head>
 <body>
 <a class="skip-link" href="#content">跳到主要内容</a>
@@ -94,6 +94,14 @@
               <span class="tile-eyebrow">今日采集</span>
             </div>
             <div id="countsBody"></div>
+          </article>
+
+          <article class="tile tile-wide" id="tileV3Safety">
+            <div class="tile-hd">
+              <span class="tile-eyebrow">导航与风控</span>
+              <span class="badge" id="v3SafetyBadge" data-tone="idle">安全待命</span>
+            </div>
+            <div id="v3StatusBody"></div>
           </article>
 
           <article class="tile tile-wide">
@@ -188,6 +196,10 @@
               <div class="tile-hd"><span class="tile-eyebrow">版本</span></div>
               <div id="aboutBody"></div>
             </article>
+            <article class="tile tile-wide">
+              <div class="tile-hd"><span class="tile-eyebrow">导航运行参数</span></div>
+              <div id="v3ParamsBody"></div>
+            </article>
           </div>
         </details>
       </section>
@@ -210,6 +222,6 @@
 
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
-<script src="/static/app.js?v=20"></script>
+<script src="/static/app.js?v=21"></script>
 </body>
 </html>

@@ -28,6 +28,17 @@ HARD_MAX_ROUTE_TIMEOUT_S = 300.0
 
 MOVEMENT_KEYS = ('w', 'a', 's', 'd', 'space')
 DEFAULT_V34_PARAMS_PATH = Path(__file__).resolve().parents[1] / 'configs' / 'v34_nav_params.json'
+DEFAULT_EMERGENCY_STOP_FILE = Path(__file__).resolve().parents[1] / 'logs' / 'control' / 'emergency_stop.json'
+DEFAULT_V3_RUNTIME_STATE_FILE = Path(__file__).resolve().parents[1] / 'logs' / 'control' / 'v3_runtime_state.json'
+
+# Windows Virtual-Key codes for direct OS-level key release on emergency stop
+_MOVEMENT_VK_MAP = {
+    'w': 0x57,
+    'a': 0x41,
+    's': 0x53,
+    'd': 0x44,
+    'space': 0x20,
+}
 
 
 class SafetyTripError(RuntimeError):
@@ -130,6 +141,85 @@ def make_hwnd_foreground_probe(hwnd: int) -> Callable[[], bool]:
     return _probe
 
 
+def release_os_input_keys(extra_vks: Sequence[int] = ()) -> int:
+    """直接通过 Windows user32 发送移动键与鼠标左右键抬起事件，防止急停或进程终止后卡键。"""
+    released = 0
+    try:
+        user32 = ctypes.windll.user32
+        keyeventf_keyup = 0x0002
+        vks = list(_MOVEMENT_VK_MAP.values()) + [int(v) for v in extra_vks]
+        for vk in vks:
+            user32.keybd_event(int(vk), 0, keyeventf_keyup, 0)
+            released += 1
+        # 释放鼠标左/右键（MOUSEEVENTF_LEFTUP=0x0004, MOUSEEVENTF_RIGHTUP=0x0010）
+        user32.mouse_event(0x0004, 0, 0, 0, 0)
+        user32.mouse_event(0x0010, 0, 0, 0, 0)
+        released += 2
+    except Exception:
+        pass
+    return released
+
+
+def is_console_emergency_stop_active(
+    signal_file: Optional[Path] = None,
+) -> Tuple[bool, Optional[Dict[str, Any]]]:
+    """检查控制台共享急停信号文件是否处于激活状态。"""
+    path = Path(signal_file) if signal_file is not None else DEFAULT_EMERGENCY_STOP_FILE
+    if not path.is_file():
+        return False, None
+    try:
+        data = json.loads(path.read_text(encoding='utf-8'))
+        if isinstance(data, dict) and bool(data.get('active')):
+            return True, data
+    except Exception:
+        return False, None
+    return False, None
+
+
+def default_console_stop_probe(signal_file: Optional[Path] = None) -> bool:
+    """轮询控制台急停信号，与 F12/End 快捷键具有同等熔断优先级。"""
+    active, _ = is_console_emergency_stop_active(signal_file=signal_file)
+    return active
+
+
+def trigger_console_emergency_stop(
+    reason: str = 'console_emergency_stop',
+    source: str = 'console',
+    signal_file: Optional[Path] = None,
+    release_os_keys: bool = True,
+) -> Dict[str, Any]:
+    """触发控制台急停：落盘共享急停信号并立即释放全部键鼠输入。"""
+    path = Path(signal_file) if signal_file is not None else DEFAULT_EMERGENCY_STOP_FILE
+    path.parent.mkdir(parents=True, exist_ok=True)
+    os_released = release_os_input_keys() if release_os_keys else 0
+    payload = {
+        'active': True,
+        'reason': str(reason or 'console_emergency_stop'),
+        'source': str(source or 'console'),
+        'triggered_at': datetime.now().isoformat(timespec='seconds'),
+        'os_inputs_released': os_released,
+    }
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding='utf-8')
+    return payload
+
+
+def clear_console_emergency_stop(signal_file: Optional[Path] = None) -> bool:
+    """解除控制台急停锁定（仅允许由人工显式触发，禁止路线自动重启清除）。"""
+    path = Path(signal_file) if signal_file is not None else DEFAULT_EMERGENCY_STOP_FILE
+    if not path.exists():
+        return False
+    try:
+        path.unlink()
+        return True
+    except Exception:
+        payload = {
+            'active': False,
+            'cleared_at': datetime.now().isoformat(timespec='seconds'),
+        }
+        path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding='utf-8')
+        return True
+
+
 @dataclass
 class SafetyBreakerConfig:
     """单点受控联调安全熔断配置（自动钳位到硬编码安全上限以内）。"""
@@ -155,6 +245,7 @@ class SafetyGuard:
 
     config: SafetyBreakerConfig = field(default_factory=SafetyBreakerConfig)
     hotkey_probe: Optional[Callable[[], bool]] = None
+    console_stop_probe: Optional[Callable[[], bool]] = None
     foreground_probe: Optional[Callable[[], bool]] = None
     clock: Callable[[], float] = time.monotonic
     start_time: float = field(init=False)
@@ -166,6 +257,8 @@ class SafetyGuard:
         if self.hotkey_probe is None:
             vks = self.config.emergency_vk_codes
             self.hotkey_probe = lambda: default_hotkey_probe(vks)
+        if self.console_stop_probe is None:
+            self.console_stop_probe = default_console_stop_probe
         self.start_time = self.clock()
 
     def reset_timer(self):
@@ -184,6 +277,10 @@ class SafetyGuard:
             self.tripped = True
             self.trip_reason = 'emergency_stop'
             return False, self.trip_reason
+        if self.console_stop_probe is not None and self.console_stop_probe():
+            self.tripped = True
+            self.trip_reason = 'console_emergency_stop'
+            return False, self.trip_reason
         if self.foreground_probe is not None and not self.foreground_probe():
             self.tripped = True
             self.trip_reason = 'window_focus_lost'
@@ -198,20 +295,30 @@ class SafetyGuard:
         return max(0.0, min(float(duration), self.config.max_step_duration))
 
     def release_all_keys(self, task, extra_keys: Sequence[str] = ()):
-        """强制释放全部移动键与指定附加键，防止任何异常或熔断导致卡键。"""
+        """强制释放全部移动键、鼠标键与指定附加键，防止任何异常或熔断导致卡键。"""
         seen = set()
         for key in list(extra_keys) + list(MOVEMENT_KEYS):
             if key in seen:
                 continue
             seen.add(key)
             try:
-                task.send_key_up(key)
+                if task is not None and hasattr(task, 'send_key_up'):
+                    task.send_key_up(key)
             except Exception:
                 pass
+        if task is not None:
+            for mouse_fn in ('mouse_up', 'send_mouse_up'):
+                fn = getattr(task, mouse_fn, None)
+                if callable(fn):
+                    for btn in ('left', 'right'):
+                        try:
+                            fn(btn)
+                        except Exception:
+                            pass
         self.release_count += 1
 
 
-GLOBAL_TRIP_REASONS = ('emergency_stop', 'window_focus_lost', 'route_timeout')
+GLOBAL_TRIP_REASONS = ('emergency_stop', 'console_emergency_stop', 'window_focus_lost', 'route_timeout')
 
 
 @dataclass
@@ -241,6 +348,18 @@ class RouteSafetyGuard(SafetyGuard):
             self.tripped = False
             self.trip_reason = None
 
+    def reset_for_next_route(self):
+        """多路线切换前重置单路线与单路点计时器；若已触发全局熔断则拒绝重置并抛出异常。"""
+        if self.is_global_trip():
+            raise SafetyTripError(self.trip_reason or 'safety_tripped')
+        now = self.clock()
+        self.start_time = now
+        self.route_start_time = now
+        self.waypoint_start_time = now
+        self.tripped = False
+        self.trip_reason = None
+        self.last_snapshot_path = None
+
     def route_elapsed_s(self) -> float:
         return max(0.0, self.clock() - self.route_start_time)
 
@@ -251,12 +370,16 @@ class RouteSafetyGuard(SafetyGuard):
         return bool(self.tripped and self.trip_reason in GLOBAL_TRIP_REASONS)
 
     def check(self) -> Tuple[bool, Optional[str]]:
-        """检查全部路线级与单路点级熔断条件（全局硬熔断优先）。"""
+        """检查全部路线级与单路点级熔断条件（全局硬熔断优先，控制台急停与 F12/End 同级）。"""
         if self.tripped:
             return False, self.trip_reason
         if self.hotkey_probe is not None and self.hotkey_probe():
             self.tripped = True
             self.trip_reason = 'emergency_stop'
+            return False, self.trip_reason
+        if self.console_stop_probe is not None and self.console_stop_probe():
+            self.tripped = True
+            self.trip_reason = 'console_emergency_stop'
             return False, self.trip_reason
         if self.foreground_probe is not None and not self.foreground_probe():
             self.tripped = True

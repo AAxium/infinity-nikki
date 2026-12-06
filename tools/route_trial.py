@@ -34,6 +34,7 @@ from tasks.route_runner import (  # noqa: E402
     plan_legs,
 )
 from tasks.safety_guard import (  # noqa: E402
+    DEFAULT_V3_RUNTIME_STATE_FILE,
     RouteSafetyGuard,
     SafetyBreakerConfig,
     V34NavParams,
@@ -264,6 +265,8 @@ def main():
             safety_guard=guard,
             out_dir=out_dir,
             skip_teleport=args.skip_teleport,
+            runtime_state_path=DEFAULT_V3_RUNTIME_STATE_FILE,
+            run_mode='single_live',
         )
         m_stats = summary.get('map_open_stats') or {}
         print(

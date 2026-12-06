@@ -144,7 +144,38 @@ async def api_task_status(request):
     from console import control
     state = control.current()
     nonce = state.get('nonce')
-    return JSONResponse(dict(state=state, log=control.log_tail(nonce)))
+    return JSONResponse(dict(state=state, log=control.log_tail(nonce), v3_status=data.v3_runtime_status()))
+
+
+async def api_v3_status(request):
+    return JSONResponse(data.v3_runtime_status())
+
+
+async def api_v3_params(request):
+    return JSONResponse(data.v3_params())
+
+
+async def api_safety_emergency_stop(request):
+    from console import control
+    if not _same_origin(request):
+        return JSONResponse(dict(error='缺少请求头'), status_code=403)
+    reason = 'console_emergency_stop'
+    try:
+        body = await request.json()
+        if isinstance(body, dict) and body.get('reason'):
+            reason = str(body['reason'])
+    except Exception:
+        pass
+    ok, message, state, estop = control.emergency_stop(reason=reason)
+    return JSONResponse(dict(ok=ok, message=message, state=state, emergency_stop=estop), status_code=200)
+
+
+async def api_safety_reset(request):
+    from console import control
+    if not _same_origin(request):
+        return JSONResponse(dict(error='缺少请求头'), status_code=403)
+    ok, message, state = control.reset_emergency_stop()
+    return JSONResponse(dict(ok=ok, message=message, state=state), status_code=200)
 
 
 app = Starlette(routes=[
@@ -157,6 +188,10 @@ app = Starlette(routes=[
     Route('/api/tasks/start', api_task_start, methods=['POST']),
     Route('/api/tasks/stop', api_task_stop, methods=['POST']),
     Route('/api/tasks/status', api_task_status),
+    Route('/api/v3/status', api_v3_status),
+    Route('/api/v3/params', api_v3_params),
+    Route('/api/safety/emergency-stop', api_safety_emergency_stop, methods=['POST']),
+    Route('/api/safety/reset', api_safety_reset, methods=['POST']),
     Route('/health', health),
 ])
 

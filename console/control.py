@@ -16,6 +16,11 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from tasks import safety_guard  # noqa: E402
+
 CONTROL = ROOT / 'logs' / 'control'
 CONTROL.mkdir(parents=True, exist_ok=True)
 STATE_FILE = CONTROL / 'state.json'
@@ -23,6 +28,7 @@ JOB_FILE = ROOT / 'work' / 'job.json'
 JOBS_DIR = ROOT / 'logs' / 'jobs'
 TASK_NAME = 'OkScriptNikkiElevated'
 RUNNER = 'work/run_ok_task.py'
+STOPPABLE_SCRIPTS = ('run_ok_task.py', 'elevated_worker.py', 'route_trial.py', 'route_batch_verify.py')
 
 
 # ---------------- 状态 ----------------
@@ -155,6 +161,10 @@ def start(task_id):
     if task_id not in allowed:
         return False, f'任务未注册: {task_id}', current()
 
+    estop_active, _ = safety_guard.is_console_emergency_stop_active()
+    if estop_active:
+        return False, '安全急停已锁定，请先解除急停再启动任务', current()
+
     if not task_registered():
         return False, f'计划任务 {TASK_NAME} 未注册，先运行 work/setup_task.py', current()
 
@@ -179,34 +189,92 @@ def start(task_id):
     return True, '已启动', state
 
 
-def stop():
-    """停止当前任务：结束 ok-script 的 python 进程。
+def _terminate_worker_processes():
+    """结束运行中的自动化任务与路线试跑进程，不碰控制台自身与其他 Python 进程。"""
+    killed = []
+    my_pid = os.getpid()
+    import psutil
+    for p in psutil.process_iter(['pid', 'cmdline']):
+        try:
+            pid = p.info['pid']
+            if pid == my_pid:
+                continue
+            cmd = ' '.join(p.info.get('cmdline') or [])
+        except Exception:
+            continue
+        if any(script in cmd for script in STOPPABLE_SCRIPTS):
+            if _terminate(pid):
+                killed.append(pid)
+    return killed
 
-    只结束命令行里带 run_ok_task.py 的进程，不碰其他 Python。
+
+def stop():
+    """停止当前任务：联动 safety_guard 释放全部键鼠并结束任务进程。
+
+    只结束命令行里带已知任务/试跑脚本的进程，不碰其他 Python。
     """
     state = current()
-    killed = []
     try:
-        import psutil
-        for p in psutil.process_iter(['pid', 'cmdline']):
-            try:
-                cmd = ' '.join(p.info.get('cmdline') or [])
-            except Exception:
-                continue
-            if 'run_ok_task.py' in cmd or 'elevated_worker.py' in cmd:
-                pid = p.info['pid']
-                if _terminate(pid):
-                    killed.append(pid)
+        killed = _terminate_worker_processes()
     except Exception as exc:
+        safety_guard.release_os_input_keys()
         return False, f'停止失败: {exc}', state
 
-    if killed:
+    if killed or state.get('status') == 'running':
+        safety_guard.trigger_console_emergency_stop(
+            reason='console_emergency_stop',
+            source='console_stop',
+            release_os_keys=True,
+        )
         state.update(status='cancelled',
                      finished_at=datetime.now().isoformat(timespec='seconds'),
-                     error='用户手动停止')
+                     error='用户手动停止（已联动安全急停并释放键鼠）')
         _write_state(state)
-        return True, f'已停止 {len(killed)} 个进程', state
+        return True, f'已停止 {len(killed)} 个进程并释放键鼠输入', state
+
+    # 即使没有检测到后台任务进程，也立即释放可能残留的键鼠按键（不留持久化急停锁）
+    safety_guard.release_os_input_keys()
     return False, '没有找到运行中的任务进程', state
+
+
+def emergency_stop(reason='console_emergency_stop', release_os_keys=True, signal_file=None):
+    """控制台安全急停：与 F12/End 同等优先级，直接联动 safety_guard 落盘急停信号并立即释放全部键鼠。"""
+    state = current()
+    estop_info = safety_guard.trigger_console_emergency_stop(
+        reason=reason,
+        source='console_emergency_stop',
+        signal_file=signal_file,
+        release_os_keys=release_os_keys,
+    )
+    killed = []
+    try:
+        killed = _terminate_worker_processes()
+    except Exception:
+        pass
+    state.update(
+        status='cancelled' if (killed or state.get('status') == 'running') else state.get('status', 'idle'),
+        finished_at=datetime.now().isoformat(timespec='seconds'),
+        error='控制台安全急停已触发（已联动 safety_guard 释放全部键鼠输入）',
+        emergency_stop=True,
+    )
+    _write_state(state)
+    msg = (
+        f'安全急停已触发：已释放全部键鼠并终止 {len(killed)} 个任务进程'
+        if killed
+        else '安全急停已触发：已联动 safety_guard 锁定并释放全部键鼠输入'
+    )
+    return True, msg, state, estop_info
+
+
+def reset_emergency_stop(signal_file=None):
+    """解除控制台安全急停锁定（必须由人工显式点击）。"""
+    cleared = safety_guard.clear_console_emergency_stop(signal_file=signal_file)
+    state = current()
+    if state.get('emergency_stop'):
+        state['emergency_stop'] = False
+        _write_state(state)
+    msg = '已解除安全急停锁定' if cleared else '当前未处于安全急停锁定状态'
+    return True, msg, state
 
 
 def _terminate(pid):

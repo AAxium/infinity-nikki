@@ -859,6 +859,141 @@ function renderEnv(snap, info) {
   if (note) note.textContent = running ? '游戏已连接' : '游戏未打开';
 }
 
+const PICKUP_WORD = {
+  IDLE: '待命',
+  ACQUIRING: '搜索目标',
+  LOCKED: '已锁定',
+  APPROACHING: '逼近中',
+  VERIFYING_PICKUP: '确认拾取',
+  PICKED: '已拾取',
+  ABORTED: '已放弃',
+};
+
+const TRIP_WORD = {
+  emergency_stop: '快捷键急停（F12/End）',
+  console_emergency_stop: '控制台安全急停',
+  window_focus_lost: '游戏窗口失焦熔断',
+  route_timeout: '路线总超时熔断',
+  waypoint_timeout: '单路点超时',
+};
+
+function renderV3Status(snap) {
+  const box = $('#v3StatusBody');
+  const badge = $('#v3SafetyBadge');
+  if (!box) return;
+  const v3 = snap?.v3_status || {};
+  const safety = v3.safety || {};
+  const wp = v3.waypoint || {};
+  const pick = v3.pickup_isolation || {};
+  const cm = v3.camera_motion || {};
+  const mo = v3.map_open || {};
+  const batch = v3.latest_batch || null;
+
+  const estop = Boolean(safety.emergency_stop_active);
+  const tripped = Boolean(safety.tripped || safety.is_global_trip);
+  if (badge) {
+    if (estop) {
+      badge.textContent = '急停已锁定';
+      badge.dataset.tone = 'bad';
+    } else if (tripped) {
+      badge.textContent = '已触发熔断';
+      badge.dataset.tone = 'bad';
+    } else if (v3.active) {
+      badge.textContent = '巡航中';
+      badge.dataset.tone = 'run';
+    } else {
+      badge.textContent = '安全待命';
+      badge.dataset.tone = 'done';
+    }
+  }
+
+  const routeLabel = v3.route ? `${v3.route}${v3.station ? ` · ${v3.station}` : ''}` : '—';
+  const wpProgress = wp.total ? `${wp.reached_count ?? 0}/${wp.total}${wp.skipped_count ? `（跳过 ${wp.skipped_count}）` : ''}` : '—';
+  const pickState = PICKUP_WORD[String(pick.state || 'IDLE').toUpperCase()] || pick.state || '待命';
+  const pickText = pick.attempted ? `${pickState} · 成功 ${pick.succeeded ?? 0}/${pick.attempted}` : pickState;
+  const degRate = cm.degraded_rate != null ? `${(Number(cm.degraded_rate) * 100).toFixed(1)}%` : '—';
+  const mapOpensText = mo.total_map_opens != null && (v3.route || mo.total_map_opens > 0)
+    ? `${mo.total_map_opens} 次${mo.last_reason_zh ? ` · 最近：${mo.last_reason_zh}` : ''}`
+    : '—';
+  const tripText = tripped
+    ? (TRIP_WORD[safety.trip_reason] || safety.trip_reason || '已触发安全熔断')
+    : '正常（F12 / End / 控制台急停联动就绪）';
+  const snapRel = safety.fault_snapshot_rel;
+
+  box.innerHTML = `
+    <div class="v3-grid">
+      <div class="v3-metric">
+        <span class="v3-k">当前路线</span>
+        <strong class="v3-v">${esc(routeLabel)}</strong>
+      </div>
+      <div class="v3-metric">
+        <span class="v3-k">路点进度</span>
+        <strong class="v3-v num">${esc(wpProgress)}</strong>
+      </div>
+      <div class="v3-metric">
+        <span class="v3-k">目标锁定 / 隔离</span>
+        <strong class="v3-v">${esc(pickText)}</strong>
+      </div>
+      <div class="v3-metric">
+        <span class="v3-k">相机补偿退化率</span>
+        <strong class="v3-v num">${esc(degRate)}</strong>
+      </div>
+      <div class="v3-metric">
+        <span class="v3-k">低频开图统计</span>
+        <strong class="v3-v">${esc(mapOpensText)}</strong>
+      </div>
+      <div class="v3-metric">
+        <span class="v3-k">安全熔断状态</span>
+        <strong class="v3-v" style="${tripped || estop ? 'color:var(--danger)' : ''}">${esc(tripText)}</strong>
+      </div>
+    </div>
+    <div class="v3-actions">
+      <div class="v3-links">
+        ${snapRel ? `<a class="pill" data-tone="gold" href="/api/file?path=${encodeURIComponent(snapRel)}" target="_blank" rel="noopener">查看最近故障快照</a>` : '<span class="pill">暂无故障快照</span>'}
+        ${batch ? `<span class="pill" data-tone="violet">最近批次 ${esc(batch.batch_name || '—')} · 到达率 ${batch.overall_arrival_rate != null ? `${(batch.overall_arrival_rate * 100).toFixed(1)}%` : '—'}</span>` : ''}
+      </div>
+      <div class="v3-btns">
+        <button class="btn btn-stop" id="btnEmergencyStop" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg>
+          安全急停
+        </button>
+        ${estop ? `<button class="btn" id="btnResetEstop" type="button">解除急停</button>` : ''}
+      </div>
+    </div>`;
+
+  $('#btnEmergencyStop')?.addEventListener('click', triggerEmergencyStop);
+  $('#btnResetEstop')?.addEventListener('click', resetEmergencyStop);
+}
+
+function renderV3Params(snap) {
+  const box = $('#v3ParamsBody');
+  if (!box) return;
+  const p = snap?.v3_params;
+  if (!p || !p.available) {
+    box.innerHTML = '<p class="item-sub">未读取到导航参数配置文件。</p>';
+    return;
+  }
+  const st = p.steering || {};
+  const iso = p.pickup_isolation || {};
+  const sr = p.safety_and_route || {};
+  const mo = p.map_open_policy || {};
+  const rows = [
+    ['参数版本', p.version || '—'],
+    ['转向步进上限（近距 / 赶路）', `${st.max_step_duration ?? '—'}s / ${st.max_nav_step_duration ?? '—'}s`],
+    ['行进标定速度', st.px_per_sec != null ? `${st.px_per_sec} px/s` : '—'],
+    ['拾取隔离间距 / 稳定帧', `${iso.min_isolation_dist ?? '—'} px / ${iso.min_stable_frames ?? '—'} 帧`],
+    ['低频开图冷却 / 最大盲走步数', `${mo.min_cooldown_s ?? '—'}s / ${mo.max_blind_steps ?? '—'} 步`],
+    ['低频开图盲走距离 / 到达校验半径', `${mo.max_blind_distance_map_px ?? '—'} / ${mo.arrival_verify_radius_map_px ?? '—'} map px`],
+    ['单路点超时 / 路线总超时', `${sr.waypoint_timeout_s ?? '—'}s / ${sr.route_timeout_s ?? '—'}s`],
+    ['连续退化 / 卡死熔断阈值', `${sr.max_degraded_steps ?? '—'} 步 / ${sr.max_waypoint_stalled_steps ?? '—'} 步`],
+  ];
+  box.innerHTML = `<div class="list">${rows.map(([k, v]) => `
+    <div class="item">
+      <div class="item-main"><div class="item-title">${esc(k)}</div></div>
+      <div class="item-side"><span class="pill num">${esc(v)}</span></div>
+    </div>`).join('')}</div>`;
+}
+
 function renderAbout(snap) {
   const box = $('#aboutBody');
   if (!box) return;
@@ -998,7 +1133,23 @@ async function startTask(taskId) {
 async function stopTask() {
   const r = await api('/api/tasks/stop', { method: 'POST' });
   toast(r.data.message || (r.ok ? '已经停下' : '没停下来'), r.ok ? 'good' : 'bad');
-  await refreshTasks();
+  await refreshAll();
+}
+
+async function triggerEmergencyStop() {
+  const r = await api('/api/safety/emergency-stop', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ reason: 'console_emergency_stop' }),
+  });
+  toast(r.data.message || (r.ok ? '安全急停已触发' : '急停触发失败'), r.ok ? 'bad' : 'bad');
+  await refreshAll();
+}
+
+async function resetEmergencyStop() {
+  const r = await api('/api/safety/reset', { method: 'POST' });
+  toast(r.data.message || (r.ok ? '已解除急停' : '解除失败'), r.ok ? 'good' : 'bad');
+  await refreshAll();
 }
 
 function startPolling() {
@@ -1044,12 +1195,14 @@ async function refreshAll() {
 
   renderScore(s);
   renderCounts(s);
+  renderV3Status(s);
   renderWishes(s);
   renderRuns(s);
   renderDaily(s);
   renderRouteChips(s);
   renderRouteDetail();
   renderAbout(s);
+  renderV3Params(s);
 
   const fresh = s.observed_at ? clockOf(s.observed_at) : '';
   const eyebrow = $('#greeting');
