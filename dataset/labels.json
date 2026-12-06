@@ -10,21 +10,29 @@
       "camera_pitch": "level",
       "lighting": "day",
       "player": {
-        "feet": [
-          960,
-          748
-        ],
+        "feet": null,
         "bbox": null,
         "occluded": false,
-        "note": "",
-        "proposal": true
+        "note": "全屏挖掘UI无角色"
       },
       "targets": [],
-      "negatives": [],
-      "annotated_at": null,
+      "negatives": [
+        {
+          "id": 1,
+          "kind": "ui",
+          "bbox": [
+            60,
+            280,
+            560,
+            920
+          ]
+        }
+      ],
+      "annotated_at": "2026-12-06T14:02:00+08:00",
       "source": "tests/images seed",
       "session_id": "seed_2026-12-05",
-      "proposal_source": "tools/preannotate.py"
+      "proposal_source": "tools/preannotate.py",
+      "outfit": null
     },
     {
       "file": "dataset/frames/seed_2026-12-05/map.png",
@@ -70,20 +78,46 @@
       "lighting": "day",
       "player": {
         "feet": [
-          960,
-          786
+          964,
+          848
         ],
-        "bbox": null,
+        "bbox": [
+          880,
+          355,
+          1255,
+          925
+        ],
         "occluded": false,
-        "note": "",
-        "proposal": true
+        "note": "青绿长拖尾纱裙·赤脚侧站"
       },
       "targets": [],
-      "negatives": [],
-      "annotated_at": null,
+      "negatives": [
+        {
+          "id": 1,
+          "kind": "vfx",
+          "bbox": [
+            475,
+            425,
+            585,
+            515
+          ]
+        },
+        {
+          "id": 2,
+          "kind": "ui",
+          "bbox": [
+            1345,
+            840,
+            1860,
+            965
+          ]
+        }
+      ],
+      "annotated_at": "2026-12-06T14:02:00+08:00",
       "source": "tests/images seed",
       "session_id": "seed_2026-12-05",
-      "proposal_source": "tools/preannotate.py"
+      "proposal_source": "tools/preannotate.py",
+      "outfit": "teal_gown"
     },
     {
       "file": "dataset/frames/seed_2026-12-05/purple-rocks.png",
@@ -95,20 +129,46 @@
       "lighting": "day",
       "player": {
         "feet": [
-          480,
-          374
+          468,
+          328
         ],
-        "bbox": null,
-        "occluded": false,
-        "note": "",
-        "proposal": true
+        "bbox": [
+          448,
+          285,
+          488,
+          342
+        ],
+        "occluded": true,
+        "note": "青绿纱裙·紫叶严重遮挡"
       },
       "targets": [],
-      "negatives": [],
-      "annotated_at": null,
+      "negatives": [
+        {
+          "id": 1,
+          "kind": "rock_purple",
+          "bbox": [
+            465,
+            270,
+            665,
+            445
+          ]
+        },
+        {
+          "id": 2,
+          "kind": "rock_purple",
+          "bbox": [
+            380,
+            275,
+            455,
+            355
+          ]
+        }
+      ],
+      "annotated_at": "2026-12-06T14:02:00+08:00",
       "source": "tests/images seed",
       "session_id": "seed_2026-12-05",
-      "proposal_source": "tools/preannotate.py"
+      "proposal_source": "tools/preannotate.py",
+      "outfit": "teal_gown"
     },
     {
       "file": "dataset/frames/seed_2026-12-05/shards.png",
@@ -120,153 +180,135 @@
       "lighting": "day",
       "player": {
         "feet": [
-          480,
-          380
+          482,
+          392
         ],
-        "bbox": null,
+        "bbox": [
+          425,
+          192,
+          560,
+          424
+        ],
         "occluded": false,
-        "note": "",
-        "proposal": true
+        "note": "青绿长拖尾纱裙·暗夜花田"
       },
       "targets": [
         {
           "id": 1,
           "kind": "dust",
           "bbox": [
-            236,
-            369,
-            252,
-            385
+            232,
+            368,
+            251,
+            384
           ],
-          "visible": true,
-          "proposal": true
+          "visible": true
         },
         {
           "id": 2,
           "kind": "dust",
           "bbox": [
-            227,
-            367,
-            243,
-            383
+            208,
+            364,
+            228,
+            382
           ],
-          "visible": true,
-          "proposal": true
+          "visible": true
         },
         {
           "id": 3,
-          "kind": "dust",
+          "kind": "crystal",
           "bbox": [
-            217,
-            369,
-            233,
-            385
+            242,
+            271,
+            271,
+            291
           ],
-          "visible": true,
-          "proposal": true
+          "visible": true
         },
         {
           "id": 4,
-          "kind": "dust",
+          "kind": "crystal",
           "bbox": [
-            209,
-            362,
-            225,
-            378
+            293,
+            214,
+            318,
+            250
           ],
-          "visible": true,
-          "proposal": true
+          "visible": true
         },
         {
           "id": 5,
           "kind": "dust",
           "bbox": [
-            438,
-            165,
-            454,
-            181
+            174,
+            408,
+            191,
+            424
           ],
-          "visible": true,
-          "proposal": true
+          "visible": true
         },
         {
           "id": 6,
-          "kind": "dust",
+          "kind": "crystal",
           "bbox": [
-            395,
-            170,
-            411,
-            186
+            146,
+            396,
+            174,
+            419
           ],
-          "visible": true,
-          "proposal": true
+          "visible": true
         },
         {
           "id": 7,
-          "kind": "dust",
+          "kind": "crystal",
           "bbox": [
-            424,
-            163,
-            440,
-            179
+            388,
+            160,
+            420,
+            187
           ],
-          "visible": true,
-          "proposal": true
+          "visible": true
         },
         {
           "id": 8,
-          "kind": "dust",
+          "kind": "crystal",
           "bbox": [
-            174,
-            408,
-            190,
-            424
+            422,
+            153,
+            451,
+            179
           ],
-          "visible": true,
-          "proposal": true
-        },
-        {
-          "id": 9,
-          "kind": "dust",
-          "bbox": [
-            437,
-            154,
-            453,
-            170
-          ],
-          "visible": true,
-          "proposal": true
-        },
-        {
-          "id": 10,
-          "kind": "dust",
-          "bbox": [
-            160,
-            397,
-            176,
-            413
-          ],
-          "visible": true,
-          "proposal": true
-        },
-        {
-          "id": 11,
-          "kind": "dust",
-          "bbox": [
-            421,
-            152,
-            437,
-            168
-          ],
-          "visible": true,
-          "proposal": true
+          "visible": true
         }
       ],
-      "negatives": [],
-      "annotated_at": null,
+      "negatives": [
+        {
+          "id": 1,
+          "kind": "flower_blue",
+          "bbox": [
+            600,
+            320,
+            740,
+            420
+          ]
+        },
+        {
+          "id": 2,
+          "kind": "ui",
+          "bbox": [
+            850,
+            340,
+            945,
+            450
+          ]
+        }
+      ],
+      "annotated_at": "2026-12-06T14:02:00+08:00",
       "source": "tests/images seed",
       "session_id": "seed_2026-12-05",
-      "proposal_source": "tools/preannotate.py"
+      "proposal_source": "tools/preannotate.py",
+      "outfit": "teal_gown"
     },
     {
       "file": "dataset/frames/seed_2026-12-05/shore-flowers.png",
@@ -278,20 +320,46 @@
       "lighting": "day",
       "player": {
         "feet": [
-          480,
-          381
+          496,
+          378
         ],
-        "bbox": null,
+        "bbox": [
+          360,
+          210,
+          545,
+          408
+        ],
         "occluded": false,
-        "note": "",
-        "proposal": true
+        "note": "青绿长拖尾纱裙·白天贝壳海滩"
       },
       "targets": [],
-      "negatives": [],
-      "annotated_at": null,
+      "negatives": [
+        {
+          "id": 1,
+          "kind": "flower_field",
+          "bbox": [
+            420,
+            95,
+            620,
+            195
+          ]
+        },
+        {
+          "id": 2,
+          "kind": "vfx",
+          "bbox": [
+            505,
+            245,
+            565,
+            315
+          ]
+        }
+      ],
+      "annotated_at": "2026-12-06T14:02:00+08:00",
       "source": "tests/images seed",
       "session_id": "seed_2026-12-05",
-      "proposal_source": "tools/preannotate.py"
+      "proposal_source": "tools/preannotate.py",
+      "outfit": "teal_gown"
     },
     {
       "file": "dataset/frames/seed_2026-12-05/star-map.png",
@@ -382,20 +450,46 @@
       "lighting": "day",
       "player": {
         "feet": [
-          960,
-          680
+          956,
+          850
         ],
-        "bbox": null,
-        "occluded": false,
-        "note": "",
-        "proposal": true
+        "bbox": [
+          845,
+          360,
+          1140,
+          865
+        ],
+        "occluded": true,
+        "note": "青绿长纱裙·粉色草丛半遮挡"
       },
       "targets": [],
-      "negatives": [],
-      "annotated_at": null,
+      "negatives": [
+        {
+          "id": 1,
+          "kind": "vfx",
+          "bbox": [
+            1710,
+            460,
+            1850,
+            565
+          ]
+        },
+        {
+          "id": 2,
+          "kind": "other",
+          "bbox": [
+            1350,
+            480,
+            1390,
+            525
+          ]
+        }
+      ],
+      "annotated_at": "2026-12-06T14:02:00+08:00",
       "source": "tests/images seed",
       "session_id": "seed_2026-12-05",
-      "proposal_source": "tools/preannotate.py"
+      "proposal_source": "tools/preannotate.py",
+      "outfit": "teal_gown"
     },
     {
       "file": "dataset/frames/20261205_152027_map_overview/map_overview_000000.png",
@@ -1750,7 +1844,7 @@
       "player": {
         "feet": [
           960,
-          756
+          924
         ],
         "bbox": [
           856,
@@ -1759,7 +1853,7 @@
           944
         ],
         "occluded": false,
-        "note": "V3.3 实机白衣黑裙换装样本"
+        "note": "学院短裙白长袜·近景海滩真实鞋跟坐标校准"
       },
       "targets": [
         {
@@ -1786,7 +1880,8 @@
         }
       ],
       "annotated_at": "2026-12-05T22:52:00",
-      "source": "v33_live_trial_20261205_223427"
+      "source": "v33_live_trial_20261205_223427",
+      "outfit": "academy_skirt"
     },
     {
       "file": "dataset\\frames\\v33_live_20261205_shore_day\\step_005_IDLE.png",
@@ -1800,7 +1895,7 @@
       "player": {
         "feet": [
           960,
-          756
+          924
         ],
         "bbox": [
           856,
@@ -1809,7 +1904,7 @@
           944
         ],
         "occluded": false,
-        "note": "V3.3 实机白衣黑裙换装样本"
+        "note": "学院短裙白长袜·近景海滩真实鞋跟坐标校准"
       },
       "targets": [
         {
@@ -1836,7 +1931,8 @@
         }
       ],
       "annotated_at": "2026-12-05T22:52:00",
-      "source": "v33_live_trial_20261205_223427"
+      "source": "v33_live_trial_20261205_223427",
+      "outfit": "academy_skirt"
     },
     {
       "file": "dataset\\frames\\v33_live_20261205_shore_day\\step_007_IDLE.png",
@@ -1850,7 +1946,7 @@
       "player": {
         "feet": [
           960,
-          756
+          924
         ],
         "bbox": [
           856,
@@ -1859,7 +1955,7 @@
           944
         ],
         "occluded": false,
-        "note": "V3.3 实机白衣黑裙换装样本"
+        "note": "学院短裙白长袜·近景海滩真实鞋跟坐标校准"
       },
       "targets": [
         {
@@ -1886,7 +1982,518 @@
         }
       ],
       "annotated_at": "2026-12-05T22:52:00",
-      "source": "v33_live_trial_20261205_223427"
+      "source": "v33_live_trial_20261205_223427",
+      "outfit": "academy_skirt"
+    },
+    {
+      "file": "dataset/frames/v341_outfits/outfit_b_academy_level_day.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "outfit_academy_day",
+      "session_id": "v341_academy_level",
+      "outfit": "academy_skirt",
+      "sha256": "abe7a0ef6ab972d46ef36ffa367abb20434aeca2362638c0aee8fb2f07ee4586",
+      "camera_pitch": "level",
+      "lighting": "day",
+      "player": {
+        "feet": [
+          950,
+          720
+        ],
+        "bbox": [
+          900,
+          418,
+          1020,
+          726
+        ],
+        "occluded": false,
+        "note": "学院百褶短裙+白长袜·白天平视"
+      },
+      "targets": [
+        {
+          "id": 1,
+          "kind": "dust",
+          "bbox": [
+            1120,
+            418,
+            1162,
+            446
+          ],
+          "visible": true
+        }
+      ],
+      "negatives": [
+        {
+          "id": 1,
+          "kind": "other",
+          "bbox": [
+            1060,
+            355,
+            1105,
+            392
+          ]
+        },
+        {
+          "id": 2,
+          "kind": "other",
+          "bbox": [
+            1600,
+            495,
+            1655,
+            545
+          ]
+        }
+      ],
+      "annotated_at": "2026-12-06T14:02:00+08:00",
+      "source": "v341_real_outfit_capture"
+    },
+    {
+      "file": "dataset/frames/v341_outfits/outfit_b_academy_high_day.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "outfit_academy_day",
+      "session_id": "v341_academy_high",
+      "outfit": "academy_skirt",
+      "sha256": "7ce92b79f52408e08591991e46eed14db526aad72201cdf0a0b9724ca7fc2238",
+      "camera_pitch": "down",
+      "lighting": "day",
+      "player": {
+        "feet": [
+          958,
+          650
+        ],
+        "bbox": [
+          925,
+          460,
+          995,
+          656
+        ],
+        "occluded": false,
+        "note": "学院百褶短裙+白长袜·白天高俯视"
+      },
+      "targets": [
+        {
+          "id": 1,
+          "kind": "dust",
+          "bbox": [
+            710,
+            408,
+            744,
+            436
+          ],
+          "visible": true
+        }
+      ],
+      "negatives": [
+        {
+          "id": 1,
+          "kind": "other",
+          "bbox": [
+            1690,
+            345,
+            1750,
+            392
+          ]
+        },
+        {
+          "id": 2,
+          "kind": "other",
+          "bbox": [
+            360,
+            675,
+            410,
+            735
+          ]
+        }
+      ],
+      "annotated_at": "2026-12-06T14:02:00+08:00",
+      "source": "v341_real_outfit_capture"
+    },
+    {
+      "file": "dataset/frames/v341_outfits/outfit_b_academy_seq0_day.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "outfit_academy_seq",
+      "session_id": "v341_academy_seq",
+      "outfit": "academy_skirt",
+      "sha256": "baea99b15c0bbdd951ed280ac50143fc800f3a785f4c9b75854f81bd010dd8f9",
+      "camera_pitch": "down",
+      "lighting": "day",
+      "player": {
+        "feet": [
+          954,
+          680
+        ],
+        "bbox": [
+          905,
+          440,
+          1005,
+          686
+        ],
+        "occluded": false,
+        "note": "学院短裙连续帧#0"
+      },
+      "targets": [
+        {
+          "id": 1,
+          "kind": "crystal",
+          "bbox": [
+            950,
+            316,
+            984,
+            370
+          ],
+          "visible": true
+        }
+      ],
+      "negatives": [
+        {
+          "id": 1,
+          "kind": "vfx",
+          "bbox": [
+            1535,
+            195,
+            1615,
+            388
+          ]
+        }
+      ],
+      "annotated_at": "2026-12-06T14:02:00+08:00",
+      "source": "v341_real_outfit_capture"
+    },
+    {
+      "file": "dataset/frames/v341_outfits/outfit_b_academy_seq2_day.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "outfit_academy_seq",
+      "session_id": "v341_academy_seq",
+      "outfit": "academy_skirt",
+      "sha256": "fc29a476c5951226d26e0187ba7fe64873b6ec806d576365271e6070cb99ccf6",
+      "camera_pitch": "down",
+      "lighting": "day",
+      "player": {
+        "feet": [
+          954,
+          682
+        ],
+        "bbox": [
+          908,
+          442,
+          1004,
+          688
+        ],
+        "occluded": false,
+        "note": "学院短裙连续帧#2"
+      },
+      "targets": [
+        {
+          "id": 1,
+          "kind": "crystal",
+          "bbox": [
+            950,
+            316,
+            984,
+            370
+          ],
+          "visible": true
+        }
+      ],
+      "negatives": [
+        {
+          "id": 1,
+          "kind": "vfx",
+          "bbox": [
+            1535,
+            195,
+            1615,
+            388
+          ]
+        }
+      ],
+      "annotated_at": "2026-12-06T14:02:00+08:00",
+      "source": "v341_real_outfit_capture"
+    },
+    {
+      "file": "dataset/frames/v341_outfits/outfit_b_academy_seq4_day.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "outfit_academy_seq",
+      "session_id": "v341_academy_seq",
+      "outfit": "academy_skirt",
+      "sha256": "5d729c9f746b962041cd943ac05cbd1adae9a6fd6ad9d869892425034131bef1",
+      "camera_pitch": "down",
+      "lighting": "day",
+      "player": {
+        "feet": [
+          952,
+          674
+        ],
+        "bbox": [
+          912,
+          432,
+          1000,
+          684
+        ],
+        "occluded": false,
+        "note": "学院短裙连续帧#4迈步"
+      },
+      "targets": [
+        {
+          "id": 1,
+          "kind": "crystal",
+          "bbox": [
+            950,
+            352,
+            994,
+            408
+          ],
+          "visible": true
+        }
+      ],
+      "negatives": [
+        {
+          "id": 1,
+          "kind": "vfx",
+          "bbox": [
+            1550,
+            230,
+            1630,
+            420
+          ]
+        }
+      ],
+      "annotated_at": "2026-12-06T14:02:00+08:00",
+      "source": "v341_real_outfit_capture"
+    },
+    {
+      "file": "dataset/frames/v341_outfits/outfit_b_academy_high_night.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "outfit_academy_night",
+      "session_id": "v341_academy_night",
+      "outfit": "academy_skirt",
+      "sha256": "4c98bb7d8f4ed551afa89a8d7d0b6b285bcf74b5b59da58e203d1e852c1c4b02",
+      "camera_pitch": "down",
+      "lighting": "night",
+      "player": {
+        "feet": [
+          966,
+          660
+        ],
+        "bbox": [
+          928,
+          446,
+          1040,
+          666
+        ],
+        "occluded": false,
+        "note": "学院短裙+白袜·极暗夜海滩捧海螺"
+      },
+      "targets": [],
+      "negatives": [
+        {
+          "id": 1,
+          "kind": "vfx",
+          "bbox": [
+            565,
+            420,
+            615,
+            465
+          ]
+        },
+        {
+          "id": 2,
+          "kind": "vfx",
+          "bbox": [
+            545,
+            785,
+            605,
+            845
+          ]
+        }
+      ],
+      "annotated_at": "2026-12-06T14:02:00+08:00",
+      "source": "v341_real_outfit_capture"
+    },
+    {
+      "file": "dataset/frames/v341_outfits/outfit_c_pink_dress_dusk.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "outfit_pink_dusk",
+      "session_id": "v341_pink_dusk",
+      "outfit": "pink_puff_dress",
+      "sha256": "05d28e5a8070d626ce7767e3ebfdad5cdcd0b7510ef3f8960c380e7f2385f98c",
+      "camera_pitch": "level",
+      "lighting": "dusk",
+      "player": {
+        "feet": [
+          948,
+          796
+        ],
+        "bbox": [
+          825,
+          360,
+          1040,
+          804
+        ],
+        "occluded": false,
+        "note": "粉红蓬蓬短裙+裸小腿·黄昏强逆光长黑影"
+      },
+      "targets": [],
+      "negatives": [
+        {
+          "id": 1,
+          "kind": "vfx",
+          "bbox": [
+            1210,
+            765,
+            1305,
+            880
+          ]
+        },
+        {
+          "id": 2,
+          "kind": "vfx",
+          "bbox": [
+            910,
+            225,
+            965,
+            350
+          ]
+        }
+      ],
+      "annotated_at": "2026-12-06T14:02:00+08:00",
+      "source": "v341_real_outfit_capture"
+    },
+    {
+      "file": "dataset/frames/v341_outfits/outfit_d_plush_cape_night.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "outfit_plush_night",
+      "session_id": "v341_plush_night",
+      "outfit": "winter_plush_boots",
+      "sha256": "26dbe71d4ee3e741202d9a8f3108064f6c37876d894de305708be86685b0fef1",
+      "camera_pitch": "level",
+      "lighting": "night",
+      "player": {
+        "feet": [
+          964,
+          770
+        ],
+        "bbox": [
+          905,
+          372,
+          1080,
+          778
+        ],
+        "occluded": false,
+        "note": "冬日米灰毛绒披肩+阔腿粉靴·暗夜海滩"
+      },
+      "targets": [],
+      "negatives": [
+        {
+          "id": 1,
+          "kind": "other",
+          "bbox": [
+            570,
+            410,
+            780,
+            645
+          ]
+        }
+      ],
+      "annotated_at": "2026-12-06T14:02:00+08:00",
+      "source": "v341_real_outfit_capture"
+    },
+    {
+      "file": "dataset/frames/v341_outfits/outfit_a_teal_gown_marble_night.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "outfit_gown_night",
+      "session_id": "v341_gown_marble",
+      "outfit": "teal_gown",
+      "sha256": "ba5fe7f187462b3d92f09cf39f0d34d43b9f083728b831384f89d89298996d3a",
+      "camera_pitch": "level",
+      "lighting": "night",
+      "player": {
+        "feet": [
+          936,
+          876
+        ],
+        "bbox": [
+          640,
+          362,
+          1060,
+          960
+        ],
+        "occluded": false,
+        "note": "青绿长拖尾纱裙·暗夜反光大理石近景"
+      },
+      "targets": [],
+      "negatives": [
+        {
+          "id": 1,
+          "kind": "vfx",
+          "bbox": [
+            150,
+            440,
+            345,
+            625
+          ]
+        },
+        {
+          "id": 2,
+          "kind": "rock_purple",
+          "bbox": [
+            1655,
+            280,
+            1915,
+            395
+          ]
+        }
+      ],
+      "annotated_at": "2026-12-06T14:02:00+08:00",
+      "source": "v341_real_outfit_capture"
+    },
+    {
+      "file": "dataset/frames/v341_outfits/outfit_a_teal_gown_topdown.png",
+      "width": 1920,
+      "height": 1080,
+      "scene": "outfit_gown_topdown",
+      "session_id": "v341_gown_topdown",
+      "outfit": "teal_gown",
+      "sha256": "d98327e912826201975cd669c5d1a8af2de0364684de8705333b739b639ced1f",
+      "camera_pitch": "down",
+      "lighting": "night",
+      "player": {
+        "feet": [
+          924,
+          676
+        ],
+        "bbox": [
+          845,
+          468,
+          1020,
+          692
+        ],
+        "occluded": false,
+        "note": "青绿长纱裙·高空大俯视角"
+      },
+      "targets": [],
+      "negatives": [
+        {
+          "id": 1,
+          "kind": "vfx",
+          "bbox": [
+            1045,
+            555,
+            1195,
+            760
+          ]
+        }
+      ],
+      "annotated_at": "2026-12-06T14:02:00+08:00",
+      "source": "v341_real_outfit_capture"
     }
   ]
 }

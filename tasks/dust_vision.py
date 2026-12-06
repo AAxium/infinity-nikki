@@ -26,16 +26,8 @@ def _hud_exclusion_mask(shape=(INTERNAL_H, INTERNAL_W)):
     return mask
 
 
-def estimate_player_feet(image, hsv=None):
-    """Estimate character feet in 960x540 coordinates and avatar bounding box.
-
-    Uses the upper-torso horizontal centroid (robust against a swinging dress
-    train) and optionally extends downward through partial grass occlusion to
-    reduce pitch/occlusion feet error. Falls back safely to DEFAULT_FEET.
-
-    Returns:
-        (feet_xy, avatar_bbox_xywh_or_None)
-    """
+def _legacy_color_feet(image, hsv=None):
+    """V3.1 legacy teal-outfit HSV locator (kept for before/after outfit benchmark)."""
     if image.shape[1] != INTERNAL_W or image.shape[0] != INTERNAL_H:
         image = cv2.resize(image, (INTERNAL_W, INTERNAL_H), interpolation=cv2.INTER_AREA)
         hsv = None
@@ -48,12 +40,10 @@ def estimate_player_feet(image, hsv=None):
     outfit = cv2.inRange(centre_roi, (70, 30, 45), (105, 220, 255))
     outfit = cv2.morphologyEx(outfit, cv2.MORPH_CLOSE, np.ones((7, 7), np.uint8))
     num_labels, labels, components, _ = cv2.connectedComponentsWithStats(outfit)
-
     if num_labels <= 1:
         return DEFAULT_FEET, None
 
-    best_idx = None
-    best_size = 0
+    best_idx, best_size = None, 0
     for idx in range(1, num_labels):
         x, y, w, h, size = components[idx]
         abs_x = roi_x0 + int(x)
@@ -61,48 +51,317 @@ def estimate_player_feet(image, hsv=None):
             if size > best_size:
                 best_size = int(size)
                 best_idx = idx
-
     if best_idx is None:
         return DEFAULT_FEET, None
 
     x, y, w, h, _ = [int(v) for v in components[best_idx]]
-    abs_x = roi_x0 + x
-    abs_y = roi_y0 + y
-
-    # Upper-torso (top 40%) horizontal median avoids bias from a flowing dress train.
+    abs_x, abs_y = roi_x0 + x, roi_y0 + y
     comp_mask = labels[y:y + h, x:x + w] == best_idx
-    torso_h = max(12, int(h * 0.40))
-    torso_xs = np.where(comp_mask[:torso_h, :])[1]
-    if torso_xs.size > 0:
-        raw_fx = abs_x + float(np.median(torso_xs))
-    else:
-        raw_fx = abs_x + w * 0.5
+    torso_xs = np.where(comp_mask[:max(12, int(h * 0.40)), :])[1]
+    raw_fx = (abs_x + float(np.median(torso_xs))) if torso_xs.size > 0 else (abs_x + w * 0.5)
     feet_x = int(round(max(435.0, min(525.0, raw_fx))))
 
-    # Check pale/silver-teal lower-skirt continuation directly below the torso
-    # when grass partially occludes the bottom of the outfit.
     effective_bottom = abs_y + h
     if h >= 120 and effective_bottom < 410:
-        strip_x0 = max(0, feet_x - 24)
-        strip_x1 = min(INTERNAL_W, feet_x + 25)
-        strip_y0 = effective_bottom
-        strip_y1 = min(445, effective_bottom + 65)
-        if strip_y1 > strip_y0 and strip_x1 > strip_x0:
-            strip = hsv[strip_y0:strip_y1, strip_x0:strip_x1]
+        strip = hsv[effective_bottom:min(445, effective_bottom + 65),
+                    max(0, feet_x - 24):min(INTERNAL_W, feet_x + 25)]
+        if strip.size > 0:
             pale_skirt = cv2.inRange(strip, (70, 15, 110), (130, 95, 255))
-            row_density = np.mean(pale_skirt > 0, axis=1)
-            extra = 0
-            for d in row_density:
+            for d in np.mean(pale_skirt > 0, axis=1):
                 if d >= 0.18:
-                    extra += 1
+                    effective_bottom += 1
                 else:
                     break
-            effective_bottom += extra
-
-    effective_h = effective_bottom - abs_y
-    feet_y = int(round(abs_y + effective_h * 0.87))
-    feet_y = max(250, min(445, feet_y))
+    feet_y = max(250, min(445, int(round(abs_y + (effective_bottom - abs_y) * 0.87))))
     return (feet_x, feet_y), (abs_x, abs_y, w, h)
+
+
+def estimate_player_feet(image, hsv=None, prev_frame=None, motion=None):
+    """Outfit-invariant character feet locator in 960x540 internal coordinates.
+
+    V3.4.1 upgrade:
+    - Eliminates hard dependency on specific outfit hue/luminance templates by
+      modeling row-wise flanking ground strips in Lab + normalized-RGB space.
+    - Suppresses ground cast shadows via illumination-invariant chromaticity
+      checks and lower-corridor pinch cutting.
+    - Fuses third-person camera pivot geometric priors with ankle-band silhouette
+      width to handle both short skirts (visible legs/boots) and floor-length gowns.
+    - Optionally fuses background affine motion residuals (`prev_frame` / `motion`)
+      during continuous tracking while remaining 100% standalone on single frames.
+
+    Returns:
+        (feet_xy, avatar_bbox_xywh_or_None)
+    """
+    if image.shape[1] != INTERNAL_W or image.shape[0] != INTERNAL_H:
+        image = cv2.resize(image, (INTERNAL_W, INTERNAL_H), interpolation=cv2.INTER_AREA)
+        hsv = None
+    if hsv is None:
+        hsv = cv2.cvtColor(image, cv2.COLOR_BGR2HSV)
+
+    # Automatically exclude 21:9 letterbox black bars; reject blank frames cleanly
+    row_means = np.mean(image[:, 200:760], axis=(1, 2))
+    active_rows = np.where(row_means > 4.5)[0]
+    if active_rows.size < 120:
+        return DEFAULT_FEET, None
+    y0 = max(172, int(active_rows[0]) + 4)
+    y1 = min(474, int(active_rows[-1]) - 3)
+    if y1 - y0 < 120:
+        return DEFAULT_FEET, None
+
+    x0, x1 = 425, 535
+    sub_bgr = image[y0:y1].astype(np.float32)
+    lab = cv2.cvtColor(image[y0:y1], cv2.COLOR_BGR2LAB).astype(np.float32)
+    roi_hsv = hsv[y0:y1, x0:x1]
+
+    bgr_sum = np.maximum(16.0, np.sum(sub_bgr, axis=2, keepdims=True))
+    norm_rg = sub_bgr[:, :, 1:3] / bgr_sum
+
+    # Independent left & right ground strips outside the avatar/dress-train corridor
+    l_lab, r_lab = lab[:, 310:375], lab[:, 585:650]
+    l_bgr, r_bgr = sub_bgr[:, 310:375], sub_bgr[:, 585:650]
+    l_rg, r_rg = norm_rg[:, 310:375], norm_rg[:, 585:650]
+
+    med_l = cv2.GaussianBlur(np.median(l_lab, axis=1)[:, None, :], (1, 17), 0)
+    med_r = cv2.GaussianBlur(np.median(r_lab, axis=1)[:, None, :], (1, 17), 0)
+    mbgr_l = cv2.GaussianBlur(np.median(l_bgr, axis=1)[:, None, :], (1, 17), 0)
+    mbgr_r = cv2.GaussianBlur(np.median(r_bgr, axis=1)[:, None, :], (1, 17), 0)
+    mrg_l = cv2.GaussianBlur(np.median(l_rg, axis=1)[:, None, :], (1, 17), 0)
+    mrg_r = cv2.GaussianBlur(np.median(r_rg, axis=1)[:, None, :], (1, 17), 0)
+
+    lit_L = np.maximum(med_l[:, :, 0], med_r[:, :, 0])
+    dark_ground_L = np.minimum(med_l[:, :, 0], med_r[:, :, 0])
+    lit_rg = np.where(med_r[:, :, 0:1] >= med_l[:, :, 0:1], mrg_r, mrg_l)
+
+    std_l = np.minimum(
+        20.0,
+        cv2.GaussianBlur(
+            np.minimum(np.std(l_lab[:, :, 0], axis=1), np.std(r_lab[:, :, 0], axis=1))[:, None],
+            (1, 17), 0,
+        ),
+    )
+    std_ab = np.minimum(
+        13.0,
+        cv2.GaussianBlur(
+            np.minimum(
+                np.linalg.norm(np.std(l_lab[:, :, 1:], axis=1), axis=1),
+                np.linalg.norm(np.std(r_lab[:, :, 1:], axis=1), axis=1),
+            )[:, None],
+            (1, 17), 0,
+        ),
+    )
+
+    roi_lab = lab[:, x0:x1]
+    roi_bgr = sub_bgr[:, x0:x1]
+    roi_rg = norm_rg[:, x0:x1]
+
+    dab = np.minimum(
+        np.linalg.norm(roi_lab[:, :, 1:] - med_l[:, :, 1:], axis=2),
+        np.linalg.norm(roi_lab[:, :, 1:] - med_r[:, :, 1:], axis=2),
+    )
+    dbgr = np.minimum(
+        np.linalg.norm(roi_bgr - mbgr_l, axis=2),
+        np.linalg.norm(roi_bgr - mbgr_r, axis=2),
+    )
+    dL_min = np.minimum(
+        np.abs(roi_lab[:, :, 0] - med_l[:, :, 0]),
+        np.abs(roi_lab[:, :, 0] - med_r[:, :, 0]),
+    )
+    dL_lit = roi_lab[:, :, 0] - lit_L
+    drg_lit = np.linalg.norm(roi_rg - lit_rg, axis=2)
+
+    gx_c = np.max(np.abs(cv2.Sobel(roi_bgr, cv2.CV_32F, 1, 0, ksize=3)), axis=2) / 4.0
+    gy_c = np.max(np.abs(cv2.Sobel(roi_bgr, cv2.CV_32F, 0, 1, ksize=3)), axis=2) / 4.0
+    vert_edge = cv2.GaussianBlur(np.maximum(0.0, gx_c - 0.55 * gy_c), (3, 3), 0)
+
+    abs_y_grid = (np.arange(y1 - y0) + y0)[:, None]
+    cast_shadow = (
+        (dL_lit < -7.0)
+        & (
+            ((drg_lit < 0.050) & (dab < np.maximum(10.0, std_ab * 1.85)) & (roi_lab[:, :, 0] > lit_L * 0.24))
+            | ((abs_y_grid > 345) & (roi_lab[:, :, 0] < dark_ground_L - 6.0) & (roi_hsv[:, :, 1] < 95) & (dab < 16.0))
+        )
+    )
+
+    th_ab = np.maximum(7.5, std_ab * 1.75)
+    th_l = np.maximum(14.5, std_l * 1.85)
+    s_chroma = np.where(cast_shadow, 0.0, dab / th_ab)
+    s_lum = np.where(cast_shadow, 0.0, dL_min / th_l)
+    s_bgr = np.where(cast_shadow, 0.0, dbgr / np.maximum(25.0, std_l * 2.6 + 15.0))
+    s_edge = vert_edge / np.maximum(13.0, std_l * 1.0 + 9.0)
+
+    score = np.maximum(np.maximum(s_chroma, s_bgr), s_lum * 0.90) + 0.38 * s_edge
+
+    dark_bg = lit_L < 44.0
+    if np.any(dark_bg):
+        not_darker_shadow = (dL_lit > -2.0) | (dab >= 6.5)
+        d_rescue = np.where(not_darker_shadow, (dbgr / 15.0) + (dab / 5.8) + (vert_edge / 9.5), 0.0)
+        score = np.where(dark_bg, np.maximum(score, d_rescue * 0.76), score)
+
+    score = np.where(cast_shadow, score * 0.05, score)
+
+    # Optional continuous-frame affine background motion residual fusion
+    if prev_frame is not None:
+        prev_small = (
+            cv2.resize(prev_frame, (INTERNAL_W, INTERNAL_H), interpolation=cv2.INTER_AREA)
+            if (prev_frame.shape[1] != INTERNAL_W or prev_frame.shape[0] != INTERNAL_H)
+            else prev_frame
+        )
+        if motion is None:
+            from tasks.camera_motion import estimate_camera_motion
+            motion = estimate_camera_motion(prev_small, image)
+        aff = getattr(motion, 'affine_matrix', None)
+        if aff is None:
+            aff = getattr(motion, 'matrix', None)
+        if getattr(motion, 'ok', False) and aff is not None:
+            if math.hypot(*motion.relative_displacement) >= 2.0:
+                mat = np.asarray(aff, dtype=np.float32)
+                warped = cv2.warpAffine(prev_small, mat, (INTERNAL_W, INTERNAL_H), flags=cv2.INTER_LINEAR)
+                diff = np.mean(np.abs(roi_bgr - warped[y0:y1, x0:x1].astype(np.float32)), axis=2)
+                res = np.clip((diff - 7.0) / 14.0, 0.0, 1.8)
+                res = np.where(cast_shadow, res * 0.05, res)
+                score = score + 0.90 * res
+
+    raw_fg = (score >= 1.05).astype(np.uint8) * 255
+
+    # Suppress horizontal scene bands (stairs, curbs) spanning both edges unless matching torso chroma
+    p_r0, p_r1 = max(0, 240 - y0), min(y1 - y0, 305 - y0)
+    mask = raw_fg.copy()
+    if p_r1 > p_r0:
+        torso_patch = roi_lab[p_r0:p_r1, 458 - x0:502 - x0]
+        torso_med_ab = np.median(torso_patch[:, :, 1:], axis=(0, 1))
+        dist_to_torso_ab = np.linalg.norm(roi_lab[:, :, 1:] - torso_med_ab[None, None, :], axis=2)
+        span_rows = (np.mean(mask[:, :10] > 0, axis=1) > 0.42) & (np.mean(mask[:, -10:] > 0, axis=1) > 0.42)
+        if np.any(span_rows):
+            keep = (dist_to_torso_ab < 9.5) & (~cast_shadow)
+            mask[span_rows] = np.where(keep[span_rows], mask[span_rows], 0)
+
+    mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    # Clear wide overhead banners / canopy leaves in head zone (y < 222): a real head is < 65px wide
+    head_zone_end = max(0, min(y1 - y0, 222 - y0))
+    for r in range(head_zone_end):
+        r_xs = np.where(mask[r] > 0)[0]
+        if r_xs.size > 0 and int(np.ptp(r_xs)) > 74:
+            mask[r, :] = 0
+    mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
+
+    num_labels, labels, comps, _ = cv2.connectedComponentsWithStats(mask)
+    if num_labels <= 1:
+        return DEFAULT_FEET, None
+
+    piv_r0, piv_r1 = max(0, 238 - y0), min(y1 - y0, 318 - y0)
+    piv_c0, piv_c1 = 452 - x0, 508 - x0
+    best_idx, best_val = None, 0.0
+    for idx in range(1, num_labels):
+        cx, cy, cw, ch, area = [int(v) for v in comps[idx]]
+        abs_cx = x0 + cx
+        if not (340 < area < 28000 and cw >= 16 and ch >= 36 and abs_cx < 518 and abs_cx + cw > 442):
+            continue
+        ov = int(np.count_nonzero(labels[piv_r0:piv_r1, piv_c0:piv_c1] == idx)) if piv_r1 > piv_r0 else 0
+        if ov < 55:
+            continue
+        val = ov * 4.0 + min(area, 10000) * 0.25
+        if val > best_val:
+            best_val = val
+            best_idx = idx
+
+    if best_idx is None:
+        return DEFAULT_FEET, None
+
+    comp = labels == best_idx
+    cx, cy, cw, ch, _ = [int(v) for v in comps[best_idx]]
+
+    # Reject full-width UI panels / map screens pressing against both corridor borders in upper torso
+    ub_h = max(12, int(ch * 0.38))
+    ub_slice = comp[cy:cy + ub_h, :]
+    if float(np.mean(ub_slice[:, :4])) > 0.30 and float(np.mean(ub_slice[:, -4:])) > 0.30:
+        return DEFAULT_FEET, None
+
+    hs_r0, hs_r1 = max(0, 205 - y0), min(y1 - y0, 255 - y0)
+    if hs_r1 > hs_r0:
+        head_sh_slice = comp[hs_r0:hs_r1, :]
+        hs_widths = [int(np.ptp(np.where(head_sh_slice[r])[0]))
+                     for r in range(head_sh_slice.shape[0]) if np.any(head_sh_slice[r])]
+        if hs_widths and float(np.median(hs_widths)) > 82.0:
+            return DEFAULT_FEET, None
+
+    core_c0, core_c1 = 442 - x0, 518 - x0
+    torso_xs = np.where(ub_slice[:, core_c0:core_c1])[1]
+    if torso_xs.size > 0:
+        raw_fx = 442.0 + float(np.median(torso_xs))
+    else:
+        all_ub_xs = np.where(ub_slice)[1]
+        raw_fx = x0 + (float(np.median(all_ub_xs)) if all_ub_xs.size > 0 else (cx + cw * 0.5))
+    feet_x = int(round(max(444.0, min(516.0, raw_fx))))
+
+    # Bridge visible socks/boots directly below dark short-skirt hems
+    bot_r = cy + ch
+    leg_c0 = max(0, (feet_x - x0) - 24)
+    leg_c1 = min(x1 - x0, (feet_x - x0) + 25)
+    s_r0, s_r1 = bot_r, min(y1 - y0, bot_r + 24)
+    if s_r1 > s_r0 and (y0 + bot_r) < 420:
+        cand_ids = [int(i) for i in np.unique(labels[s_r0:s_r1, leg_c0:leg_c1]) if i != 0 and i != best_idx]
+        for cid in cand_ids:
+            ccx, ccy, ccw, cch, carea = [int(v) for v in comps[cid]]
+            if 20 <= carea <= 1800 and ccw <= 52 and cch <= 72 and abs((x0 + ccx + ccw * 0.5) - feet_x) <= 24:
+                c_mask = labels == cid
+                if float(np.mean(dL_lit[c_mask])) > 4.0 or float(np.mean(dab[c_mask])) > 12.0:
+                    comp |= c_mask
+                    bot_r = max(bot_r, ccy + cch)
+
+    # Pinch-cut thin shadow/reflection filaments below y=300
+    ys_all, xs_all = np.where(comp)
+    top_r, bot_r = int(ys_all.min()), int(ys_all.max())
+    pc0, pc1 = max(0, (feet_x - x0) - 26), min(x1 - x0, (feet_x - x0) + 27)
+    pinch_start = max(top_r + 35, 300 - y0)
+    thin_run = 0
+    for r in range(pinch_start, bot_r + 1):
+        valid_px = int(np.count_nonzero(comp[r, pc0:pc1] & (~cast_shadow[r, pc0:pc1]) & (raw_fg[r, pc0:pc1] > 0)))
+        if valid_px <= 2:
+            thin_run += 1
+            if thin_run >= 3:
+                bot_r = r - thin_run
+                comp[bot_r + 1:, :] = False
+                break
+        else:
+            thin_run = 0
+
+    ys_all, xs_all = np.where(comp)
+    if ys_all.size == 0:
+        return DEFAULT_FEET, None
+    top_r, bot_r = int(ys_all.min()), int(ys_all.max())
+    abs_top = y0 + top_r
+    abs_bot = y0 + bot_r
+    eff_w = int(xs_all.max() - xs_all.min() + 1)
+    eff_h = abs_bot - abs_top
+
+    ank_r0 = max(top_r, int(top_r + eff_h * 0.82))
+    ank_widths = []
+    for r in range(ank_r0, bot_r + 1):
+        r_xs = np.where(comp[r] > 0)[0]
+        if r_xs.size > 0:
+            ank_widths.append(int(np.ptp(r_xs)) + 1)
+    ankle_w = float(np.median(ank_widths)) if ank_widths else float(eff_w)
+
+    # Grass occlusion rescue when high-head close camera silhouette is truncated early by tall grass
+    occluded_grass = False
+    if eff_h >= 115 and abs_top <= 196 and abs_bot < 402:
+        below_r0, below_r1 = min(y1 - y0 - 2, bot_r), min(y1 - y0, bot_r + 32)
+        if below_r1 > below_r0 + 4 and float(np.mean(gx_c[below_r0:below_r1, pc0:pc1])) > 6.5:
+            prior_close_fy = 284.0 + 1.45 * (284.0 - float(abs_top))
+            abs_bot = int(round(max(float(abs_bot), min(435.0, prior_close_fy))))
+            eff_h = abs_bot - abs_top
+            occluded_grass = True
+
+    if occluded_grass:
+        feet_y = int(round(abs_bot))
+    elif ankle_w >= 58.0 and eff_h >= 140:
+        feet_y = int(round(abs_top + eff_h * 0.88))
+    else:
+        feet_y = int(round(abs_bot - 2.0))
+
+    feet_y = max(250, min(468, feet_y))
+    abs_x = x0 + int(xs_all.min())
+    return (feet_x, feet_y), (abs_x, abs_top, eff_w, max(36, abs_bot - abs_top))
 
 
 def cluster_detections(detections, radius=CLUSTER_RADIUS):
@@ -161,7 +420,7 @@ def cluster_detections(detections, radius=CLUSTER_RADIUS):
     return merged
 
 
-def detect_ground_targets(frame, cluster_radius=CLUSTER_RADIUS):
+def detect_ground_targets(frame, cluster_radius=CLUSTER_RADIUS, prev_frame=None, motion=None):
     """Detect ground shards/crystals with anti-distractor filtering & clustering.
 
     Returns:
@@ -181,14 +440,16 @@ def detect_ground_targets(frame, cluster_radius=CLUSTER_RADIUS):
     shine &= cv2.dilate(core_any, np.ones((7, 7), np.uint8))
     shine &= _hud_exclusion_mask((INTERNAL_H, INTERNAL_W))
 
-    feet, avatar_bbox = estimate_player_feet(image, hsv)
+    feet, avatar_bbox = estimate_player_feet(image, hsv, prev_frame=prev_frame, motion=motion)
     if avatar_bbox is not None:
         ax, ay, aw, ah = avatar_bbox
-        y0 = max(0, ay - 6)
-        y1 = min(INTERNAL_H, ay + ah + 7)
-        x0 = max(0, ax - 7)
-        x1 = min(INTERNAL_W, ax + aw + 7)
-        shine[y0:y1, x0:x1] = 0
+        # 紧贴角色躯干与裙摆核心遮罩，避免过宽遮罩吞噬正前方/侧旁近身微尘
+        y0 = max(0, ay - 4)
+        y1 = min(INTERNAL_H, min(ay + ah + 5, feet[1] + 18))
+        x0 = max(0, max(ax - 6, feet[0] - 48))
+        x1 = min(INTERNAL_W, min(ax + aw + 6, feet[0] + 50))
+        if y1 > y0 and x1 > x0:
+            shine[y0:y1, x0:x1] = 0
     else:
         # 紧凑角色躯干回退遮罩（避免宽大遮罩把角色正前方近身微尘/结晶抹掉）
         shine[215:390, 452:508] = 0

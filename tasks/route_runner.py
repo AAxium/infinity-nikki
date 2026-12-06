@@ -28,7 +28,7 @@ from pathlib import Path
 
 from tasks.daily import DailyTask, ROOT
 from tasks.dust_vision import ground_candidates
-from tasks.navigator import Navigator, PickupIsolationConfig
+from tasks.navigator import MapOpenPolicyConfig, MapOpenTelemetry, Navigator, PickupIsolationConfig
 from tasks.safety_guard import (
     GLOBAL_TRIP_REASONS,
     RouteSafetyGuard,
@@ -100,6 +100,7 @@ def execute_single_route_trial(
     nav: Navigator,
     route_name: str,
     nav_params: V34NavParams = None,
+    map_policy: MapOpenPolicyConfig = None,
     safety_guard: RouteSafetyGuard = None,
     out_dir: Path = None,
     skip_teleport: bool = False,
@@ -119,6 +120,11 @@ def execute_single_route_trial(
         raise ValueError('V3.4 仅允许单条路线受控试跑，禁止批量多路线连跑')
 
     params = nav_params or V34NavParams.from_json()
+    m_policy = map_policy or getattr(nav, 'map_policy', None) or MapOpenPolicyConfig.from_json()
+    if hasattr(nav, 'reset_navigation_state'):
+        nav.reset_navigation_state()
+    if hasattr(nav, 'map_policy'):
+        nav.map_policy = m_policy
     guard = safety_guard or RouteSafetyGuard(
         config=SafetyBreakerConfig(
             timeout_s=params.waypoint_timeout_s,
@@ -168,7 +174,10 @@ def execute_single_route_trial(
 
         if not skip_teleport:
             if hasattr(nav, 'open_map'):
-                nav.open_map()
+                try:
+                    nav.open_map(is_teleport=True)
+                except TypeError:
+                    nav.open_map()
             nav.teleport(station)
 
         for step in plan:
@@ -202,14 +211,17 @@ def execute_single_route_trial(
             )
 
             try:
-                reached = nav.goto(
-                    target,
+                goto_kwargs = dict(
                     tolerance=tolerance,
                     jump=jump,
                     safety_guard=guard,
                     max_stalled_steps=params.max_waypoint_stalled_steps,
                     max_nav_step_duration=params.max_nav_step_duration,
                 )
+                if hasattr(nav, 'map_policy'):
+                    goto_kwargs['map_policy'] = m_policy
+                    goto_kwargs['motion_estimator'] = motion_estimator
+                reached = nav.goto(target, **goto_kwargs)
                 rec['reached'] = list(reached) if reached is not None else None
                 rec['status'] = 'reached'
                 waypoints_reached += 1
@@ -228,7 +240,7 @@ def execute_single_route_trial(
             if collect and step['action'] != 'warp':
                 if hasattr(nav, 'close_map') and hasattr(task, 'world_visible'):
                     try:
-                        if not task.world_visible():
+                        if getattr(nav, '_map_is_open', False) or not task.world_visible():
                             nav.close_map()
                     except Exception:
                         pass
@@ -257,6 +269,9 @@ def execute_single_route_trial(
                     'coordinate_mode': pick_res['coordinate_mode'],
                     'cumulative_relative_displacement': list(pick_res['cumulative_relative_displacement']),
                 }
+                if any(d.action in ('walk', 'detour') for d in pick_res.get('history', [])):
+                    if hasattr(nav, '_pos_is_exact'):
+                        nav._pos_is_exact = False
                 if pick_res['picked']:
                     pickups_succeeded += 1
                 elif guard.is_global_trip():
@@ -275,6 +290,13 @@ def execute_single_route_trial(
         guard.release_all_keys(task)
 
     total_wp = len(plan)
+    elapsed_total = round(guard.route_elapsed_s(), 3)
+    telem = getattr(nav, 'map_telemetry', None)
+    map_stats = (
+        telem.summary(total_elapsed_s=elapsed_total)
+        if isinstance(telem, MapOpenTelemetry)
+        else MapOpenTelemetry().summary(total_elapsed_s=elapsed_total)
+    )
     summary = {
         'route': str(path.name),
         'route_name': route.get('name'),
@@ -282,7 +304,7 @@ def execute_single_route_trial(
         'status': status,
         'auto_restart_allowed': False,
         'coordinate_mode_local': 'relative_displacement',
-        'elapsed_s': round(guard.route_elapsed_s(), 3),
+        'elapsed_s': elapsed_total,
         'waypoints_total': total_wp,
         'waypoints_reached': waypoints_reached,
         'waypoints_skipped': waypoints_skipped,
@@ -291,6 +313,8 @@ def execute_single_route_trial(
         'pickups_succeeded': pickups_succeeded,
         'pickup_success_rate': round(pickups_succeeded / pickups_attempted, 4) if pickups_attempted else None,
         'degraded_events': degraded_events,
+        'map_open_stats': map_stats,
+        'map_open_policy': m_policy.to_dict(),
         'safety': {
             'tripped': guard.tripped,
             'is_global_trip': guard.is_global_trip(),

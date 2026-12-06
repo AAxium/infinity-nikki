@@ -404,11 +404,16 @@ def evaluate(labels, splits, split_name=None, detector=None):
     units['neg_missing_box'] = units['neg_instances'] - units['neg_boxes']
 
     if detector:
+        from tasks.dust_vision import _legacy_color_feet
+        import cv2
         det_fn = run_v31_detector if detector == 'v31' else run_legacy_detector
         det = dict(tp=0, fp=0, fn=0, dup_raw=0, dup_merged=0,
-                   frames=0, feet_err=[], feet_fail=0, notes=[],
+                   frames=0, feet_err=[], legacy_color_feet_err=[],
+                   outfit_feet_err=[], legacy_outfit_feet_err=[],
+                   feet_fail=0, notes=[],
                    detector_name=detector,
                    by_scene=defaultdict(lambda: dict(tp=0, fp=0, fn=0, frames=0, feet_err=[])),
+                   by_outfit=defaultdict(lambda: dict(frames=0, feet_err=[], legacy_feet_err=[])),
                    by_kind=defaultdict(lambda: dict(tp=0, fn=0)))
         # 检测器只在**已标注**帧上评估，未标注帧没有真值可比
         for e in images:
@@ -428,13 +433,28 @@ def evaluate(labels, splits, split_name=None, detector=None):
             if '读不出' in note or 'Error' in note or (':' in note and 'legacy' not in note and 'v31' not in note):
                 det['notes'].append(f'{e["file"]}: {note}')
 
-            # 脚底误差
+            # 脚底误差（同时对比旧版单一青绿色度定位器在换装样本上的表现）
             gt_feet = (e.get('player') or {}).get('feet')
+            outfit_tag = e.get('outfit')
             if gt_feet and feet_i:
                 gx, gy = to_internal_point(gt_feet, w, h)
                 err = math.dist((gx, gy), feet_i)
                 det['feet_err'].append(err)
                 det['by_scene'][scene]['feet_err'].append(err)
+                raw_img = cv2.imread(str(path))
+                leg_feet, _ = _legacy_color_feet(raw_img) if raw_img is not None else (None, None)
+                leg_err = math.dist((gx, gy), leg_feet) if leg_feet else None
+                if leg_err is not None:
+                    det['legacy_color_feet_err'].append(leg_err)
+                if outfit_tag:
+                    det['by_outfit'][outfit_tag]['frames'] += 1
+                    det['by_outfit'][outfit_tag]['feet_err'].append(err)
+                    if leg_err is not None:
+                        det['by_outfit'][outfit_tag]['legacy_feet_err'].append(leg_err)
+                if e.get('source') == 'v341_real_outfit_capture' or (outfit_tag and outfit_tag != 'teal_gown'):
+                    det['outfit_feet_err'].append(err)
+                    if leg_err is not None:
+                        det['legacy_outfit_feet_err'].append(leg_err)
             elif gt_feet and not feet_i:
                 det['feet_fail'] += 1
 
@@ -478,6 +498,12 @@ def evaluate(labels, splits, split_name=None, detector=None):
 
         det['feet_median'] = median(det['feet_err'])
         det['feet_p95'] = percentile(det['feet_err'], 95)
+        det['legacy_feet_median'] = median(det['legacy_color_feet_err'])
+        det['legacy_feet_p95'] = percentile(det['legacy_color_feet_err'], 95)
+        det['outfit_feet_median'] = median(det['outfit_feet_err'])
+        det['outfit_feet_p95'] = percentile(det['outfit_feet_err'], 95)
+        det['legacy_outfit_feet_median'] = median(det['legacy_outfit_feet_err'])
+        det['legacy_outfit_feet_p95'] = percentile(det['legacy_outfit_feet_err'], 95)
         precision = det['tp'] / (det['tp'] + det['fp']) if (det['tp'] + det['fp']) else None
         recall = det['tp'] / (det['tp'] + det['fn']) if (det['tp'] + det['fn']) else None
         det['precision'] = precision
@@ -573,11 +599,25 @@ def print_report(report, splits):
         print(f'  Recall        : {fmt(det["recall"])}')
         print(f'  F1            : {fmt(det["f1"])}')
         print(f'  假阳性率      : {fmt(det["fpr"])}')
-        print(f'  脚底中位误差  : {fmt(det["feet_median"], 1)} px')
-        print(f'  脚底 P95 误差 : {fmt(det["feet_p95"], 1)} px')
+        print(f'  脚底中位误差  : {fmt(det["feet_median"], 1)} px'
+              f'  (旧色度基线: {fmt(det.get("legacy_feet_median"), 1)} px)')
+        print(f'  脚底 P95 误差 : {fmt(det["feet_p95"], 1)} px'
+              f'  (旧色度基线: {fmt(det.get("legacy_feet_p95"), 1)} px)')
+        if det.get('outfit_feet_err'):
+            print(f'  换装集脚底中位: {fmt(det.get("outfit_feet_median"), 1)} px'
+                  f'  (旧色度基线: {fmt(det.get("legacy_outfit_feet_median"), 1)} px)')
+            print(f'  换装集脚底P95 : {fmt(det.get("outfit_feet_p95"), 1)} px'
+                  f'  (旧色度基线: {fmt(det.get("legacy_outfit_feet_p95"), 1)} px)')
         print(f'  脚底失败帧    : {det["feet_fail"]}')
         print(f'  重复检测(原始): {det["dup_raw"]} 对, 每帧 {fmt(det["dup_rate_raw"], 2)}')
         print(f'  重复检测(合并): {det["dup_merged"]} 对, 每帧 {fmt(det["dup_rate_merged"], 2)}')
+        if det.get('by_outfit'):
+            print('  分服装脚底误差 (V3.4.1 去色度 vs 旧色度模板):')
+            for of_name in sorted(det['by_outfit']):
+                o = det['by_outfit'][of_name]
+                print(f'    - {of_name:<20} frames={o["frames"]:>2}'
+                      f'  new_med={fmt(median(o["feet_err"]), 1):>5}px'
+                      f'  old_med={fmt(median(o["legacy_feet_err"]), 1):>5}px')
         if det.get('by_scene'):
             print('  分场景检测:')
             for sc in sorted(det['by_scene']):
@@ -633,6 +673,27 @@ def check_gate(report, splits):
          '均≥1',
          all(len(splits.get(k, [])) >= 1 for k in ('train', 'val', 'test'))),
     ]
+    det = report.get('detection')
+    if det and det.get('feet_median') is not None:
+        gates.append((
+            '脚底中位误差(全集)',
+            f'{det["feet_median"]:.1f}px',
+            '≤12.0px',
+            det['feet_median'] <= 12.0,
+        ))
+        gates.append((
+            '脚底P95误差(全集)',
+            f'{det["feet_p95"]:.1f}px',
+            '≤26.0px',
+            det['feet_p95'] <= 26.0,
+        ))
+        if det.get('outfit_feet_median') is not None:
+            gates.append((
+                '换装样本脚底中位',
+                f'{det["outfit_feet_median"]:.1f}px',
+                '≤10.0px',
+                det['outfit_feet_median'] <= 10.0,
+            ))
     return all(g[3] for g in gates), gates
 
 

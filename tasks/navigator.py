@@ -13,8 +13,11 @@ V3.2 升级：
 """
 from dataclasses import dataclass, field
 from enum import Enum
+import json
 import math
-from typing import List, Optional, Sequence, Tuple
+from pathlib import Path
+import time
+from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 from tasks.camera_motion import (
     CameraMotionResult,
@@ -46,6 +49,164 @@ except ImportError:  # pragma: no cover - 仅在无 ok 依赖的纯离线精简�
 MAP = dict(x=0, y=0, to_x=.2, to_y=.10)
 CARD = dict(x=.08, y=.71, to_x=.49, to_y=.80)
 ZOOM_OUT = (.033, .962)
+DEFAULT_NAV_PARAMS_PATH = Path(__file__).resolve().parents[1] / 'configs' / 'v34_nav_params.json'
+
+MAP_OPEN_REASON_LABELS: Dict[str, str] = {
+    'arrival_confirm': '到达确认',
+    'motion_degraded': '退化兜底',
+    'blind_limit': '盲走上限',
+    'anomaly_recovery': '异常恢复',
+}
+
+
+@dataclass
+class MapOpenPolicyConfig:
+    """V3.4.1 跑图低频开地图策略配置（事件驱动 + 冷却节拍 + 相对位移航位推算）。"""
+
+    enabled: bool = True
+    min_cooldown_s: float = 6.0
+    min_verify_disp_map_px: float = 10.0
+    arrival_verify_radius_map_px: float = 9.0
+    max_blind_steps: int = 4
+    max_blind_distance_map_px: float = 42.0
+    max_motion_degraded_streak: int = 2
+    yaw_drift_warn_deg: float = 48.0
+    map_px_per_walk_sec: float = 4.5
+    screen_to_map_scale: float = 0.052
+    screen_motion_blend: float = 0.35
+
+    @classmethod
+    def from_json(cls, path: Optional[Path] = None) -> 'MapOpenPolicyConfig':
+        cfg_path = Path(path) if path is not None else DEFAULT_NAV_PARAMS_PATH
+        if not cfg_path.is_file():
+            return cls()
+        try:
+            raw = json.loads(cfg_path.read_text(encoding='utf-8'))
+            sec = raw.get('map_open_policy')
+            if isinstance(sec, dict):
+                valid = {k: v for k, v in sec.items() if k in cls.__dataclass_fields__}
+                return cls(**valid)
+        except Exception:
+            pass
+        return cls()
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {k: getattr(self, k) for k in self.__dataclass_fields__}
+
+
+@dataclass
+class MapOpenTelemetry:
+    """单条路线开地图次数、间隔与四分类原因观测器。"""
+
+    events: List[Dict[str, Any]] = field(default_factory=list)
+    teleport_opens: int = 0
+
+    def reset(self):
+        self.events.clear()
+        self.teleport_opens = 0
+
+    def record_open(self, reason: str, timestamp: float, is_teleport: bool = False):
+        if is_teleport:
+            self.teleport_opens += 1
+            return
+        norm_reason = reason if reason in MAP_OPEN_REASON_LABELS else 'anomaly_recovery'
+        self.events.append({
+            'timestamp': float(timestamp),
+            'reason': norm_reason,
+            'reason_zh': MAP_OPEN_REASON_LABELS[norm_reason],
+        })
+
+    def last_open_timestamp(self) -> Optional[float]:
+        return self.events[-1]['timestamp'] if self.events else None
+
+    def summary(self, total_elapsed_s: Optional[float] = None) -> Dict[str, Any]:
+        counts = {k: 0 for k in MAP_OPEN_REASON_LABELS}
+        for ev in self.events:
+            counts[ev['reason']] = counts.get(ev['reason'], 0) + 1
+        counts_zh = {MAP_OPEN_REASON_LABELS[k]: counts[k] for k in MAP_OPEN_REASON_LABELS}
+        n = len(self.events)
+        intervals: List[float] = []
+        for a, b in zip(self.events, self.events[1:]):
+            intervals.append(max(0.0, b['timestamp'] - a['timestamp']))
+        if intervals:
+            avg_interval = round(sum(intervals) / len(intervals), 3)
+        elif n == 1 and total_elapsed_s is not None and total_elapsed_s > 0:
+            avg_interval = round(float(total_elapsed_s), 3)
+        else:
+            avg_interval = None
+        return {
+            'total_map_opens': n,
+            'teleport_map_opens': self.teleport_opens,
+            'total_map_opens_including_teleport': n + self.teleport_opens,
+            'avg_open_interval_s': avg_interval,
+            'reasons': counts,
+            'reasons_zh': counts_zh,
+            'events': list(self.events),
+        }
+
+
+def evaluate_map_open_decision(
+    policy: MapOpenPolicyConfig,
+    *,
+    has_known_pos: bool,
+    pos_is_exact: bool,
+    est_distance: float,
+    tolerance: float,
+    blind_steps: int,
+    blind_disp_map_px: float,
+    elapsed_since_open_s: float,
+    motion_degraded_streak: int,
+    anomaly_detected: bool = False,
+) -> Tuple[bool, Optional[str]]:
+    """根据 V3.4.1 事件驱动 + 冷却节拍规则决定当前步是否需要打开大地图校核。"""
+    if not policy.enabled:
+        return True, 'anomaly_recovery'
+    if not has_known_pos:
+        return True, 'anomaly_recovery'
+
+    # 已知精确坐标且已在容差内：无需再开地图即可直接判定到达
+    if pos_is_exact and est_distance <= float(tolerance):
+        return False, None
+
+    # 条件 1：航位推算距离接近当前路点 -> 开地图做精确到达确认
+    verify_r = max(float(tolerance), float(policy.arrival_verify_radius_map_px))
+    if not pos_is_exact and est_distance <= verify_r:
+        return True, 'arrival_confirm'
+
+    # 条件 3b：触发卡死、朝向丢失或显著偏航告警 -> 异常恢复开图校核
+    if anomaly_detected:
+        return True, 'anomaly_recovery'
+
+    # 冷却节拍与最小累计位移门控：未达阈值禁止重复周期性开图
+    if elapsed_since_open_s < policy.min_cooldown_s or blind_disp_map_px < policy.min_verify_disp_map_px:
+        return False, None
+
+    # 条件 2：camera_motion 连续退化超过阈值 -> 退化兜底开图校核
+    if motion_degraded_streak >= policy.max_motion_degraded_streak:
+        return True, 'motion_degraded'
+
+    # 条件 3a：长距离直行达到最大盲走步数或最大盲走距离上限 -> 盲走上限开图校核
+    if blind_steps >= policy.max_blind_steps or blind_disp_map_px >= policy.max_blind_distance_map_px:
+        return True, 'blind_limit'
+
+    return False, None
+
+
+def quantized_map_unit_vector(side: float, front: float, heading) -> Tuple[float, float]:
+    """由 WASD 8 向按键量化规则与小地图朝向角还原地图坐标系单位行进方向。"""
+    mag = max(abs(front), abs(side), 0.01)
+    kf = (1.0 if front > 0 else -1.0) if abs(front) >= mag * 0.42 else 0.0
+    ks = (1.0 if side > 0 else -1.0) if abs(side) >= mag * 0.42 else 0.0
+    kn = math.hypot(ks, kf)
+    if kn < 1e-6:
+        return 0.0, 0.0
+    ks /= kn
+    kf /= kn
+    hx, hy = float(heading[0]), float(heading[1])
+    hn = max(1e-6, math.hypot(hx, hy))
+    hx /= hn
+    hy /= hn
+    return kf * hx - ks * hy, kf * hy + ks * hx
 
 
 class PickupState(str, Enum):
@@ -595,29 +756,58 @@ class SingleTargetPickupTracker:
 class Navigator:
     """把"地图传送 + 小地图朝向闭环"抽成可复用对象，供任意跑图任务调用。"""
 
-    def __init__(self, task, region='星海', anchors=None):
+    def __init__(self, task, region='星海', anchors=None,
+                 map_policy: Optional[MapOpenPolicyConfig] = None,
+                 clock: Callable[[], float] = time.monotonic):
         self.task = task
         self.region = region
         # anchors: {锚点名: (相对地名标签的 dx, dy)}，坐标系为 960x540 地图像素
         self.anchors = dict(anchors if anchors is not None else STATIONS)
+        self.map_policy = map_policy or MapOpenPolicyConfig.from_json()
+        self._clock = clock
+        self.map_telemetry = MapOpenTelemetry()
+        self._map_is_open: bool = False
+        self._last_known_pos: Optional[Tuple[float, float]] = None
+        self._pos_is_exact: bool = False
+        self._last_open_ts: Optional[float] = None
+
+    def reset_navigation_state(self):
+        self.map_telemetry.reset()
+        self._map_is_open = False
+        self._last_known_pos = None
+        self._pos_is_exact = False
+        self._last_open_ts = None
 
     # ---------------- 地图读数 ----------------
 
-    def open_map(self):
+    def open_map(self, reason: str = 'anomaly_recovery', is_teleport: bool = False):
         t = self.task
+        already_open = self._map_is_open
         for _ in range(4):
             if t.read('^地图$', **MAP):
+                if not already_open:
+                    now = float(self._clock())
+                    self._last_open_ts = now
+                    self.map_telemetry.record_open(reason, now, is_teleport=is_teleport)
+                self._map_is_open = True
                 return
             if t.world_visible():
+                already_open = False
                 t.key('m', wait=1)
             else:
                 t.sleep(.6)
         t.await_text('^地图$', timeout=5, **MAP)
+        if not already_open:
+            now = float(self._clock())
+            self._last_open_ts = now
+            self.map_telemetry.record_open(reason, now, is_teleport=is_teleport)
+        self._map_is_open = True
 
     def close_map(self):
         t = self.task
         t.key('esc', wait=.8)
         self.await_world(15)
+        self._map_is_open = False
 
     def await_world(self, seconds):
         t = self.task
@@ -689,6 +879,13 @@ class Navigator:
         self.select(name)
         t.text('^传送$', wait=3)
         self.await_world(100)
+        self._map_is_open = False
+        if name in self.anchors:
+            ax, ay = self.anchors[name]
+            self._last_known_pos = (float(ax), float(ay))
+            self._pos_is_exact = False
+            if self._last_open_ts is None:
+                self._last_open_ts = float(self._clock())
 
     # ---------------- 走路 ----------------
 
@@ -755,23 +952,102 @@ class Navigator:
 
     def approach(self, vector, jump=False, safety_guard=None, max_duration=None):
         """把地图向量换算成相对当前朝向的 WASD 位移并走一步。返回是否拿到朝向。"""
+        res = self._approach_with_dead_reckoning(
+            vector, jump=jump, safety_guard=safety_guard, max_duration=max_duration
+        )
+        return bool(res['moved'])
+
+    def _approach_with_dead_reckoning(
+        self,
+        vector,
+        jump=False,
+        safety_guard=None,
+        max_duration=None,
+        policy: Optional[MapOpenPolicyConfig] = None,
+        motion_estimator=None,
+    ) -> Dict[str, Any]:
+        """执行单步大世界行走并返回相对位移航位推算增量（不覆盖全局地图真值）。"""
+        pol = policy or self.map_policy
+        motion_fn = motion_estimator or estimate_camera_motion
         t = self.task
-        heading = minimap_heading(t.executor.next_frame())
-        if heading is None:
-            return False
-        side, front = movement_direction(vector, heading)
-        dur = min(4.5, max(.45, math.hypot(*vector) / 4.5))
-        return bool(self.walk(side, front, dur, jump=jump,
-                              safety_guard=safety_guard, max_duration=max_duration))
+        frame_before = t.executor.next_frame()
+        if frame_before is None:
+            return dict(moved=False, delta_map=(0.0, 0.0), motion_ok=False,
+                        yaw_drift_deg=0.0, visual_stalled=False, reason='empty_frame')
+        heading_before = minimap_heading(frame_before)
+        if heading_before is None:
+            return dict(moved=False, delta_map=(0.0, 0.0), motion_ok=False,
+                        yaw_drift_deg=0.0, visual_stalled=False, reason='heading_missing')
+
+        side, front = movement_direction(vector, heading_before)
+        raw_dur = min(4.5, max(0.45, math.hypot(*vector) / max(1.0, pol.map_px_per_walk_sec)))
+        eff_dur = raw_dur
+        if safety_guard is not None:
+            cap = safety_guard.clamp_duration(raw_dur) if max_duration is None else max(0.1, min(float(max_duration), 3.5))
+            eff_dur = max(0.0, min(float(raw_dur), cap))
+
+        walk_ok = bool(self.walk(side, front, raw_dur, jump=jump,
+                                 safety_guard=safety_guard, max_duration=max_duration))
+        if not walk_ok:
+            return dict(moved=False, delta_map=(0.0, 0.0), motion_ok=False,
+                        yaw_drift_deg=0.0, visual_stalled=False, reason='walk_aborted')
+
+        frame_after = t.executor.next_frame()
+        ux, uy = quantized_map_unit_vector(side, front, heading_before)
+        kin_step = eff_dur * pol.map_px_per_walk_sec
+
+        motion_ok = False
+        visual_stalled = False
+        yaw_drift_deg = 0.0
+        step_map = kin_step * 0.78
+
+        if frame_after is not None and hasattr(frame_before, 'shape') and hasattr(frame_after, 'shape'):
+            feet_ref, _ = estimate_player_feet(frame_before)
+            motion = motion_fn(frame_before, frame_after, reference_center=feet_ref)
+            motion_ok = bool(motion.ok)
+            if motion_ok:
+                screen_disp = math.hypot(*motion.relative_displacement)
+                vis_step = screen_disp * pol.screen_to_map_scale
+                if eff_dur >= 0.55 and screen_disp < 3.0:
+                    visual_stalled = True
+                    step_map = kin_step * 0.10
+                else:
+                    w = max(0.0, min(1.0, pol.screen_motion_blend))
+                    step_map = (1.0 - w) * kin_step + w * min(kin_step * 1.6, vis_step)
+
+            heading_after = minimap_heading(frame_after)
+            if heading_after is not None:
+                dot = max(-1.0, min(1.0, float(heading_before[0] * heading_after[0] + heading_before[1] * heading_after[1])))
+                yaw_drift_deg = math.degrees(math.acos(dot))
+
+        return dict(
+            moved=True,
+            delta_map=(ux * step_map, uy * step_map),
+            step_map_px=step_map,
+            motion_ok=motion_ok,
+            yaw_drift_deg=yaw_drift_deg,
+            visual_stalled=visual_stalled,
+            reason='ok',
+        )
 
     def goto(self, target, tolerance=5, max_steps=40, jump=False, on_step=None,
-             safety_guard=None, max_stalled_steps=4, max_nav_step_duration=2.5):
-        """闭环走到地图坐标系里的 target；每一步都重新读位置，支持安全熔断与卡死隔离。"""
+             safety_guard=None, max_stalled_steps=4, max_nav_step_duration=2.5,
+             map_policy: Optional[MapOpenPolicyConfig] = None,
+             motion_estimator=None):
+        """V3.4.1 低频开地图闭环导航：结合相对位移航位推算与事件驱动/冷却节拍开图校核。"""
         from tasks.safety_guard import GLOBAL_TRIP_REASONS, SafetyTripError, WaypointFailedError
 
+        pol = map_policy or self.map_policy
         t = self.task
-        prev_distance = None
+        prev_verified_distance = None
         stalled = 0
+        blind_steps = 0
+        blind_disp = 0.0
+        degraded_streak = 0
+        visual_stall_streak = 0
+        missed_heading_streak = 0
+        anomaly_pending = False
+
         for step in range(max_steps):
             if safety_guard is not None:
                 ok, reason = safety_guard.check()
@@ -781,28 +1057,77 @@ class Navigator:
                         raise SafetyTripError(reason)
                     raise WaypointFailedError(reason or 'waypoint_timeout')
 
-            self.open_map()
-            position = self.position()
-            vector = (target[0] - position[0], target[1] - position[1])
-            distance = math.hypot(*vector)
-            t.log_info(f'导航 第{step + 1}步 位置{position} 距离{distance:.1f}')
-            if on_step is not None:
-                on_step(step, position, distance)
-            if distance <= tolerance:
-                return position
+            est_pos = self._last_known_pos
+            est_dist = math.hypot(target[0] - est_pos[0], target[1] - est_pos[1]) if est_pos is not None else math.inf
+            now = float(self._clock())
+            elapsed_open = (now - self._last_open_ts) if self._last_open_ts is not None else math.inf
 
-            if prev_distance is not None and (prev_distance - distance) < 1.0:
-                stalled += 1
+            need_open, open_reason = evaluate_map_open_decision(
+                pol,
+                has_known_pos=(est_pos is not None),
+                pos_is_exact=self._pos_is_exact,
+                est_distance=est_dist,
+                tolerance=tolerance,
+                blind_steps=blind_steps,
+                blind_disp_map_px=blind_disp,
+                elapsed_since_open_s=elapsed_open,
+                motion_degraded_streak=degraded_streak,
+                anomaly_detected=anomaly_pending,
+            )
+
+            if need_open:
+                self.open_map(reason=open_reason or 'anomaly_recovery')
+                position = self.position()
+                self._last_known_pos = (float(position[0]), float(position[1]))
+                self._pos_is_exact = True
+                blind_steps = 0
+                blind_disp = 0.0
+                degraded_streak = 0
+                visual_stall_streak = 0
+                anomaly_pending = False
+
+                vector = (target[0] - position[0], target[1] - position[1])
+                distance = math.hypot(*vector)
+                t.log_info(
+                    f'导航 第{step + 1}步 [开图:{open_reason}] 位置{position} 距离{distance:.1f}'
+                )
+                if on_step is not None:
+                    on_step(step, position, distance)
+                if distance <= tolerance:
+                    return position
+
+                if prev_verified_distance is not None and (prev_verified_distance - distance) < 1.0:
+                    stalled += 1
+                else:
+                    stalled = 0
+                prev_verified_distance = distance
+                if safety_guard is not None and stalled >= max_stalled_steps:
+                    raise WaypointFailedError('waypoint_stalled', f'路点 {target} 连续 {stalled} 次校核无进展')
             else:
-                stalled = 0
-            prev_distance = distance
-            if safety_guard is not None and stalled >= max_stalled_steps:
-                raise WaypointFailedError('waypoint_stalled', f'路点 {target} 连续 {stalled} 步无进展')
+                position = self._last_known_pos
+                vector = (target[0] - position[0], target[1] - position[1])
+                distance = math.hypot(*vector)
+                if self._pos_is_exact and distance <= tolerance:
+                    t.log_info(f'导航 第{step + 1}步 [复用精确坐标] 位置{position} 距离{distance:.1f}')
+                    if on_step is not None:
+                        on_step(step, position, distance)
+                    return position
+                t.log_info(
+                    f'导航 第{step + 1}步 [航位推算] 估计位置({position[0]:.1f},{position[1]:.1f}) 估计距离{distance:.1f}'
+                )
+                if on_step is not None:
+                    on_step(step, position, distance)
 
-            self.close_map()
-            moved = self.approach(
-                vector, jump=jump, safety_guard=safety_guard,
+            if self._map_is_open:
+                self.close_map()
+
+            dr = self._approach_with_dead_reckoning(
+                vector,
+                jump=jump,
+                safety_guard=safety_guard,
                 max_duration=max_nav_step_duration,
+                policy=pol,
+                motion_estimator=motion_estimator,
             )
             if safety_guard is not None and safety_guard.tripped:
                 safety_guard.release_all_keys(t)
@@ -810,8 +1135,34 @@ class Navigator:
                 if reason in GLOBAL_TRIP_REASONS:
                     raise SafetyTripError(reason)
                 raise WaypointFailedError(reason)
-            if not moved:
+
+            if not dr['moved']:
+                missed_heading_streak += 1
+                if missed_heading_streak >= 2:
+                    anomaly_pending = True
                 t.sleep(.4)
+                continue
+
+            missed_heading_streak = 0
+            dx_m, dy_m = dr['delta_map']
+            self._last_known_pos = (position[0] + dx_m, position[1] + dy_m)
+            self._pos_is_exact = False
+            blind_steps += 1
+            blind_disp += float(dr.get('step_map_px', math.hypot(dx_m, dy_m)))
+
+            if dr['motion_ok']:
+                degraded_streak = 0
+            else:
+                degraded_streak += 1
+
+            if dr['visual_stalled']:
+                visual_stall_streak += 1
+            else:
+                visual_stall_streak = 0
+
+            if visual_stall_streak >= 2 or dr['yaw_drift_deg'] >= pol.yaw_drift_warn_deg:
+                anomaly_pending = True
+
         if safety_guard is not None:
             raise WaypointFailedError('waypoint_max_steps', f'导航未能在 {max_steps} 步内到达 {target}')
         raise RuntimeError(f'导航未能在 {max_steps} 步内到达 {target}')
@@ -875,18 +1226,24 @@ class Navigator:
                     )
                     break
 
-                feet, dets = detect_fn(frame)
+                motion = None
+                if prev_frame is not None:
+                    motion = motion_fn(prev_frame, frame)
+
+                if detector is None:
+                    feet, dets = detect_ground_targets(frame, prev_frame=prev_frame, motion=motion)
+                else:
+                    feet, dets = detect_fn(frame)
+                if prev_frame is not None:
+                    motion = motion_fn(prev_frame, frame, reference_center=feet)
+
                 candidates = [
                     d['center'] if isinstance(d, dict) else (float(d[0]), float(d[1]))
                     for d in dets
                 ]
                 avatar_bbox = None
                 if hasattr(frame, 'shape'):
-                    _, avatar_bbox = estimate_player_feet(frame)
-
-                motion = None
-                if prev_frame is not None:
-                    motion = motion_fn(prev_frame, frame, reference_center=feet)
+                    _, avatar_bbox = estimate_player_feet(frame, prev_frame=prev_frame, motion=motion)
                 prev_frame = frame
 
                 decision = tracker.step(feet, candidates, motion=motion, avatar_bbox=avatar_bbox)

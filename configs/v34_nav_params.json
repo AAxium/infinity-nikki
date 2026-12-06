@@ -33,5 +33,18 @@
     "max_detour_attempts": 1,
     "skip_on_waypoint_failure": true,
     "poll_interval_s": 0.05
+  },
+  "map_open_policy": {
+    "enabled": true,
+    "min_cooldown_s": 6.0,
+    "min_verify_disp_map_px": 10.0,
+    "arrival_verify_radius_map_px": 9.0,
+    "max_blind_steps": 4,
+    "max_blind_distance_map_px": 42.0,
+    "max_motion_degraded_streak": 2,
+    "yaw_drift_warn_deg": 48.0,
+    "map_px_per_walk_sec": 4.5,
+    "screen_to_map_scale": 0.052,
+    "screen_motion_blend": 0.35
   }
 }

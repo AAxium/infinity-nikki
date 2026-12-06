@@ -239,7 +239,7 @@ class Task(CollectionMap):
         raise RuntimeError('摇铃后的地图没有显示足够的星之魄指引，无法定位今天剩余的微尘')
 
     def pick_nearby(self, batch, max_steps=12, config=None):
-        """V3.2 单目标隔离拾取：接入感知层、仿射相机运动补偿与隔离状态机。"""
+        """V3.2/V3.4.1 单目标隔离拾取：融合抗换装脚底定位、仿射运动补偿与隔离状态机。"""
         from tasks.navigator import PickupState, SingleTargetPickupTracker
 
         tracker = SingleTargetPickupTracker(config=config)
@@ -248,11 +248,12 @@ class Task(CollectionMap):
             frame = self.executor.next_frame()
             if frame is None:
                 break
-            feet, dets = detect_ground_targets(frame)
+            pre_motion = estimate_camera_motion(prev_frame, frame) if prev_frame is not None else None
+            feet, dets = detect_ground_targets(frame, prev_frame=prev_frame, motion=pre_motion)
             candidates = [d['center'] for d in dets]
             if step == 0 and candidates and getattr(self, 'artifact_directory', None):
                 cv2.imwrite(str(Path(self.artifact_directory) / f'trail-{batch}.png'), frame)
-            _, avatar_bbox = estimate_player_feet(frame)
+            _, avatar_bbox = estimate_player_feet(frame, prev_frame=prev_frame, motion=pre_motion)
             motion = (
                 estimate_camera_motion(prev_frame, frame, reference_center=feet)
                 if prev_frame is not None else None
@@ -271,14 +272,26 @@ class Task(CollectionMap):
 
     def approach(self, vector, detour, jump):
         self.walk(0, 1, .32)
-        heading = minimap_heading(self.executor.next_frame())
+        f_before = self.executor.next_frame()
+        heading = minimap_heading(f_before) if f_before is not None else None
         if heading is None:
-            return False
+            return False, (0.0, 0.0), False
         side, front = movement_direction(vector, heading)
         if detour:
             self.walk(-front if detour % 2 else front, side if detour % 2 else -side, 1.15, jump=True)
-        self.walk(side, front, min(4.5, max(.45, math.hypot(*vector)/4.5)), jump=jump or bool(detour))
-        return True
+        dur = min(4.5, max(.45, math.hypot(*vector) / 4.5))
+        self.walk(side, front, dur, jump=jump or bool(detour))
+        from tasks.navigator import quantized_map_unit_vector
+        ux, uy = quantized_map_unit_vector(side, front, heading)
+        f_after = self.executor.next_frame()
+        motion_ok = False
+        step_px = dur * 4.5 * 0.78
+        if f_after is not None and f_before is not None:
+            m = estimate_camera_motion(f_before, f_after)
+            motion_ok = bool(m.ok)
+            if motion_ok:
+                step_px = 0.65 * (dur * 4.5) + 0.35 * min(dur * 6.8, math.hypot(*m.relative_displacement) * 0.052)
+        return True, (ux * step_px, uy * step_px), motion_ok
 
     def initial_counts(self):
         self.await_text('今日尚未进行召唤摇铃|/100',timeout=15,x=.79,y=.12,to_x=.97,to_y=.32)
@@ -317,60 +330,103 @@ class Task(CollectionMap):
                 # Walk out along the marked trail, then revisit the gaps on the way back.
                 itinerary = path + list(reversed([(STATIONS[station], '传送点')] + path[:-1]))
                 report['waypoints'] = path
+                import time as _time
+                from tasks.navigator import MapOpenPolicyConfig, evaluate_map_open_decision
+                map_pol = MapOpenPolicyConfig.from_json()
                 prev_distance = None
                 stalled = missed_headings = steps = index = 0
+                blind_steps = 0
+                blind_disp = 0.0
+                degraded_streak = 0
                 position = map_position(self)
+                pos_is_exact = True
+                last_open_ts = _time.monotonic()
                 nearest = min(range(len(path)), key=lambda i: math.dist(path[i][0], position))
                 if counts['星光微尘'] and math.dist(path[nearest][0], position) < 8:
                     index = nearest
                     self.close_map()
                 else:
                     self.warp(station, STATIONS[station])
+                    position = tuple(float(v) for v in STATIONS[station])
+                    pos_is_exact = False
                 for batch in range(max(64, len(itinerary)*6)):
-                    self.pick_nearby(batch)
-                    self.open_map()
-                    self.await_text('^星海$', timeout=12, **self.header)
-                    try:
-                        latest = read_collection(self)
-                    except ValueError:
-                        self.close_map()
-                        self.open_map()
-                        self.require('^星海$', **self.header)
-                        latest = read_collection(self)
-                    if any(latest[k] < counts[k] for k in counts):
-                        raise RuntimeError('地图累计数回退，请重新开始当天采集')
-                    gain = latest['星光微尘'] - counts['星光微尘']
-                    gained = gain > 0
-                    counts = latest
-                    report['checkpoints'].append(counts)
-                    self.info.update(counts)
-                    record()
-                    if gained or batch == 0 or counts['星光微尘'] == 100:
-                        self.evidence(f'progress-{batch}')
-                    if counts['星光微尘'] == 100:
-                        break
-                    position = map_position(self)
-                    report['track'].append(dict(position=position, gain=gain, dust=counts['星光微尘']))
-                    record()
-                    plot()
+                    picked_any = self.pick_nearby(batch)
+                    if picked_any:
+                        pos_is_exact = False
                     target, landmark = itinerary[index]
-                    vector = (target[0]-position[0], target[1]-position[1])
-                    distance = math.hypot(*vector)
-                    stalled = stalled+1 if prev_distance is not None and distance > prev_distance-1.5 and not gained else 0
-                    if distance < 5 or stalled >= 4 or steps >= 14:
-                        index += 1
-                        if index == len(itinerary):
+                    est_dist = math.hypot(target[0] - position[0], target[1] - position[1])
+                    need_open, _ = evaluate_map_open_decision(
+                        map_pol,
+                        has_known_pos=True,
+                        pos_is_exact=pos_is_exact,
+                        est_distance=est_dist,
+                        tolerance=5.0,
+                        blind_steps=blind_steps,
+                        blind_disp_map_px=blind_disp,
+                        elapsed_since_open_s=(_time.monotonic() - last_open_ts),
+                        motion_degraded_streak=degraded_streak,
+                        anomaly_detected=(picked_any or missed_headings >= 2 or batch == 0),
+                    )
+                    if need_open:
+                        self.open_map()
+                        last_open_ts = _time.monotonic()
+                        self.await_text('^星海$', timeout=12, **self.header)
+                        try:
+                            latest = read_collection(self)
+                        except ValueError:
+                            self.close_map()
+                            self.open_map()
+                            self.require('^星海$', **self.header)
+                            latest = read_collection(self)
+                        if any(latest[k] < counts[k] for k in counts):
+                            raise RuntimeError('地图累计数回退，请重新开始当天采集')
+                        gain = latest['星光微尘'] - counts['星光微尘']
+                        gained = gain > 0
+                        counts = latest
+                        report['checkpoints'].append(counts)
+                        self.info.update(counts)
+                        record()
+                        if gained or batch == 0 or counts['星光微尘'] == 100:
+                            self.evidence(f'progress-{batch}')
+                        if counts['星光微尘'] == 100:
                             break
-                        target, landmark = itinerary[index]
+                        position = map_position(self)
+                        pos_is_exact = True
+                        blind_steps = 0
+                        blind_disp = 0.0
+                        degraded_streak = 0
+                        report['track'].append(dict(position=position, gain=gain, dust=counts['星光微尘']))
+                        record()
+                        plot()
                         vector = (target[0]-position[0], target[1]-position[1])
-                        stalled = steps = 0
-                    self.log_info(f'微尘 {counts["星光微尘"]}/100，位置 {position}，目标 {landmark} {target}')
-                    self.close_map()
-                    moved = self.approach(vector, stalled, landmark in ('岩台', '坡上结晶', '折回岩脊', '紫晶岩'))
-                    missed_headings = 0 if moved else missed_headings+1
+                        distance = math.hypot(*vector)
+                        stalled = stalled+1 if prev_distance is not None and distance > prev_distance-1.5 and not gained else 0
+                        if distance < 5 or stalled >= 4 or steps >= 14:
+                            index += 1
+                            if index == len(itinerary):
+                                break
+                            target, landmark = itinerary[index]
+                            vector = (target[0]-position[0], target[1]-position[1])
+                            stalled = steps = 0
+                        self.log_info(f'微尘 {counts["星光微尘"]}/100，位置 {position}，目标 {landmark} {target}')
+                        self.close_map()
+                        prev_distance = math.hypot(*vector)
+                    else:
+                        vector = (target[0]-position[0], target[1]-position[1])
+                        self.log_info(f'微尘 [航位推算] 估计位置 ({position[0]:.1f},{position[1]:.1f})，目标 {landmark} {target}')
+
+                    moved, delta_m, m_ok = self.approach(vector, stalled, landmark in ('岩台', '坡上结晶', '折回岩脊', '紫晶岩'))
+                    if moved:
+                        missed_headings = 0
+                        position = (position[0] + delta_m[0], position[1] + delta_m[1])
+                        pos_is_exact = False
+                        blind_steps += 1
+                        blind_disp += math.hypot(*delta_m)
+                        degraded_streak = 0 if m_ok else (degraded_streak + 1)
+                    else:
+                        missed_headings += 1
                     if missed_headings >= 3:
                         raise RuntimeError('连续三次未能识别小地图角色朝向')
-                    prev_distance = math.hypot(*vector)
                     steps += 1
             if counts['星光微尘'] != 100:
                 raise RuntimeError(f'沿当日指引往返后仍有遗漏，累计 {counts}')

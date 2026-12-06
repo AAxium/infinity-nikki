@@ -26,7 +26,7 @@ import time
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from tasks.navigator import Navigator  # noqa: E402
+from tasks.navigator import MapOpenPolicyConfig, Navigator  # noqa: E402
 from tasks.route_runner import (  # noqa: E402
     execute_single_route_trial,
     load_route,
@@ -166,7 +166,9 @@ def main():
         print('拒绝执行：V3.4 仅允许单条路线受控试跑，禁止批量多路线连跑。')
         return 2
 
-    params = V34NavParams.from_json(Path(args.params) if args.params else None)
+    params_file = Path(args.params) if args.params else None
+    params = V34NavParams.from_json(params_file)
+    map_policy = MapOpenPolicyConfig.from_json(params_file)
     path, route = load_route(args.route)
     plan = plan_legs(route)
 
@@ -183,6 +185,7 @@ def main():
             'station': route.get('station'),
             'waypoints_total': len(plan),
             'params': params.to_dict(),
+            'map_open_policy': map_policy.to_dict(),
             'safety_limits': {
                 'emergency_hotkeys': ['F12', 'End'],
                 'waypoint_timeout_s': params.waypoint_timeout_s,
@@ -238,7 +241,7 @@ def main():
             from onnxocr.onnx_paddleocr import ONNXPaddleOcr
             ocr_lib = ONNXPaddleOcr(use_angle_cls=False, use_gpu=False)
         task = LiveRouteTaskAdapter(DeviceUI(runtime.device_manager, ocr_lib))
-        nav = Navigator(task, anchors=load_stations())
+        nav = Navigator(task, anchors=load_stations(), map_policy=map_policy)
         guard = RouteSafetyGuard(
             config=SafetyBreakerConfig(
                 timeout_s=params.waypoint_timeout_s,
@@ -257,9 +260,18 @@ def main():
             nav=nav,
             route_name=args.route,
             nav_params=params,
+            map_policy=map_policy,
             safety_guard=guard,
             out_dir=out_dir,
             skip_teleport=args.skip_teleport,
+        )
+        m_stats = summary.get('map_open_stats') or {}
+        print(
+            f'[RouteTrial] 开图观测摘要: 单路线跑图开图={m_stats.get("total_map_opens")}次 '
+            f'(含开局传送={m_stats.get("total_map_opens_including_teleport")}次), '
+            f'平均开图间隔={m_stats.get("avg_open_interval_s")}s, '
+            f'原因分布={m_stats.get("reasons_zh")}',
+            flush=True,
         )
         print(json.dumps(summary, ensure_ascii=False, indent=2), flush=True)
     except Exception:
